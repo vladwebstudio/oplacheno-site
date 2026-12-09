@@ -160,4 +160,15 @@ f.addEventListener("submit",function(e){
    if(j&&j.ok){sent=true;say("ok","Дякую. Заявку отримано. Надішлю розбір протягом 2 робочих днів.");btn.textContent="Надіслано"}else throw new Error("bad")
  }).catch(function(){say("err","Не вдалося надіслати. Напишіть мені у Telegram.");btn.disabled=false;btn.textContent="Надіслати заявку";});
 });
-</script></body></html>
+</script><div id="ck" role="dialog" aria-label="Аналітика" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;background:#15181B;color:#F4F0E6;padding:14px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:14px/1.45 Inter,system-ui,sans-serif;z-index:99">
+<div>Анонімна аналітика (Microsoft Clarity), щоб покращувати сайт. <a href="privacy.html#cookies" style="color:#6fd3a2;display:inline-block;padding:12px 6px">Докладніше</a></div>
+<div style="display:flex;gap:8px;margin-top:10px"><button id="ck-y" style="flex:1;min-height:44px;border:0;border-radius:8px;background:#17794F;color:#fff;font:600 15px Inter,system-ui,sans-serif;cursor:pointer">Дозволити</button><button id="ck-n" style="flex:1;min-height:44px;border:1px solid #5a625d;border-radius:8px;background:transparent;color:#F4F0E6;font:600 15px Inter,system-ui,sans-serif;cursor:pointer">Відмовитись</button></div></div>
+<script>
+(function(){var ID="zqgup81e3c",k="opl_consent",b=document.getElementById("ck"),s;try{s=localStorage.getItem(k)}catch(e){}
+function load(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",ID)}
+if(s==="y")load();else if(s!=="n")b.style.display="block";
+document.getElementById("ck-y").onclick=function(){try{localStorage.setItem(k,"y")}catch(e){}b.style.display="none";load()};
+document.getElementById("ck-n").onclick=function(){try{localStorage.setItem(k,"n")}catch(e){}b.style.display="none"};
+})();
+</script>
+</body></html>

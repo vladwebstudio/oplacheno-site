@@ -8,7 +8,18 @@
 <h2>4. Кому передаємо</h2><p>Дані не продаються. Їх обробляють сервіси, потрібні для роботи: Google (таблиця заявок, Apps Script), Telegram, хостинг сайту. Деякі з них можуть зберігати дані поза ЄС за стандартними договірними положеннями або рівнозначними механізмами.</p>
 <h2>5. Скільки зберігаємо</h2><p>Заявки, що не стали співпрацею, видаляємо через 12 місяців. Дані клієнтів зберігаємо стільки, скільки діє договір, і далі за вимогами закону.</p>
 <h2>6. Ваші права</h2><p>Доступ, виправлення, видалення, обмеження, перенесення, заперечення, відкликання згоди. Напишіть у Telegram чи на e-mail, відповімо протягом 30 днів. Також можна звернутися зі скаргою до іспанського наглядового органу (AEPD, www.aepd.es).</p>
-<h2>7. Cookies і аналітика</h2><p>Сайт не встановлює рекламних cookie й не підключає трекерів. Якщо це зміниться, ми додамо банер і оновимо політику.</p>
+<h2 id="cookies">7. Cookies і аналітика</h2><p>Рекламних cookie й піксельних трекерів немає. Лише за вашою згодою (кнопка «Дозволити») підключається Microsoft Clarity: він записує анонімізовані кліки, прокрутку й сеанси, щоб ми бачили, де сайт незручний. Текст, який ви вводите у форму, Clarity маскує. Без згоди скрипт не завантажується. Згоду можна змінити, очистивши дані сайту в браузері. Оператор Clarity: Microsoft.</p>
 <h2>8. Безпека</h2><p>Доступ до таблиці заявок має лише власник сайту (захист паролем і 2FA). Дані клієнтів із розмов обробляються за договором і угодою про обробку даних.</p>
 <h2>9. Зміни</h2><p>Актуальна версія завжди на цій сторінці.</p>
-<p><a href="index.html">← На головну</a></p></div></body></html>
+<p><a href="index.html" style="display:inline-block;padding:12px 4px">← На головну</a></p></div><div id="ck" role="dialog" aria-label="Аналітика" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;background:#15181B;color:#F4F0E6;padding:14px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:14px/1.45 Inter,system-ui,sans-serif;z-index:99">
+<div>Анонімна аналітика (Microsoft Clarity), щоб покращувати сайт. <a href="privacy.html#cookies" style="color:#6fd3a2;display:inline-block;padding:12px 6px">Докладніше</a></div>
+<div style="display:flex;gap:8px;margin-top:10px"><button id="ck-y" style="flex:1;min-height:44px;border:0;border-radius:8px;background:#17794F;color:#fff;font:600 15px Inter,system-ui,sans-serif;cursor:pointer">Дозволити</button><button id="ck-n" style="flex:1;min-height:44px;border:1px solid #5a625d;border-radius:8px;background:transparent;color:#F4F0E6;font:600 15px Inter,system-ui,sans-serif;cursor:pointer">Відмовитись</button></div></div>
+<script>
+(function(){var ID="zqgup81e3c",k="opl_consent",b=document.getElementById("ck"),s;try{s=localStorage.getItem(k)}catch(e){}
+function load(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",ID)}
+if(s==="y")load();else if(s!=="n")b.style.display="block";
+document.getElementById("ck-y").onclick=function(){try{localStorage.setItem(k,"y")}catch(e){}b.style.display="none";load()};
+document.getElementById("ck-n").onclick=function(){try{localStorage.setItem(k,"n")}catch(e){}b.style.display="none"};
+})();
+</script>
+</body></html>
