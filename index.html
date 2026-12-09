@@ -1,232 +1,293 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Оплачено: приватна система продажу для експертів</title>
 <meta name="description" content="Заявки є. Оплат могло бути більше. Приватна робота один на один: розбір ваших діалогів, система продажу у вашому голосі, контроль щотижня.">
 <meta property="og:title" content="Оплачено: приватна система продажу для експертів"><meta property="og:description" content="Продавайте на рівні вашої експертності. Спокійно, без тиску, з контролем."><meta property="og:type" content="website">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#15181B"><meta name="robots" content="noindex,nofollow"><meta property="og:image" content="https://vladwebstudio.github.io/oplacheno-site/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><style>
-:root{--paper:#F4F0E6;--ink:#15181B;--green:#17794F;--amber:#E8A33D;--line:#cfc8b6;--mut:#5b625f;--soft:#e7e1d1}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:var(--green)}.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-.stamp{display:inline-block;border:3px solid var(--green);color:var(--green);font-weight:800;letter-spacing:2px;padding:2px 10px;transform:rotate(-4deg);text-transform:uppercase;font-size:16px;border-radius:4px}
-.dark .stamp{border-color:#6fd3a2;color:#6fd3a2}
-header{padding:18px 0}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:6px;padding:15px 26px;font-size:17px;font-weight:600;cursor:pointer;text-decoration:none;letter-spacing:.2px}
-.btn.sec{background:transparent;color:inherit;border:1.5px solid currentColor}.btn.sm{padding:10px 18px;font-size:15px}
-.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-section{padding:72px 0}h1{font-size:clamp(34px,6vw,60px);line-height:1.06;margin:0 0 20px;letter-spacing:-1px;font-weight:700}h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;margin:0 0 20px;letter-spacing:-.5px}h3{margin:0 0 8px;font-size:20px}
-.lead{font-size:clamp(18px,2.2vw,22px);max-width:660px;opacity:.92}.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.dark{background:var(--ink);color:#F4F0E6}.dark a{color:#9ad9b8}.dark .btn{color:#fff}
-.hero{padding:56px 0 84px}.sub{font-size:14px;opacity:.7;margin-top:18px;max-width:560px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}.card.hl{background:var(--ink);color:#F4F0E6;border:2px solid var(--green);position:relative;box-shadow:0 14px 40px rgba(23,121,79,.28)}.card.hl .price{color:#6fd3a2}.card.hl .mut{color:#b9c2bd}.card.hl ul.ck li:before{color:#6fd3a2}.card.hl .btn{margin-top:14px}
-.tag{position:absolute;top:-13px;left:20px;background:var(--green);color:#fff;font-size:13px;font-weight:700;padding:3px 12px;border-radius:12px;letter-spacing:.5px}
-.price{font-size:34px;font-weight:800;color:var(--green);margin:6px 0 2px}.mut{color:var(--mut);font-size:14px}
-.feel{border-left:4px solid var(--amber);padding:4px 0 4px 18px;margin:16px 0;font-size:20px}
-ul.ck{list-style:none;padding:0;margin:12px 0 0}ul.ck li{padding-left:26px;position:relative;margin:7px 0}ul.ck li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
-.steps{list-style:none;padding:0;display:grid;gap:14px;counter-reset:s}.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px 18px 62px;position:relative}
-.steps li:before{content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;text-align:center;line-height:30px}
-details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:600}
-form{display:grid;gap:14px;max-width:580px}label{font-size:14px;display:grid;gap:5px;opacity:.9}
-input,textarea,select{font:inherit;padding:13px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-.msg{padding:12px;border-radius:8px;display:none;color:var(--ink)}.msg.ok{display:block;background:#E3F3EA}.msg.err{display:block;background:#FFF3D6}
-.hp{position:absolute;left:-9999px;opacity:0;height:0}
-.demo{border:2px dashed var(--amber);background:#FFF9E8;padding:22px;border-radius:10px}
-.demo{overflow-x:auto}.demo table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;table-layout:fixed}.demo td,.demo th{word-break:break-word}.demo th,.demo td{border:1px solid var(--line);padding:8px 10px;text-align:left}.demo th{background:var(--green);color:#fff}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}
-summary{padding:8px 0;min-height:44px;display:flex;align-items:center}footer a{display:inline-block;padding:10px 4px}.chk input{width:22px;height:22px;flex:none}#tgl{display:inline-block;padding:10px 0}
-footer{padding:34px 0;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
-@media(max-width:600px){section{padding:48px 0}.hero{padding:32px 0 52px}.btn{width:100%;text-align:center}header .btn{width:auto}.cta{flex-direction:column}.lead{font-size:18px}
-.demo table,.demo tbody,.demo tr,.demo td{display:block;width:100%}.demo tr:first-child{display:none}.demo tr{border:1px solid var(--line);border-radius:8px;margin:10px 0;background:#fff;padding:6px 0}.demo td{border:0;padding:6px 12px}.demo td:nth-child(1){font-weight:700;color:var(--green)}.demo td:nth-child(2):before{content:"Що знайшли: ";color:var(--mut)}.demo td:nth-child(3):before{content:"Що змінюємо за тиждень: ";color:var(--mut)}.demo{overflow:visible}}
-
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.chat{position:relative;background:#1f2428;border:1px solid #2f363b;border-radius:18px;padding:16px 16px 26px;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 6px rgba(255,255,255,.03);transform:rotate(1.2deg)}
-.chat-h{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid #2f363b;font-size:14px}.chat-h i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#E8A33D,#17794F)}.chat-h span{margin-left:auto;font-size:12px;color:#8d968f}
-.b{max-width:84%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.4;margin:8px 0}.b.in{background:#2b3237;border-bottom-left-radius:4px}.b.out{background:#17794F;color:#fff;margin-left:auto;border-bottom-right-radius:4px}.b.ok{background:#E8A33D;color:#15181B;font-weight:600}
-.nudge{margin:10px auto;width:max-content;max-width:100%;font-size:12px;color:#E8A33D;border:1px dashed #E8A33D;border-radius:20px;padding:3px 12px}
-.chat .stamp.big{position:absolute;right:-10px;bottom:-16px;background:#15181B;font-size:20px;padding:4px 14px;transform:rotate(-7deg);box-shadow:0 8px 20px rgba(0,0,0,.5)}
-.ben{display:flex;flex-direction:column;gap:6px}.ben svg{width:44px;height:44px;padding:10px;border-radius:12px;background:#E3F3EA;stroke:var(--green);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
-.steps li:not(:last-child):after{content:"";position:absolute;left:32px;top:50px;bottom:-16px;width:2px;background:var(--line)}
-.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:16px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.cmp th,.cmp td{padding:13px 14px;text-align:center;border-bottom:1px solid var(--line)}.cmp th:first-child,.cmp td:first-child{text-align:left;width:40%}.cmp tr:last-child td{border-bottom:0}.cmp thead th{font-size:14px;color:var(--mut);font-weight:600}.cmp .us{background:#E3F3EA;font-weight:700;color:var(--green)}.cmp thead .us{background:var(--green);color:#fff}.cmp .no{color:#aab0ac}
-.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(21,24,27,.1)}
-@media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:36px}.chat{transform:none;max-width:420px}}
-@media(max-width:600px){.cmp{font-size:14px}.cmp th,.cmp td{padding:10px 6px}.cmp th:first-child,.cmp td:first-child{width:36%}.steps li:not(:last-child):after{left:30px}}
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
-.g4{grid-template-columns:repeat(4,1fr);gap:26px}.ben h3{margin:0}.ben p{margin:0;font-size:16px}@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.g4{grid-template-columns:1fr}}
-
-html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}html.js .rv.in{opacity:1;transform:none}
-@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#FFFFFF"><meta name="robots" content="noindex,nofollow"><meta property="og:image" content="https://vladwebstudio.github.io/oplacheno-site/og.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#FFFFFF;--sand:#EEF5F1;--ink:#0B1F1A;--em:#007A52;--em2:#00A06B;--gold:#FF6A2B;--gold-d:#C2410C;--lime:#D6FF5C;--line:#DCE7E1;--mut:#53645C;--tint:#DDF6EA;--loss:#E5484D;--r:18px;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 520px at 92% -10%,rgba(214,255,92,.42),transparent 70%),radial-gradient(800px 560px at -10% 0,rgba(0,160,107,.16),transparent 70%)}
+a{color:var(--em2)}.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(36px,6.4vw,68px);line-height:1.04}h2{font-size:clamp(28px,3.8vw,42px);line-height:1.12;margin-bottom:18px}h3{font-size:22px;line-height:1.25;margin-bottom:6px}
+.lead{font-size:clamp(18px,2vw,21px);color:#2d4238;max-width:600px;margin:18px 0 0}
+.mut{color:var(--mut);font-size:14px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--gold-d);margin-bottom:16px}
+.stamp{display:inline-block;border:2.5px solid var(--em);color:var(--em);font-weight:800;letter-spacing:.14em;padding:2px 10px;transform:rotate(-4deg);text-transform:uppercase;font-size:14px;border-radius:4px;background:transparent}
+header{padding:18px 0;position:relative;z-index:3}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;background:linear-gradient(180deg,#FF8447,#FF5A1F);color:#fff;border:0;border-radius:14px;padding:0 30px;font:700 17px/1 Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 14px 28px -10px rgba(255,90,31,.75),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 20px 34px -10px rgba(255,90,31,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px;border-radius:12px}.btn.gold{}
+.btn.line{background:transparent;color:var(--em);border:2px solid var(--em);box-shadow:none}
+.btn:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tlink{display:inline-block;padding:14px 4px;font-weight:700;color:var(--em);text-decoration:none;border-bottom:2px solid var(--em2)}
+section{padding:84px 0}.alt{background:var(--sand);border-block:1px solid var(--line)}
+/* hero */
+.hero{padding:34px 0 92px;position:relative;overflow:clip}.hero:before{content:"";position:absolute;right:-6%;top:14%;width:46vw;max-width:560px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(0,176,122,.28),rgba(214,255,92,.18) 55%,transparent 72%);z-index:-1;pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 60%,var(--lime) 60%,var(--lime) 92%,transparent 92%);padding:0 .08em;margin:0 -.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cta{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:34px}.note{font-size:14px;color:var(--mut);margin-top:14px}
+.pay{position:relative;justify-self:center;width:100%;max-width:340px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 40px 80px -28px rgba(0,122,82,.45);transform:rotate(1.6deg)}
+.pay .row{display:flex;align-items:center;gap:12px}.pay i{width:42px;height:42px;border-radius:12px;background:var(--tint);display:grid;place-items:center}.pay i svg{width:22px;height:22px;stroke:var(--em);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pay small{display:block;color:var(--mut);font-size:13px}.pay b{font-size:15px}.pay .sum{font-family:var(--serif);font-size:48px;font-weight:700;color:var(--em2);margin:18px 0 4px;letter-spacing:-.02em}
+.pay hr{border:0;border-top:1px dashed var(--line);margin:14px 0}.pay .stamp{position:absolute;right:-12px;bottom:-14px;background:var(--lime);border-color:var(--em);font-size:17px;padding:4px 14px;transform:rotate(-8deg);box-shadow:0 10px 22px -8px rgba(0,122,82,.5);animation:slam .6s cubic-bezier(.2,.9,.3,1.2) .9s both}
+.trust{display:flex;gap:10px 26px;flex-wrap:wrap;padding:20px 0;border-block:1px solid var(--line);font-size:14px;color:var(--mut);font-weight:500}.trust span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--em2);margin-right:10px;vertical-align:middle}
+/* feel */
+.feels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}.feels p{margin:0;padding:24px;background:#fff;border:1px solid var(--line);border-radius:var(--r);font-family:var(--serif);font-size:20px;line-height:1.35}
+/* dialog */
+.dlg{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}
+.tabs{display:none;gap:6px;background:var(--sand);padding:5px;border-radius:14px;margin-top:26px}.tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;font:600 15px Inter,system-ui,sans-serif;color:var(--mut);cursor:pointer}.tabs button[aria-selected=true]{background:#fff;color:var(--em);box-shadow:0 2px 8px rgba(20,38,30,.1)}
+.ph{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 30px 60px -34px rgba(20,38,30,.35);position:relative;display:flex;flex-direction:column}
+.ph.bad{background:#fff}.ph-h{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}.ph-h i{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#FF9A5C,#FF5A1F);display:grid;place-items:center;font:700 14px Inter;color:#fff;font-style:normal}
+.ph-h b{font-size:15px;display:block;line-height:1.2}.ph-h span{font-size:12.5px;color:var(--mut)}.ph-h .tg{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:var(--sand);color:var(--mut)}.good .tg{background:var(--tint);color:var(--em)}
+.m{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;margin:7px 0}.m.in{background:var(--sand);border-bottom-left-radius:5px}.m.out{background:var(--em);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+.gap{margin:12px auto;font-size:12.5px;font-weight:700;color:var(--gold-d);border:1px dashed var(--gold);border-radius:20px;padding:4px 14px;width:max-content;max-width:100%;text-align:center;background:#FFF1E8}
+.res{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);font-weight:700}.res.loss{color:var(--loss)}.res.win{color:var(--em)}.res .stamp{font-size:15px}
+.res span{font-family:var(--serif);font-size:26px}
+/* leak */
+.leak{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end;height:250px;margin-top:34px}
+.leak div{position:relative;border-radius:12px 12px 0 0;background:linear-gradient(#27C58B,var(--em));transition:height 1s ease}.leak div.lk{background:linear-gradient(#FF9A5C,#FF5A1F)}
+.leak em{position:absolute;top:-30px;left:0;right:0;text-align:center;font-style:normal;font-size:12px;font-weight:700;color:var(--gold-d);white-space:nowrap}
+.leaklab{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;text-align:center;font-weight:600;font-size:15px;margin-top:12px}
+/* benefits */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:34px}.ben svg{width:48px;height:48px;padding:11px;border-radius:14px;background:var(--tint);stroke:var(--em);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}.ben p{margin:0;font-size:16px;color:#33493f}
+/* steps */
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;position:relative}.steps li:before{content:"0" counter(s);font-family:var(--serif);font-size:34px;color:var(--gold);display:block;margin-bottom:8px}.steps b{display:block;font-family:var(--serif);font-size:21px;font-weight:600;margin-bottom:6px}.steps span{color:#33493f;font-size:16px}
+/* compare */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:28px}.cmp th,.cmp td{padding:15px 16px;text-align:center;border-bottom:1px solid var(--line)}.cmp tr:last-child td{border-bottom:0}.cmp th:first-child,.cmp td:first-child{text-align:left}.cmp th{font-size:13px;color:var(--mut);font-weight:600;background:var(--bg)}.cmp .us{background:var(--tint);color:var(--em);font-weight:700}.cmp .no{color:#b4b0a3}
+/* price */
+.grid{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:18px;margin-top:34px;align-items:stretch}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}.card .price .mut{font-size:18px}.card .price{font-family:var(--serif);font-size:38px;font-weight:600;color:var(--em);margin:8px 0 2px;letter-spacing:-.02em}
+.card.hl{background:linear-gradient(160deg,#00B07A,#005C41);color:#F2FFF8;border:0;position:relative;box-shadow:0 36px 70px -26px rgba(0,122,82,.75)}.card.hl .price{color:var(--lime)}.card.hl .mut{color:#C4F0DC}
+.tag{position:absolute;top:-13px;left:22px;background:var(--lime);color:#0B1F1A;font-size:12px;font-weight:800;padding:5px 13px;border-radius:20px;letter-spacing:.08em}
+ul.ck{list-style:none;padding:0;margin:14px 0 18px;flex:1}ul.ck li{padding-left:26px;position:relative;margin:9px 0;font-size:15.5px;line-height:1.45}ul.ck li:before{content:"";position:absolute;left:2px;top:.45em;width:11px;height:6px;border-left:2.6px solid var(--em2);border-bottom:2.6px solid var(--em2);transform:rotate(-45deg)}
+.card.hl ul.ck li:before{border-color:var(--lime)}.fine{margin-top:22px;font-size:14px;color:var(--mut);max-width:780px}
+/* demo */
+.demo{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;margin-top:28px;box-shadow:0 30px 60px -40px rgba(20,38,30,.3)}.demo .t{font-weight:700;font-size:14px;color:var(--gold-d)}
+.demo table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:15px}.demo th,.demo td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}.demo th{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.demo td:nth-child(2){color:var(--loss)}.demo td:nth-child(3){color:var(--em);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:6px}.two .box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}.two p{margin:10px 0 0;color:#33493f}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin:10px 0}summary{cursor:pointer;font-weight:600;min-height:54px;display:flex;align-items:center;gap:12px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;font-size:24px;color:var(--gold);font-weight:400}details[open] summary:after{content:"−"}details p{margin:0 0 16px;color:#33493f}
+.final{background:linear-gradient(160deg,#00B07A,#005C41);color:#F2FFF8;border-radius:28px;padding:56px 40px;text-align:center;position:relative;overflow:hidden}.final h2{color:#fff}.final p{max-width:520px;margin:0 auto 28px;color:#D8F7E8;font-size:19px}.final:before{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(214,255,92,.55),transparent 70%)}
+footer{padding:36px 0 44px;font-size:14px;color:var(--mut)}footer a{display:inline-block;padding:10px 4px}
+/* quiz */
+.qz{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,40,30,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.qz[hidden]{display:none}
+.qc{width:100%;max-width:580px;max-height:100%;overflow:auto;background:var(--bg);border-radius:26px;padding:26px 28px 30px;box-shadow:0 50px 100px -30px rgba(0,0,0,.5);position:relative;animation:up .35s ease}
+.qt{display:flex;align-items:center;gap:14px;margin-bottom:22px}.qb{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}.qb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em2),var(--lime));border-radius:6px;transition:width .4s ease}
+.qx,.qback{width:44px;height:44px;border-radius:50%;border:0;background:var(--sand);color:var(--ink);font-size:22px;cursor:pointer;line-height:1}.qback{font-size:18px}.qback[hidden]{display:none}
+.qn{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-d);margin-bottom:8px}.qq{font-family:var(--serif);font-size:clamp(25px,4.4vw,31px);line-height:1.15;margin:0 0 6px;outline:0}.qs{color:var(--mut);font-size:15px;margin:0 0 20px}
+.opts{display:grid;gap:10px}.opt{display:flex;align-items:center;gap:14px;min-height:60px;padding:14px 18px;background:#fff;border:1.5px solid var(--line);border-radius:16px;font:600 16px/1.3 Inter,system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.opt:hover{border-color:var(--em2);transform:translateY(-1px)}.opt[aria-pressed=true]{border-color:var(--em2);background:var(--tint)}.opt:before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:#fff}.opt[aria-pressed=true]:before{border-color:var(--em);background:radial-gradient(circle,var(--em) 45%,#fff 50%)}
+.rec{background:linear-gradient(160deg,#00B07A,#005C41);color:#F2FFF8;border-radius:18px;padding:20px 22px;margin:2px 0 14px}.rec small{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:800;margin-bottom:6px}.rec b{font-family:var(--serif);font-size:24px;font-weight:600;display:block;margin-bottom:6px}.rec p{margin:0;font-size:15px;color:#D8F7E8;line-height:1.5}
+.qf{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.qf input[type=text]{width:100%;min-width:0}.qf label.chk{display:flex}.qc{min-width:0}.qf label{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:#33493f}.qf input[type=text]{font:500 16px Inter,system-ui,sans-serif;padding:0 15px;min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}.qf input[type=text]:focus{border-color:var(--em);outline:0;box-shadow:0 0 0 4px rgba(0,160,107,.18)}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;font-weight:400!important;color:var(--mut)!important}.chk input{width:22px;height:22px;flex:none;accent-color:var(--em);margin-top:1px}.hp{position:absolute;left:-9999px;opacity:0;height:0}
+.msg{padding:12px 14px;border-radius:12px;font-size:14.5px;display:none}.msg.err{display:block;background:#FFF3D6;color:#5a3f08}.msg.ok{display:block;background:var(--tint);color:var(--em)}
+.done{text-align:center;padding:18px 4px 4px}.done .stamp{font-size:20px;padding:5px 16px;margin-bottom:22px;animation:slam .6s cubic-bezier(.2,.9,.3,1.2) both}.done h3{font-size:28px;margin-bottom:10px}.done p{color:#33493f;margin:0 0 22px}
+.stick{position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:50;display:none;transform:translateY(140%);transition:transform .35s ease}.stick.on{transform:none}.stick .btn{width:100%;box-shadow:0 18px 40px -8px rgba(255,90,31,.8)}
+#ck{display:none;position:fixed;left:14px;right:14px;bottom:14px;max-width:440px;background:#fff;color:var(--ink);padding:16px 18px;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -20px rgba(20,38,30,.45);font:14px/1.5 Inter,system-ui,sans-serif;z-index:120}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes slam{0%{opacity:0;transform:rotate(-8deg) scale(2.2)}60%{opacity:1;transform:rotate(-8deg) scale(.94)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
-html.js .chat>.b,html.js .chat>.nudge{opacity:0;animation:pop .5s ease forwards}
-html.js .chat>:nth-child(2){animation-delay:.5s}html.js .chat>:nth-child(3){animation-delay:1.4s}html.js .chat>:nth-child(4){animation-delay:2.3s}html.js .chat>:nth-child(5){animation-delay:3s}html.js .chat>:nth-child(6){animation-delay:3.9s}
-html.js .chat>.stamp.big{opacity:0;animation:slam .5s cubic-bezier(.2,.9,.3,1.2) 4.7s forwards}
-.leak{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;height:250px;margin-top:28px}
-.leak div{position:relative;border-radius:10px 10px 0 0;background:linear-gradient(#2f9a69,#17794F);display:flex;align-items:flex-start;justify-content:center;transition:height 1s ease}
-.leak div.lk{background:linear-gradient(#f0b85c,#E8A33D)}
-.leak em{position:absolute;top:-30px;font-style:normal;font-size:12px;font-weight:700;color:#8a5a0c;white-space:nowrap}
-.leaklab{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center;font-weight:600;font-size:15px;margin-top:10px}
-@media(max-width:600px){.leak{height:200px;gap:6px}.leaklab{gap:6px;font-size:12px}.leak em{font-size:10px}}
-@media(prefers-reduced-motion:reduce){html.js .rv,html.js .chat>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
-.sub a{display:inline-block;padding:12px 4px}</style></head><body><script>document.documentElement.classList.add("js")</script>
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+html.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}html.js .rv.in{opacity:1;transform:none}
+html.js .ph .m,html.js .ph .gap{opacity:0}html.js .ph.run .m,html.js .ph.run .gap{animation:pop .45s ease forwards}
+@media(max-width:980px){.grid{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}.steps,.feels{grid-template-columns:1fr}.two{grid-template-columns:1fr}.dlg{grid-template-columns:1fr}.tabs{display:flex}.dlg .ph{display:none}.dlg .ph.show{display:flex}}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.pay{display:none}}
+@media(max-width:600px){body{font-size:16.5px}.wrap{padding:0 20px}section{padding:56px 0}.hero{padding:22px 0 44px}.hero-grid{gap:0}.lead{font-size:18px;margin-top:14px}.cta{margin-top:26px;gap:6px}.cta .btn{width:100%}.hero .tlink,.hero .eyebrow+br{display:none}.hero .tlink{display:none}
+.grid,.g4{grid-template-columns:1fr}.stick{display:block}.leak{height:200px;gap:6px}.leaklab{gap:6px;font-size:12px}.leak em{font-size:10px}.final{padding:40px 22px}.qc{padding:20px 18px 24px;border-radius:22px}.qz{padding:10px;align-items:flex-end}.trust span:nth-child(n+3){display:none}
+.cmp{font-size:14px}.cmp th,.cmp td{padding:11px 7px}.cmp th:first-child,.cmp td:first-child{width:38%}
+.demo table,.demo tbody,.demo tr,.demo td{display:block;width:100%}.demo tr:first-child{display:none}.demo tr{border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:6px 0;background:var(--bg)}.demo td{border:0;padding:6px 14px}.demo td:nth-child(1){font-weight:700}.demo td:nth-child(2):before{content:"Знайшли: ";color:var(--mut);font-weight:400}.demo td:nth-child(3):before{content:"Змінюємо: ";color:var(--mut);font-weight:400}
+.stamp{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html.js .rv,html.js .ph .m,html.js .ph .gap{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}.btn,.opt{transition:none}.pay .stamp,.done .stamp{animation:none}}
+</style></head><body><script>document.documentElement.classList.add("js")</script>
 
-<div class="dark"><header><div class="wrap"><span class="stamp">Оплачено</span><a class="btn sm" href="#form">Подати заявку</a></div></header>
+<header><div class="wrap"><span class="stamp">Оплачено</span><a class="btn sm" data-quiz href="https://t.me/vlad_dev_studio">Почати</a></div></header>
+
 <section class="hero"><div class="wrap hero-grid"><div>
-<h1>Заявки є.<br><span style="color:var(--amber)">Оплат могло бути більше.</span></h1>
-<p class="lead">Приватна система продажу для експертів: розбір ваших діалогів, скрипти у вашому голосі й контроль щотижня. Ви продаєте на рівні вашої експертності. Спокійно, без тиску й без вибачень за ціну.</p>
-<div class="cta"><a class="btn" href="#form">Подати заявку на безкоштовний розбір</a><a class="btn sec" href="diagnostic.html">Діагностична карта (3 хв)</a></div>
-<p class="sub">За опитуванням NP Digital (лютий 2026, 500 маркетологів) лише 3% команд відповідають на нову заявку за 5 хвилин, а 31% відповідають через добу й довше. <a href="https://neilpatel.com/marketing-stats/response-time-new-leads/" rel="noopener">Джерело</a></p>
+<div class="eyebrow">Приватна робота · 2–3 місця на місяць</div>
+<h1>Заявки є.<br><em>Оплат могло бути більше.</em></h1>
+<p class="lead">Система продажу для експертів у вашому голосі. Без тиску, з контролем.</p>
+<div class="cta" id="heroCta"><a class="btn" data-quiz href="https://t.me/vlad_dev_studio">Пройти кваліфікацію <span aria-hidden="true">→</span></a><a class="tlink" href="diagnostic.html">Діагностична карта, 3 хв</a></div>
+<p class="note">1 хвилина · розбір безкоштовно</p>
 </div>
-<div class="chat" role="img" aria-label="Приклад діалогу: від питання про ціну до оплати"><div class="chat-h"><i></i><b>Direct</b><span>приклад діалогу</span></div>
-<div class="b in">Скільки це коштує?</div>
-<div class="b out">Розкажіть коротко, яка ситуація й ціль. Тоді назву точну ціну.</div>
-<div class="b in">Дякую, подумаю</div>
-<div class="nudge">дожим · день +1 · нова цінність</div>
-<div class="b out">Надсилаю приклад і короткий план: кому підійде, а кому ні.</div>
-<div class="b in ok">Беру. Куди платити?</div>
-<span class="stamp big">Оплачено</span></div></div></section></div>
-
-<section><div class="wrap">
-<h2>Знайомо?</h2>
-<div class="feel">Ви відкриваєте Direct уранці й не впевнені, кому вже відповіли, а кому ні.</div>
-<div class="feel">Ви називаєте ціну, людина зникає, і ви думаєте: «Напевно, дорого».</div>
-<div class="feel">Заявки приходять з реклами, яку ви оплатили, а що з ними сталося потім, ви достеменно не знаєте.</div>
-<p class="lead" style="margin-top:26px">Ви експерт у своїй справі. Продаж не мусить бути тим, що відбирає сили й залишає неприємний осад. Він може бути спокійним, чітким і вашим.</p>
+<div class="pay" role="img" aria-label="Приклад сповіщення про оплату"><div class="row"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i><div><b>Оплату отримано</b><small>Програма · 8 тижнів</small></div></div><div class="sum">450 €</div><hr><small>Заявка в Direct → діагностика → дожим → оплата. Один процес замість випадку.</small><span class="stamp">Оплачено</span></div>
 </div></section>
 
-<section style="background:#fff;border-block:1px solid var(--line)"><div class="wrap rv">
-<h2>Де зникають оплати</h2>
-<p class="lead" style="font-size:19px">Зазвичай не на заявці, а на двох кроках після неї.</p>
-<div class="leak" role="img" aria-label="Схема воронки: заявка, відповідь, ціна, подумаю, оплата. Найбільші втрати на кроках «ціна» і «подумаю»"><div style="height:100%"></div><div style="height:78%"></div><div class="lk" style="height:52%"><em>тут зникають</em></div><div class="lk" style="height:34%"><em>тут зникають</em></div><div style="height:20%"></div></div>
+<div class="wrap"><div class="trust"><span>Договір і NDA</span><span>Розбір безкоштовно</span><span>Без обіцянок «x3 за місяць»</span><span>Ваш голос, не шаблони</span></div></div>
+
+<section><div class="wrap"><h2>Знайомо?</h2>
+<div class="feels"><p>Відкриваєте Direct і не впевнені, кому вже відповіли.</p><p>Назвали ціну, людина зникла. «Напевно, дорого».</p><p>Реклама працює, а що з заявками далі, ви не знаєте.</p></div>
+</div></section>
+
+<section class="alt"><div class="wrap"><h2>Одна розмова. Два результати.</h2>
+<p class="lead" style="margin-top:0">Те саме питання про ціну. Різниця лише в тому, що відбувається далі.</p>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="bad">Як зазвичай</button><button role="tab" aria-selected="false" data-t="good">З системою</button></div>
+<div class="dlg">
+<div class="ph bad show" id="d-bad"><div class="ph-h"><i>І</i><div><b>Ірина</b><span>Direct</span></div><span class="tg">Як зазвичай</span></div>
+<div class="m in">Добрий день! Скільки коштує ваша програма?</div>
+<div class="m out">Вітаю! 450 €, усе в описі 🙂</div>
+<div class="m in">Дякую, я подумаю</div>
+<div class="gap">6 днів тиші</div>
+<div class="m out">Добрий день! Ви визначились?</div>
+<div class="gap">Прочитано. Без відповіді</div>
+<div class="res loss"><div>Заявку втрачено</div><span>−450 €</span></div></div>
+<div class="ph good" id="d-good"><div class="ph-h"><i>І</i><div><b>Ірина</b><span>Direct</span></div><span class="tg">З системою</span></div>
+<div class="m in">Добрий день! Скільки коштує ваша програма?</div>
+<div class="m out">Добрий день, Ірино! Скажіть коротко: що зараз найбільше заважає і що хочете мати за 2 місяці? Тоді скажу, чи підійде, і назву точну ціну.</div>
+<div class="m in">Постійна втома. Хочу повернути енергію до літа.</div>
+<div class="m out">Зрозуміла. Для цього підійде формат на 8 тижнів, 450 €. Ось що буде в перші два тижні. Підготувати рахунок?</div>
+<div class="m in">Подумаю до завтра</div>
+<div class="gap">день +1 · нова цінність</div>
+<div class="m out">Ірино, надсилаю короткий план перших двох тижнів. Так простіше вирішити.</div>
+<div class="m in">Дякую. Виставляйте рахунок!</div>
+<div class="res win"><div class="stamp">Оплачено</div><span>+450 €</span></div></div>
+</div>
+<p class="mut" style="margin-top:20px">Ілюстрація процесу на вигаданих даних. Не гарантія результату.</p>
+</div></section>
+
+<section><div class="wrap"><h2>Де зникають оплати</h2>
+<p class="lead" style="margin-top:0">Зазвичай не на заявці, а на двох кроках після неї.</p>
+<div class="leak" role="img" aria-label="Схема воронки: заявка, відповідь, ціна, подумаю, оплата. Найбільші втрати на кроках ціна і подумаю"><div style="height:100%"></div><div style="height:78%"></div><div class="lk" style="height:52%"><em>тут зникають</em></div><div class="lk" style="height:34%"><em>тут зникають</em></div><div style="height:20%"></div></div>
 <div class="leaklab"><span>Заявка</span><span>Відповідь</span><span>Ціна</span><span>«Подумаю»</span><span>Оплата</span></div>
-<p class="mut" style="margin-top:12px">Схема для пояснення, не статистика. У вашому розборі будуть ваші реальні цифри.</p>
+<p class="mut" style="margin-top:14px">Схема для пояснення, не статистика. За опитуванням NP Digital (лютий 2026, 500 маркетологів), лише 3% команд відповідають на нову заявку за 5 хвилин. <a href="https://neilpatel.com/marketing-stats/response-time-new-leads/" rel="noopener" style="display:inline-block;padding:10px 2px">Джерело</a></p>
 </div></section>
 
-<section style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
-<h2>Яким це стає</h2>
-<div class="grid g4">
-<div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg><h3>Спокій</h3><p>Кожна заявка має статус, дату й наступний крок. Вранці ви знаєте, з чого почати.</p></div>
-<div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 9.5"/></svg><h3>Впевненість</h3><p>Ви знаєте, що сказати на «дорого», «подумаю» й «порадимось». Ціну називаєте без вибачень.</p></div>
-<div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><h3>Контроль</h3><p>Ви бачите воронку в цифрах і знаєте, де саме люди зупиняються й чому.</p></div>
-<div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><h3>Присутність</h3><p>Ви не залишаєтесь із системою наодинці. Поруч той, хто дивиться ваші розмови й підказує.</p></div>
+<section class="alt"><div class="wrap"><h2>Яким це стає</h2>
+<div class="g4">
+<div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg><h3>Спокій</h3><p>Кожна заявка має статус і наступний крок. Вранці ви знаєте, з чого почати.</p></div>
+<div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 9.5"/></svg><h3>Впевненість</h3><p>Ви знаєте, що сказати на «дорого» й «подумаю». Ціну називаєте без вибачень.</p></div>
+<div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><h3>Контроль</h3><p>Воронка в цифрах: видно, де люди зупиняються й чому.</p></div>
+<div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><h3>Підтримка</h3><p>Поруч той, хто дивиться ваші розмови й підказує в реальному часі.</p></div>
 </div></div></section>
 
-<section><div class="wrap">
-<h2>Як ми працюємо</h2>
+<section><div class="wrap"><h2>Як ми працюємо</h2>
 <ol class="steps">
-<li><b>Розбір (безкоштовно).</b> Дивлюся, що відбувається із заявкою у вашому Direct: швидкість, питання, ціна, наступний крок, дожим. Один аркуш: три місця, де люди зупиняються.</li>
-<li><b>Приватна робота.</b> Беремо ваші діалоги, вашу програму й ваш голос. Будуємо систему продажу, яка звучить як ви, і навчаємо вас чи вашого адміністратора.</li>
-<li><b>Контроль.</b> Щотижня розбираємо нові розмови за карткою оцінки. Ви бачите динаміку, а не здогадки.</li>
+<li><b>Розбір</b><span>Безкоштовно. Дивлюся ваш Direct і називаю три місця, де люди зупиняються.</span></li>
+<li><b>Приватна робота</b><span>Ваші діалоги, ваша програма, ваш голос. Будуємо систему й навчаємо вас чи адміністратора.</span></li>
+<li><b>Контроль</b><span>Щотижня розбираємо нові розмови. Ви бачите динаміку, а не здогадки.</span></li>
 </ol>
-</div></section>
-
-<section><div class="wrap">
-<h2>Чим це відрізняється</h2>
-<table class="cmp"><thead><tr><th></th><th>Курс з продажів</th><th>Аудит відділу продажів</th><th class="us">Оплачено</th></tr></thead><tbody>
-<tr><td>Працюємо з вашими діалогами</td><td class="no">—</td><td>✓</td><td class="us">✓</td></tr>
+<table class="cmp"><thead><tr><th></th><th>Курс з продажів</th><th>Аудит відділу</th><th class="us">Оплачено</th></tr></thead><tbody>
+<tr><td>Ваші діалоги</td><td class="no">—</td><td>✓</td><td class="us">✓</td></tr>
 <tr><td>Скрипти у вашому голосі</td><td class="no">—</td><td class="no">—</td><td class="us">✓</td></tr>
-<tr><td>Для одного експерта, не колл-центру</td><td>✓</td><td class="no">—</td><td class="us">✓</td></tr>
-<tr><td>Контроль щотижня після запуску</td><td class="no">—</td><td class="no">—</td><td class="us">✓</td></tr>
+<tr><td>Для одного експерта</td><td>✓</td><td class="no">—</td><td class="us">✓</td></tr>
+<tr><td>Контроль щотижня</td><td class="no">—</td><td class="no">—</td><td class="us">✓</td></tr>
 <tr><td>Без тиску й «закривання»</td><td class="no">—</td><td class="no">—</td><td class="us">✓</td></tr>
 </tbody></table>
 <p class="mut" style="margin-top:10px">Типові формати на ринку. Деталі залежать від виконавця.</p>
 </div></section>
 
-<section style="background:#fff;border-block:1px solid var(--line)" id="price"><div class="wrap">
-<h2>Формати</h2>
+<section class="alt" id="price"><div class="wrap"><h2>Формати</h2>
 <div class="grid">
-<div class="card hl"><span class="tag">ПРИВАТНО · ЗА ЗАЯВКОЮ</span><h3>PRIVATE</h3><div class="price">1 990 €</div><p class="mut">8 тижнів один на один. 2–3 місця на місяць.</p>
-<ul class="ck"><li>Розбір до 30 ваших діалогів</li><li>Архітектура продажів під вашу програму</li><li>4 особисті сесії</li><li>Живий розбір перших 10 нових розмов</li><li>Скрипти й дожими у вашому голосі</li><li>Навчання адміністратора або менеджера</li><li>Особистий канал у Telegram</li><li>Підсумковий аудит «до/після»</li></ul>
-<p class="mut">Оплата: 50/50 або три платежі.</p><a class="btn" href="#form">Подати заявку на PRIVATE</a></div>
-<div class="card"><h3>Система</h3><div class="price">790 €</div><p class="mut">4 тижні</p>
-<ul class="ck"><li>Розбір 20 діалогів</li><li>Скрипти під вашу програму</li><li>Лід-трекер</li><li>2 сесії по 60 хв</li><li>14 днів підтримки</li></ul></div>
-<div class="card"><h3>Партнер</h3><div class="price">390 €/міс</div><p class="mut">Після PRIVATE або Системи</p>
-<ul class="ck"><li>Щотижневий розбір розмов</li><li>Письмовий коментар</li><li>Стратегічна сесія щомісяця</li><li>Пріоритет у Telegram</li></ul></div>
-<div class="card"><h3>Протокол</h3><div class="price">97 €</div><p class="mut">Самостійно</p>
-<ul class="ck"><li>Гайд і скрипт діагностики</li><li>25 відповідей на заперечення</li><li>7 дожимів</li><li>Лід-трекер (таблиця)</li></ul></div>
+<div class="card hl"><span class="tag">ЗА ЗАЯВКОЮ</span><h3>PRIVATE</h3><div class="price">1 990 €</div><p class="mut">8 тижнів один на один</p>
+<ul class="ck"><li>Розбір до 30 ваших діалогів</li><li>Система продажу під вашу програму</li><li>4 особисті сесії</li><li>Скрипти й дожими у вашому голосі</li><li>Навчання адміністратора</li><li>Аудит «до/після»</li></ul>
+<a class="btn gold" data-quiz href="https://t.me/vlad_dev_studio">Подати заявку</a></div>
+<div class="card"><h3>Система</h3><div class="price">790 €</div><p class="mut">4 тижні</p><ul class="ck"><li>Розбір 20 діалогів</li><li>Скрипти під програму</li><li>2 сесії по 60 хв</li></ul></div>
+<div class="card"><h3>Партнер</h3><div class="price">390 €<span class="mut">/міс</span></div><p class="mut">Після PRIVATE або Системи</p><ul class="ck"><li>Щотижневий розбір</li><li>Стратегічна сесія</li><li>Пріоритет у Telegram</li></ul></div>
+<div class="card"><h3>Протокол</h3><div class="price">97 €</div><p class="mut">Самостійно</p><ul class="ck"><li>Гайд і скрипт діагностики</li><li>25 відповідей на заперечення</li><li>7 дожимів і лід-трекер</li></ul></div>
 </div>
-<p class="mut" style="margin-top:16px">Ціни в євро, договір і рахунок до оплати. Повернення: «Протокол» 7 днів без користування матеріалами; «Система» та «PRIVATE» 50% після першої сесії, якщо формат не підходить. Результат не гарантуємо: він залежить від продукту, трафіку й ваших дій.</p>
+<p class="fine">Ціни в євро, договір і рахунок до оплати. PRIVATE: 50/50 або три платежі. Повернення: «Протокол» 7 днів без користування матеріалами; «Система» та «PRIVATE» 50% після першої сесії, якщо формат не підходить. Результат не гарантуємо: він залежить від продукту, трафіку й ваших дій.</p>
 </div></section>
 
-<section><div class="wrap">
-<h2>Як виглядає розбір</h2>
-<div class="demo"><b>Приклад на вигаданому експерті, щоб показати формат. Це не реальний клієнт.</b>
-<table><tr><th>Що перевіряємо</th><th>Що знайшли</th><th>Що змінюємо за тиждень</th></tr>
-<tr><td>Перша відповідь</td><td>Через 5 годин у середньому</td><td>Шаблон першої відповіді й розклад: до 30 хв у робочий час</td></tr>
-<tr><td>Діагностика</td><td>Ціна називається у другому повідомленні</td><td>3 питання про ситуацію й ціль до ціни</td></tr>
-<tr><td>Після «подумаю»</td><td>Дожим відсутній</td><td>Дожим у день +1, +3, +7 з новою цінністю</td></tr></table>
-<p class="mut">Цифри вигадані. У вашому розборі будуть ваші реальні дані.</p></div>
-<h3 style="margin-top:34px">Хто за цим</h3>
-<p>Владислав, продюсер-маркетолог. Понад 5 років у продажах, понад 500 проведених діагностик. Працюю зі скриптами, CRM-таблицями й ШІ-розбором розмов. Беру 2–3 приватні проєкти на місяць, бо кожен веду особисто.</p>
+<section><div class="wrap"><h2>Як виглядає розбір</h2>
+<div class="demo"><div class="t">Приклад на вигаданому експерті. Не реальний клієнт.</div>
+<table><tr><th>Що перевіряємо</th><th>Що знайшли</th><th>Що змінюємо</th></tr>
+<tr><td>Перша відповідь</td><td>У середньому через 5 годин</td><td>Шаблон і розклад: до 30 хв у робочий час</td></tr>
+<tr><td>Діагностика</td><td>Ціна у другому повідомленні</td><td>3 питання про ситуацію й ціль до ціни</td></tr>
+<tr><td>Після «подумаю»</td><td>Дожиму немає</td><td>Дожим у день +1, +3, +7 з новою цінністю</td></tr></table>
+<p class="mut" style="margin:6px 0 0">Цифри вигадані. У вашому розборі будуть ваші дані.</p></div>
 </div></section>
 
-<section><div class="wrap"><h2>Кейси</h2>
-<p class="lead">Я відкрито набираю перших клієнтів, тому реальних кейсів поки немає, і вигаданих я не показую. Перші 3 приватні проєкти беру за пілотною ціною в обмін на письмовий кейс із вашим дозволом: PRIVATE 990 € замість 1 990 € або «Система» 490 € замість 790 €. Усі цифри в кейсі будуть вашими, з вашої таблиці.</p>
-<div class="cta"><a class="btn" href="#form">Забронювати пілотне місце</a></div></div></section>
-<section style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
-<h2>Питання</h2>
-<details><summary>Ви гарантуєте зростання продажів?</summary><p>Ні, і це чесно. Результат залежить від продукту, трафіку й ваших дій. Я гарантую розбір ваших діалогів, конкретні скрипти, сесії й контроль. Якщо після першої сесії відчуєте, що формат не підходить, повернемо 50%.</p></details>
-<details><summary>Чим це відрізняється від курсу з продажів?</summary><p>Курс дає загальні знання. Я працюю з вашими діалогами, вашою програмою й вашим голосом і налаштовую процес, а потім контролюю його.</p></details>
-<details><summary>Що з конфіденційністю розмов моїх клієнтів?</summary><p>Імена й контакти прибираю до аналізу. Є договір з NDA й угода про обробку даних. Записи видаляю через 30 днів після завершення. Записи приймаю лише там, де учасників попередили.</p></details>
-<details><summary>Я працюю зі здоров'ям. Це можливо?</summary><p>Так, але без медичних обіцянок у скриптах. Ми працюємо над процесом спілкування, не над діагнозами.</p></details>
-<details><summary>Скільки часу це забере?</summary><p>Анкета 15 хвилин, сесії за графіком, далі ви працюєте за новим процесом. У PRIVATE близько 2–3 годин на тиждень.</p></details>
+<section class="alt"><div class="wrap"><div class="two">
+<div class="box"><h2 style="font-size:30px">Хто за цим</h2><p>Владислав, продюсер-маркетолог. Понад 5 років у продажах, понад 500 проведених діагностик. Скрипти, CRM-таблиці, ШІ-розбір розмов. Беру 2–3 приватні проєкти на місяць, бо кожен веду особисто.</p></div>
+<div class="box"><h2 style="font-size:30px">Пілотні місця</h2><p>Реальних кейсів поки немає, вигаданих не показую. Перші 3 проєкти беру за пілотною ціною в обмін на письмовий кейс із вашим дозволом: PRIVATE 990 € замість 1 990 € або «Система» 490 € замість 790 €.</p></div>
+</div></div></section>
+
+<section><div class="wrap"><h2>Питання</h2>
+<details><summary>Ви гарантуєте зростання продажів?</summary><p>Ні, і це чесно. Результат залежить від продукту, трафіку й ваших дій. Я гарантую розбір діалогів, конкретні скрипти, сесії й контроль. Якщо після першої сесії формат не підійде, повернемо 50%.</p></details>
+<details><summary>Чим це відрізняється від курсу?</summary><p>Курс дає загальні знання. Я працюю з вашими діалогами, програмою й голосом, налаштовую процес і контролюю його.</p></details>
+<details><summary>Що з конфіденційністю розмов клієнтів?</summary><p>Імена й контакти прибираю до аналізу. Є договір з NDA й угода про обробку даних. Записи видаляю через 30 днів після завершення й приймаю лише там, де учасників попередили.</p></details>
+<details><summary>Я працюю зі здоров'ям. Це можливо?</summary><p>Так, без медичних обіцянок у скриптах. Ми працюємо над процесом спілкування, не над діагнозами.</p></details>
+<details><summary>Скільки часу це забере?</summary><p>Анкета 15 хвилин, сесії за графіком. У PRIVATE близько 2–3 годин на тиждень.</p></details>
 <details><summary>Чому розбір безкоштовний?</summary><p>Щоб ви побачили на своїх даних, чи є що виправляти. Якщо нічого цінного не знайду, скажу це прямо.</p></details>
 </div></section>
 
-<div class="dark" id="form"><section><div class="wrap">
-<h2>Заявка на безкоштовний розбір</h2>
-<p class="lead">Залиште контакт і посилання на ваш Instagram чи сторінку програми. Надішлю розбір протягом 2 робочих днів. Для PRIVATE ми потім коротко поговоримо, щоб перевірити, що це вам підходить.</p>
-<form id="f" novalidate style="margin-top:22px">
-<label>Ім'я<input name="name" required autocomplete="name"></label>
-<label>Telegram або Instagram (нік)<input name="contact" required placeholder="@нік"></label>
-<label>Посилання на профіль чи програму<input name="link" placeholder="https://..."></label>
-<label>Скільки заявок на місяць?<select name="leads"><option value="">не знаю</option><option>до 15</option><option>15–40</option><option>40–100</option><option>100+</option></select></label>
-<label>Яка ціна вашої програми?<select name="check"><option value="">не вказувати</option><option>до 300 €</option><option>300–1000 €</option><option>1000–3000 €</option><option>3000 € і більше</option></select></label>
-<label>Що найбільше турбує?<textarea name="note" rows="3"></textarea></label>
-<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="chk"><input type="checkbox" name="consent" required style="margin-top:4px"><span>Погоджуюсь, що Владислав зв'яжеться зі мною щодо розбору й обробить ці дані для цієї мети згідно з <a href="privacy.html">Політикою конфіденційності</a>.</span></label>
-<button class="btn" type="submit" id="send">Надіслати заявку</button>
-<div class="msg" id="m" role="status"></div>
-</form>
-<p style="margin-top:20px">Або напишіть напряму: <a href="#" id="tgl">Telegram</a></p>
-</div></section></div>
+<section style="padding-top:0"><div class="wrap"><div class="final"><h2>Почнемо з розбору</h2><p>Чотири короткі питання, і я скажу чесно, який формат вам підходить і чи потрібен він взагалі.</p><a class="btn gold" data-quiz href="https://t.me/vlad_dev_studio">Пройти кваліфікацію <span aria-hidden="true">→</span></a></div></div></section>
 
 <footer><div class="wrap">© Оплачено · <a href="privacy.html">Конфіденційність</a> · <a href="terms.html">Умови та відмова від відповідальності</a><br>Розрахунки й приклади на сайті є сценаріями, а не гарантією результату. Виконавець: [ДАНІ ВЛАДА: ПІБ, NIF, адреса, e-mail].</div></footer>
+
+<div class="stick" id="stick"><a class="btn" data-quiz href="https://t.me/vlad_dev_studio">Пройти кваліфікацію →</a></div>
+
+<div class="qz" id="qz" role="dialog" aria-modal="true" aria-labelledby="qq" hidden><div class="qc"><div class="qt"><button class="qback" id="qback" aria-label="Назад" hidden>←</button><div class="qb" aria-hidden="true"><i id="qbar"></i></div><button class="qx" id="qx" aria-label="Закрити">×</button></div><div id="qbody"></div></div></div>
+
+<div id="ck" role="dialog" aria-label="Аналітика"><div>Анонімна аналітика (Microsoft Clarity), щоб покращувати сайт. <a href="privacy.html#cookies" style="display:inline-block;padding:12px 6px">Докладніше</a></div>
+<div style="display:flex;gap:8px;margin-top:6px"><button id="ck-y" style="flex:1;min-height:46px;border:0;border-radius:12px;background:#FF5A1F;color:#fff;font:700 15px Inter,system-ui,sans-serif;cursor:pointer">Дозволити</button><button id="ck-n" style="flex:1;min-height:46px;border:1.5px solid #DCE7E1;border-radius:12px;background:#fff;color:#0B1F1A;font:600 15px Inter,system-ui,sans-serif;cursor:pointer">Відмовитись</button></div></div>
 
 <script>
 /* НАЛАШТУВАННЯ: вставте URL веб-застосунку Google Apps Script (див. README_деплой.md) */
 var CONFIG={endpoint:"",telegram:"vlad_dev_studio"};
-document.getElementById("tgl").href="https://t.me/"+CONFIG.telegram;
-var f=document.getElementById("f"),m=document.getElementById("m"),sent=false;
-function say(c,t){m.className="msg "+c;m.textContent=t}
-f.addEventListener("submit",function(e){
- e.preventDefault();if(sent)return;
- var d=Object.fromEntries(new FormData(f).entries());
- if(d.website)return;
- if(!d.name||!d.contact||!f.consent.checked){say("err","Заповніть ім'я, контакт і поставте галочку згоди.");return}
- var btn=document.getElementById("send");btn.disabled=true;btn.textContent="Надсилаю...";
- var payload={name:d.name,contact:d.contact,link:d.link||"",leads:d.leads||"",check:d.check||"",note:d.note||"",page:location.href,ts:new Date().toISOString()};
- function fallback(){
-  var t="Добрий день! Хочу безкоштовний розбір. Ім'я: "+d.name+". Контакт: "+d.contact+(d.link?". Посилання: "+d.link:"")+".";
-  window.open("https://t.me/"+CONFIG.telegram+"?text="+encodeURIComponent(t),"_blank");
-  say("ok","Відкрив Telegram з готовим повідомленням. Натисніть «Надіслати» там.");btn.disabled=false;btn.textContent="Надіслати заявку";
- }
+(function(){
+var S=[
+{k:"niche",n:"Ким ви працюєте?",s:"Щоб приклади були з вашого світу.",o:["Психологія, коучинг","Здоров'я, нутриціологія, спорт","Освіта, курси, наставництво","Інша експертність"]},
+{k:"leads",n:"Скільки звернень на місяць?",s:"Приблизно. Заявки з Direct, реклами, сайту.",o:["До 15","15–40","40–100","Понад 100"]},
+{k:"check",n:"Яка ціна вашої програми?",s:"Основний продукт, який продаєте найчастіше.",o:["До 300 €","300–1000 €","1000–3000 €","Від 3000 €"]},
+{k:"pain",n:"Де, на вашу думку, губляться оплати?",s:"Оберіть те, що відчувається найближче.",o:["Не встигаю відповісти вчасно","Після ціни люди зникають","Кажуть «подумаю» і мовчать","Не бачу цифр, усе в переписках"]}];
+var INS=["Перша відповідь у межах 30 хвилин. Це найдешевше, що можна виправити, і зазвичай найшвидше дає результат.","Зазвичай ціна лунає без діагностики. Виправляється двома-трьома питаннями до ціни.","Тихе «подумаю» ще не відмова. Потрібен дожим у день +1, +3, +7 з новою цінністю.","Почнемо з лід-трекера: статус, дата й наступний крок у кожної заявки. Далі стане видно, де саме витік."];
+var A={},i=0,qz=document.getElementById("qz"),body=document.getElementById("qbody"),bar=document.getElementById("qbar"),back=document.getElementById("qback"),last=null,sent=false;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function open(e){if(e){e.preventDefault()}last=document.activeElement;qz.hidden=false;document.body.style.overflow="hidden";document.getElementById("stick").classList.remove("on");if(i>S.length)i=0;render()}
+function close(){qz.hidden=true;document.body.style.overflow="";if(last&&last.focus)last.focus()}
+function rec(){var l=S[1].o.indexOf(A.leads),c=S[2].o.indexOf(A.check);
+ if(c>=2&&l>=1)return{n:"PRIVATE",t:"Ваш потік і чек виправдовують роботу один на один. Спершу безкоштовний розбір, потім коротка розмова, щоб перевірити, що це вам підходить."};
+ if((c>=1&&l>=1)||(c===3&&l===0))return{n:"Система",t:"Чотири тижні з розбором діалогів і скриптами під програму. Без повного супроводу, але з конкретним результатом. Розбір безкоштовний."};
+ return{n:"Протокол",t:"Чесно: при такому потоці заявок і чеку приватна робота ще не окупиться. Почніть із «Протоколу» за 97 €, а розбір усе одно можу зробити безкоштовно."}}
+function render(){
+ bar.style.width=Math.min(100,Math.round((i+1)/(S.length+1)*100))+"%";back.hidden=i===0;
+ if(i<S.length){var s=S[i];
+  body.innerHTML='<div class="qn">Крок '+(i+1)+'/'+(S.length+1)+'</div><h2 class="qq" id="qq" tabindex="-1">'+s.n+'</h2><p class="qs">'+s.s+'</p><div class="opts">'+s.o.map(function(o){return'<button type="button" class="opt" aria-pressed="'+(A[s.k]===o)+'" data-v="'+esc(o)+'">'+esc(o)+'</button>'}).join("")+'</div>';
+  body.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){A[s.k]=b.dataset.v;body.querySelectorAll(".opt").forEach(function(x){x.setAttribute("aria-pressed",x===b)});setTimeout(function(){i++;render()},230)}});
+ }else if(i===S.length){var r=rec(),p=S[3].o.indexOf(A.pain);
+  body.innerHTML='<div class="qn">Останній крок</div><h2 class="qq" id="qq" tabindex="-1">Ваш профіль готовий</h2><div class="rec"><small>Вам ближче</small><b>'+r.n+'</b><p>'+r.t+'</p></div><p class="qs" style="margin-bottom:14px"><b style="color:var(--ink)">Що зробити першим:</b> '+INS[Math.max(p,0)]+'</p>'+
+  '<form class="qf" id="qf" novalidate><label>Ім\'я<input type="text" name="name" autocomplete="given-name" required></label><label>Telegram або Instagram<input type="text" name="contact" placeholder="@нік" autocapitalize="off" required></label><label>Посилання на профіль чи програму (за бажанням)<input type="text" name="link" inputmode="url" placeholder="https://..." autocapitalize="off"></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="chk"><input type="checkbox" name="consent"><span>Погоджуюсь, що Владислав зв\'яжеться зі мною щодо розбору й обробить дані для цієї мети згідно з <a href="privacy.html">Політикою конфіденційності</a>.</span></label><button class="btn" type="submit" id="qsend">Отримати безкоштовний розбір</button><div class="msg" id="qm" role="status"></div></form>';
+  document.getElementById("qf").onsubmit=submit;
+ }else{
+  body.innerHTML='<div class="done"><span class="stamp">Прийнято</span><h3>Дякую, '+esc(A.name||"")+'</h3><p>Заявку отримано. Надішлю розбір протягом 2 робочих днів. Якщо це PRIVATE, ми спершу коротко поговоримо.</p><button class="btn line" type="button" id="qclose">Закрити</button></div>';
+  document.getElementById("qclose").onclick=close;bar.style.width="100%";back.hidden=true}
+ var h=document.getElementById("qq");if(h)h.focus({preventScroll:true});
+}
+function submit(e){e.preventDefault();var f=e.target,m=document.getElementById("qm"),d=Object.fromEntries(new FormData(f).entries());
+ function say(c,t){m.className="msg "+c;m.textContent=t}
+ if(d.website||sent)return;
+ if(!d.name.trim()||!d.contact.trim()||!f.consent.checked){say("err","Вкажіть ім'я, контакт і поставте галочку згоди.");return}
+ var r=rec(),btn=document.getElementById("qsend");A.name=d.name.trim();btn.disabled=true;btn.textContent="Надсилаю...";
+ var note="Ніша: "+A.niche+"; біль: "+A.pain+"; рекомендація: "+r.n;
+ var payload={name:A.name,contact:d.contact.trim(),link:d.link||"",leads:A.leads,check:A.check,note:note,page:location.href,ts:new Date().toISOString()};
+ function fallback(){var t="Добрий день! Хочу безкоштовний розбір. Ім'я: "+A.name+". Контакт: "+d.contact+". Ніша: "+A.niche+". Заявок: "+A.leads+". Ціна: "+A.check+". Біль: "+A.pain+".";
+  window.open("https://t.me/"+CONFIG.telegram+"?text="+encodeURIComponent(t),"_blank");sent=true;i=S.length+1;render()}
  if(!CONFIG.endpoint){fallback();return}
- fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
- .then(function(r){return r.json()}).then(function(j){
-   if(j&&j.ok){sent=true;say("ok","Дякую. Заявку отримано. Надішлю розбір протягом 2 робочих днів.");btn.textContent="Надіслано"}else throw new Error("bad")
- }).catch(function(){say("err","Не вдалося надіслати. Напишіть мені у Telegram.");btn.disabled=false;btn.textContent="Надіслати заявку";});
-});
-</script><div id="ck" role="dialog" aria-label="Аналітика" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;background:#15181B;color:#F4F0E6;padding:14px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:14px/1.45 Inter,system-ui,sans-serif;z-index:99">
-<div>Анонімна аналітика (Microsoft Clarity), щоб покращувати сайт. <a href="privacy.html#cookies" style="color:#6fd3a2;display:inline-block;padding:12px 6px">Докладніше</a></div>
-<div style="display:flex;gap:8px;margin-top:10px"><button id="ck-y" style="flex:1;min-height:44px;border:0;border-radius:8px;background:#17794F;color:#fff;font:600 15px Inter,system-ui,sans-serif;cursor:pointer">Дозволити</button><button id="ck-n" style="flex:1;min-height:44px;border:1px solid #5a625d;border-radius:8px;background:transparent;color:#F4F0E6;font:600 15px Inter,system-ui,sans-serif;cursor:pointer">Відмовитись</button></div></div>
-<script>
-(function(){var ID="zqgup81e3c",k="opl_consent",b=document.getElementById("ck"),s;try{s=localStorage.getItem(k)}catch(e){}
+ fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).then(function(x){return x.json()}).then(function(j){if(j&&j.ok){sent=true;i=S.length+1;render()}else throw 0}).catch(function(){say("err","Не вдалося надіслати. Напишіть мені у Telegram.");btn.disabled=false;btn.textContent="Отримати безкоштовний розбір"});
+}
+back.onclick=function(){if(i>0){i--;render()}};document.getElementById("qx").onclick=close;
+qz.addEventListener("click",function(e){if(e.target===qz)close()});
+document.addEventListener("keydown",function(e){if(qz.hidden)return;if(e.key==="Escape")close();if(e.key==="Tab"){var f=qz.querySelectorAll("button:not([hidden]),input:not(.hp),a[href]");if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+document.querySelectorAll("[data-quiz]").forEach(function(a){a.addEventListener("click",open)});
+/* липка кнопка на телефоні */
+var st=document.getElementById("stick"),hc=document.getElementById("heroCta");
+if("IntersectionObserver" in window){new IntersectionObserver(function(a){if(qz.hidden)st.classList.toggle("on",!a[0].isIntersecting)}).observe(hc)}
+/* діалоги: вкладки + анімація */
+var tabs=document.querySelectorAll(".tabs button"),pb=document.getElementById("d-bad"),pg=document.getElementById("d-good");
+function runPhone(p){if(p.classList.contains("run"))return;p.classList.add("run");var k=0;p.querySelectorAll(".m,.gap").forEach(function(e){e.style.animationDelay=(k++*.55)+"s"})}
+tabs.forEach(function(b){b.onclick=function(){tabs.forEach(function(x){x.setAttribute("aria-selected",x===b)});var g=b.dataset.t==="good";pb.classList.toggle("show",!g);pg.classList.toggle("show",g);runPhone(g?pg:pb)}});
+var vis=function(p){if(!("IntersectionObserver" in window)){p.classList.add("run");return}var o=new IntersectionObserver(function(a){if(a[0].isIntersecting&&getComputedStyle(p).display!=="none"){runPhone(p);o.disconnect()}},{threshold:.25});o.observe(p)};
+vis(pb);vis(pg);
+document.getElementById("d-good").addEventListener("transitionend",function(){});
+/* поява блоків */
+var els=document.querySelectorAll("section .wrap:not(.hero-grid)");els.forEach(function(e){e.classList.add("rv")});
+if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")})}else{var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.06});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add("in")})},5000)}
+/* згода на аналітику */
+var ID="zqgup81e3c",k="opl_consent",b=document.getElementById("ck"),s;try{s=localStorage.getItem(k)}catch(e){}
 function load(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",ID)}
-if(s==="y")load();else if(s!=="n")b.style.display="block";
+if(s==="y")load();else if(s!=="n")setTimeout(function(){b.style.display="block"},1200);
 document.getElementById("ck-y").onclick=function(){try{localStorage.setItem(k,"y")}catch(e){}b.style.display="none";load()};
 document.getElementById("ck-n").onclick=function(){try{localStorage.setItem(k,"n")}catch(e){}b.style.display="none"};
 })();
-</script>
-<script>(function(){var els=document.querySelectorAll("section .wrap:not(.hero-grid):not(.rv)");els.forEach(function(e){e.classList.add("rv")});
-if(!("IntersectionObserver" in window)){document.querySelectorAll(".rv").forEach(function(e){e.classList.add("in")});return}
-var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.08});
-document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});setTimeout(function(){document.querySelectorAll(".rv").forEach(function(e){e.classList.add("in")})},6000)})();</script></body></html>
+</script></body></html>
