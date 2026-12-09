@@ -77,7 +77,7 @@ footer{padding:36px 0 44px;font-size:14px;color:var(--mut)}footer a{display:inli
 .qt{display:flex;align-items:center;gap:14px;margin-bottom:22px}.qb{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}.qb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em2),var(--lime));border-radius:6px;transition:width .4s ease}
 .qx,.qback{width:44px;height:44px;border-radius:50%;border:0;background:var(--sand);color:var(--ink);font-size:22px;cursor:pointer;line-height:1}.qback{font-size:18px}.qback[hidden]{display:none}
 .qn{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-d);margin-bottom:8px}.qq{font-family:var(--serif);font-size:clamp(25px,4.4vw,31px);line-height:1.15;margin:0 0 6px;outline:0}.qs{color:var(--mut);font-size:15px;margin:0 0 20px}
-.opts{display:grid;gap:10px}.opt{display:flex;align-items:center;gap:14px;min-height:60px;padding:14px 18px;background:#fff;border:1.5px solid var(--line);border-radius:16px;font:600 16px/1.3 Inter,system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.opts{display:grid;gap:10px}.opts .btn{width:100%}.opt{display:flex;align-items:center;gap:14px;min-height:60px;padding:14px 18px;background:#fff;border:1.5px solid var(--line);border-radius:16px;font:600 16px/1.3 Inter,system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
 .opt:hover{border-color:var(--em2);transform:translateY(-1px)}.opt[aria-pressed=true]{border-color:var(--em2);background:var(--tint)}.opt:before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:#fff}.opt[aria-pressed=true]:before{border-color:var(--em);background:radial-gradient(circle,var(--em) 45%,#fff 50%)}
 .rec{background:linear-gradient(160deg,#00B07A,#005C41);color:#F2FFF8;border-radius:18px;padding:20px 22px;margin:2px 0 14px}.rec small{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:800;margin-bottom:6px}.rec b{font-family:var(--serif);font-size:24px;font-weight:600;display:block;margin-bottom:6px}.rec p{margin:0;font-size:15px;color:#D8F7E8;line-height:1.5}
 .qf{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.qf input[type=text]{width:100%;min-width:0}.qf label.chk{display:flex}.qc{min-width:0}.qf label{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:#33493f}.qf input[type=text]{font:500 16px Inter,system-ui,sans-serif;padding:0 15px;min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}.qf input[type=text]:focus{border-color:var(--em);outline:0;box-shadow:0 0 0 4px rgba(0,160,107,.18)}
@@ -101,13 +101,13 @@ html.js .ph .m,html.js .ph .gap{opacity:0}html.js .ph.run .m,html.js .ph.run .ga
 @media(prefers-reduced-motion:reduce){html.js .rv,html.js .ph .m,html.js .ph .gap{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}.btn,.opt{transition:none}.pay .stamp,.done .stamp{animation:none}}
 </style></head><body><script>document.documentElement.classList.add("js")</script>
 
-<header><div class="wrap"><span class="stamp">Оплачено</span><a class="btn sm" data-quiz href="https://t.me/vlad_dev_studio">Записатися</a></div></header>
+<header><div class="wrap"><span class="stamp">Оплачено</span><button type="button" class="btn sm" data-quiz>Записатися</button></div></header>
 
 <section class="hero"><div class="wrap hero-grid"><div>
 <div class="eyebrow">Приватна робота · 2–3 місця на місяць</div>
 <h1>Заявки є.<br><em>Оплат могло бути більше.</em></h1>
 <p class="lead">Система продажу для експертів у вашому голосі. Без тиску, з контролем.</p>
-<div class="cta" id="heroCta"><a class="btn" data-quiz href="https://t.me/vlad_dev_studio">Записатися на розбір <span aria-hidden="true">→</span></a><a class="tlink" href="diagnostic.html">Діагностична карта, 3 хв</a></div>
+<div class="cta" id="heroCta"><button type="button" class="btn" data-quiz>Записатися на розбір <span aria-hidden="true">→</span></button><a class="tlink" href="diagnostic.html">Діагностична карта, 3 хв</a></div>
 <p class="note">Безкоштовно · 4 питання, 1 хвилина</p>
 </div>
 <div class="pay" role="img" aria-label="Приклад сповіщення про оплату"><div class="row"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i><div><b>Оплату отримано</b><small>Програма · 8 тижнів</small></div></div><div class="sum">450 €</div><hr><small>Заявка в Direct → діагностика → дожим → оплата. Один процес замість випадку.</small><span class="stamp">Оплачено</span></div>
@@ -180,7 +180,7 @@ html.js .ph .m,html.js .ph .gap{opacity:0}html.js .ph.run .m,html.js .ph.run .ga
 <div class="grid">
 <div class="card hl"><span class="tag">ЗА ЗАЯВКОЮ</span><h3>PRIVATE</h3><div class="price">1 990 €</div><p class="mut">8 тижнів один на один</p>
 <ul class="ck"><li>Розбір до 30 ваших діалогів</li><li>Система продажу під вашу програму</li><li>4 особисті сесії</li><li>Скрипти й дожими у вашому голосі</li><li>Навчання адміністратора</li><li>Аудит «до/після»</li></ul>
-<a class="btn gold" data-quiz href="https://t.me/vlad_dev_studio">Подати заявку</a></div>
+<button type="button" class="btn gold" data-quiz>Подати заявку</button></div>
 <div class="card"><h3>Система</h3><div class="price">790 €</div><p class="mut">4 тижні</p><ul class="ck"><li>Розбір 20 діалогів</li><li>Скрипти під програму</li><li>2 сесії по 60 хв</li></ul></div>
 <div class="card"><h3>Партнер</h3><div class="price">390 €<span class="mut">/міс</span></div><p class="mut">Після PRIVATE або Системи</p><ul class="ck"><li>Щотижневий розбір</li><li>Стратегічна сесія</li><li>Пріоритет у Telegram</li></ul></div>
 <div class="card"><h3>Протокол</h3><div class="price">97 €</div><p class="mut">Самостійно</p><ul class="ck"><li>Гайд і скрипт діагностики</li><li>25 відповідей на заперечення</li><li>7 дожимів і лід-трекер</li></ul></div>
@@ -211,11 +211,11 @@ html.js .ph .m,html.js .ph .gap{opacity:0}html.js .ph.run .m,html.js .ph.run .ga
 <details><summary>Чому розбір безкоштовний?</summary><p>Щоб ви побачили на своїх даних, чи є що виправляти. Якщо нічого цінного не знайду, скажу це прямо.</p></details>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap"><div class="final"><h2>Почнемо з розбору</h2><p>Дайте відповідь на чотири короткі питання, і я скажу чесно, який формат вам підходить і чи потрібен він взагалі.</p><a class="btn gold" data-quiz href="https://t.me/vlad_dev_studio">Записатися на розбір <span aria-hidden="true">→</span></a></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="final"><h2>Почнемо з розбору</h2><p>Дайте відповідь на чотири короткі питання, і я скажу чесно, який формат вам підходить і чи потрібен він взагалі.</p><button type="button" class="btn gold" data-quiz>Записатися на розбір <span aria-hidden="true">→</span></button></div></div></section>
 
 <footer><div class="wrap">© Оплачено · <a href="privacy.html">Конфіденційність</a> · <a href="terms.html">Умови та відмова від відповідальності</a><br>Розрахунки й приклади на сайті є сценаріями, а не гарантією результату. Виконавець: [ДАНІ ВЛАДА: ПІБ, NIF, адреса, e-mail].</div></footer>
 
-<div class="stick" id="stick"><a class="btn" data-quiz href="https://t.me/vlad_dev_studio">Записатися на розбір →</a></div>
+<div class="stick" id="stick"><button type="button" class="btn" data-quiz>Записатися на розбір →</button></div>
 
 <div class="qz" id="qz" role="dialog" aria-modal="true" aria-labelledby="qq" hidden><div class="qc"><div class="qt"><button class="qback" id="qback" aria-label="Назад" hidden>←</button><div class="qb" aria-hidden="true"><i id="qbar"></i></div><button class="qx" id="qx" aria-label="Закрити">×</button></div><div id="qbody"></div></div></div>
 
@@ -234,23 +234,27 @@ var S=[
 var INS=["Перша відповідь у межах 30 хвилин. Це найдешевше, що можна виправити, і зазвичай найшвидше дає результат.","Зазвичай ціна лунає без діагностики. Виправляється двома-трьома питаннями до ціни.","Тихе «подумаю» ще не відмова. Потрібен дожим у день +1, +3, +7 з новою цінністю.","Почнемо з лід-трекера: статус, дата й наступний крок у кожної заявки. Далі стане видно, де саме витік."];
 var A={},i=0,qz=document.getElementById("qz"),body=document.getElementById("qbody"),bar=document.getElementById("qbar"),back=document.getElementById("qback"),last=null,sent=false;
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function open(e){if(e){e.preventDefault()}last=document.activeElement;qz.hidden=false;document.body.style.overflow="hidden";document.getElementById("stick").classList.remove("on");if(i>S.length)i=0;render()}
+function openQuiz(e){if(e){e.preventDefault()}last=document.activeElement;qz.hidden=false;document.body.style.overflow="hidden";document.getElementById("stick").classList.remove("on");if(i>S.length)i=0;render()}
 function close(){qz.hidden=true;document.body.style.overflow="";if(last&&last.focus)last.focus()}
+function tgUrl(){var r=rec();return "https://t.me/"+CONFIG.telegram+"?text="+encodeURIComponent("Добрий день! Хочу записатися на безкоштовний розбір.\nНіша: "+A.niche+"\nЗаявок на місяць: "+A.leads+"\nЦіна програми: "+A.check+"\nДе губляться оплати: "+A.pain+"\nРекомендація на сайті: "+r.n)}
 function rec(){var l=S[1].o.indexOf(A.leads),c=S[2].o.indexOf(A.check);
  if(c>=2&&l>=1)return{n:"PRIVATE",t:"Ваш потік і чек виправдовують роботу один на один. Спершу безкоштовний розбір, потім коротка розмова, щоб перевірити, що це вам підходить."};
  if((c>=1&&l>=1)||(c===3&&l===0))return{n:"Система",t:"Чотири тижні з розбором діалогів і скриптами під програму. Без повного супроводу, але з конкретним результатом. Розбір безкоштовний."};
  return{n:"Протокол",t:"Чесно: при такому потоці заявок і чеку приватна робота ще не окупиться. Почніть із «Протоколу» за 97 €, а розбір усе одно можу зробити безкоштовно."}}
 function render(){
- bar.style.width=Math.min(100,Math.round((i+1)/(S.length+1)*100))+"%";back.hidden=i===0;
+ bar.style.width=Math.min(100,Math.round((i+1)/(S.length+2)*100))+"%";back.hidden=i===0;
  if(i<S.length){var s=S[i];
   body.innerHTML='<div class="qn">Крок '+(i+1)+'/'+(S.length+1)+'</div><h2 class="qq" id="qq" tabindex="-1">'+s.n+'</h2><p class="qs">'+s.s+'</p><div class="opts">'+s.o.map(function(o){return'<button type="button" class="opt" aria-pressed="'+(A[s.k]===o)+'" data-v="'+esc(o)+'">'+esc(o)+'</button>'}).join("")+'</div>';
   body.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){A[s.k]=b.dataset.v;body.querySelectorAll(".opt").forEach(function(x){x.setAttribute("aria-pressed",x===b)});setTimeout(function(){i++;render()},230)}});
  }else if(i===S.length){var r=rec(),p=S[3].o.indexOf(A.pain);
-  body.innerHTML='<div class="qn">Останній крок</div><h2 class="qq" id="qq" tabindex="-1">Ваш профіль готовий</h2><div class="rec"><small>Вам ближче</small><b>'+r.n+'</b><p>'+r.t+'</p></div><p class="qs" style="margin-bottom:14px"><b style="color:var(--ink)">Що зробити першим:</b> '+INS[Math.max(p,0)]+'</p>'+
-  '<form class="qf" id="qf" novalidate><label>Ім\'я<input type="text" name="name" autocomplete="given-name" required></label><label>Telegram або Instagram<input type="text" name="contact" placeholder="@нік" autocapitalize="off" required></label><label>Посилання на профіль чи програму (за бажанням)<input type="text" name="link" inputmode="url" placeholder="https://..." autocapitalize="off"></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="chk"><input type="checkbox" name="consent"><span>Погоджуюсь, що Владислав зв\'яжеться зі мною щодо розбору й обробить дані для цієї мети згідно з <a href="privacy.html">Політикою конфіденційності</a>.</span></label><button class="btn" type="submit" id="qsend">Записатися на розбір</button><div class="msg" id="qm" role="status"></div></form>';
+  body.innerHTML='<div class="qn">Готово</div><h2 class="qq" id="qq" tabindex="-1">Ваш профіль готовий</h2><div class="rec"><small>Вам ближче</small><b>'+r.n+'</b><p>'+r.t+'</p></div><p class="qs" style="margin-bottom:16px"><b style="color:var(--ink)">Що зробити першим:</b> '+INS[Math.max(p,0)]+'</p><div class="opts"><button type="button" class="btn" id="qgo">Залишити заявку на розбір</button><a class="btn line" id="qtg" target="_blank" rel="noopener" href="'+tgUrl()+'">Написати мені в Telegram</a></div><p class="mut" style="margin:12px 0 0;text-align:center">Заявка: я отримаю ваші відповіді й напишу сам. Telegram: відкриється чат із готовим повідомленням.</p>';
+  document.getElementById("qgo").onclick=function(){i=S.length+1;render()};
+ }else if(i===S.length+1){
+  body.innerHTML='<div class="qn">Контакти</div><h2 class="qq" id="qq" tabindex="-1">Куди надіслати розбір?</h2><p class="qs">Відповім протягом 2 робочих днів.</p>'+
+  '<form class="qf" id="qf" novalidate><label>Ім\'я<input type="text" name="name" autocomplete="given-name" required></label><label>Telegram або Instagram<input type="text" name="contact" placeholder="@нік" autocapitalize="off" required></label><label>Посилання на профіль чи програму (за бажанням)<input type="text" name="link" inputmode="url" placeholder="https://..." autocapitalize="off"></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="chk"><input type="checkbox" name="consent"><span>Погоджуюсь, що Владислав зв\'яжеться зі мною щодо розбору й обробить дані для цієї мети згідно з <a href="privacy.html">Політикою конфіденційності</a>.</span></label><button class="btn" type="submit" id="qsend">Надіслати заявку</button><div class="msg" id="qm" role="status"></div></form>';
   document.getElementById("qf").onsubmit=submit;
  }else{
-  body.innerHTML='<div class="done"><span class="stamp">Прийнято</span><h3>Дякую, '+esc(A.name||"")+'</h3><p>Заявку отримано. Надішлю розбір протягом 2 робочих днів. Якщо це PRIVATE, ми спершу коротко поговоримо.</p><button class="btn line" type="button" id="qclose">Закрити</button></div>';
+  body.innerHTML='<div class="done"><span class="stamp">Прийнято</span><h3>Дякую!</h3><p>'+(A.viaTg?'Я відкрив Telegram із готовим повідомленням. Натисніть там «Надіслати», і я відповім протягом 2 робочих днів.':'Заявку отримано. Напишу вам протягом 2 робочих днів. Якщо це PRIVATE, ми спершу коротко поговоримо.')+'</p><button class="btn line" type="button" id="qclose">Закрити</button></div>';
   document.getElementById("qclose").onclick=close;bar.style.width="100%";back.hidden=true}
  var h=document.getElementById("qq");if(h)h.focus({preventScroll:true});
 }
@@ -262,14 +266,14 @@ function submit(e){e.preventDefault();var f=e.target,m=document.getElementById("
  var note="Ніша: "+A.niche+"; біль: "+A.pain+"; рекомендація: "+r.n;
  var payload={name:A.name,contact:d.contact.trim(),link:d.link||"",leads:A.leads,check:A.check,note:note,page:location.href,ts:new Date().toISOString()};
  function fallback(){var t="Добрий день! Хочу безкоштовний розбір. Ім'я: "+A.name+". Контакт: "+d.contact+". Ніша: "+A.niche+". Заявок: "+A.leads+". Ціна: "+A.check+". Біль: "+A.pain+".";
-  window.open("https://t.me/"+CONFIG.telegram+"?text="+encodeURIComponent(t),"_blank");sent=true;i=S.length+1;render()}
+  window.open("https://t.me/"+CONFIG.telegram+"?text="+encodeURIComponent(t),"_blank");sent=true;A.viaTg=1;i=S.length+2;render()}
  if(!CONFIG.endpoint){fallback();return}
- fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).then(function(x){return x.json()}).then(function(j){if(j&&j.ok){sent=true;i=S.length+1;render()}else throw 0}).catch(function(){say("err","Не вдалося надіслати. Напишіть мені у Telegram.");btn.disabled=false;btn.textContent="Записатися на розбір"});
+ fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).then(function(x){return x.json()}).then(function(j){if(j&&j.ok){sent=true;i=S.length+2;render()}else throw 0}).catch(function(){say("err","Не вдалося надіслати. Спробуйте ще раз або напишіть мені в Telegram.");btn.disabled=false;btn.textContent="Надіслати заявку"});
 }
 back.onclick=function(){if(i>0){i--;render()}};document.getElementById("qx").onclick=close;
 qz.addEventListener("click",function(e){if(e.target===qz)close()});
 document.addEventListener("keydown",function(e){if(qz.hidden)return;if(e.key==="Escape")close();if(e.key==="Tab"){var f=qz.querySelectorAll("button:not([hidden]),input:not(.hp),a[href]");if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
-document.querySelectorAll("[data-quiz]").forEach(function(a){a.addEventListener("click",open)});
+document.querySelectorAll("[data-quiz]").forEach(function(a){a.addEventListener("click",openQuiz)});
 /* липка кнопка на телефоні */
 var st=document.getElementById("stick"),hc=document.getElementById("heroCta");
 if("IntersectionObserver" in window){new IntersectionObserver(function(a){if(qz.hidden)st.classList.toggle("on",!a[0].isIntersecting)}).observe(hc)}
