@@ -3,7 +3,7 @@
 <title>Оплачено: приватна система продажу для експертів</title>
 <meta name="description" content="Заявки є. Оплат могло бути більше. Приватна робота один на один: розбір ваших діалогів, система продажу у вашому голосі, контроль щотижня.">
 <meta property="og:title" content="Оплачено: приватна система продажу для експертів"><meta property="og:description" content="Продавайте на рівні вашої експертності. Спокійно, без тиску, з контролем."><meta property="og:type" content="website">
-<style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#15181B"><meta property="og:image" content="https://vladwebstudio.github.io/oplacheno-site/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><style>
 :root{--paper:#F4F0E6;--ink:#15181B;--green:#17794F;--amber:#E8A33D;--line:#cfc8b6;--mut:#5b625f;--soft:#e7e1d1}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:var(--green)}.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
@@ -37,15 +37,52 @@ summary{padding:8px 0;min-height:44px;display:flex;align-items:center}footer a{d
 footer{padding:34px 0;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 @media(max-width:600px){section{padding:48px 0}.hero{padding:32px 0 52px}.btn{width:100%;text-align:center}header .btn{width:auto}.cta{flex-direction:column}.lead{font-size:18px}
 .demo table,.demo tbody,.demo tr,.demo td{display:block;width:100%}.demo tr:first-child{display:none}.demo tr{border:1px solid var(--line);border-radius:8px;margin:10px 0;background:#fff;padding:6px 0}.demo td{border:0;padding:6px 12px}.demo td:nth-child(1){font-weight:700;color:var(--green)}.demo td:nth-child(2):before{content:"Що знайшли: ";color:var(--mut)}.demo td:nth-child(3):before{content:"Що змінюємо за тиждень: ";color:var(--mut)}.demo{overflow:visible}}
-</style></head><body>
+
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.chat{position:relative;background:#1f2428;border:1px solid #2f363b;border-radius:18px;padding:16px 16px 26px;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 6px rgba(255,255,255,.03);transform:rotate(1.2deg)}
+.chat-h{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid #2f363b;font-size:14px}.chat-h i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#E8A33D,#17794F)}.chat-h span{margin-left:auto;font-size:12px;color:#8d968f}
+.b{max-width:84%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.4;margin:8px 0}.b.in{background:#2b3237;border-bottom-left-radius:4px}.b.out{background:#17794F;color:#fff;margin-left:auto;border-bottom-right-radius:4px}.b.ok{background:#E8A33D;color:#15181B;font-weight:600}
+.nudge{margin:10px auto;width:max-content;max-width:100%;font-size:12px;color:#E8A33D;border:1px dashed #E8A33D;border-radius:20px;padding:3px 12px}
+.chat .stamp.big{position:absolute;right:-10px;bottom:-16px;background:#15181B;font-size:20px;padding:4px 14px;transform:rotate(-7deg);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.ben{display:flex;flex-direction:column;gap:6px}.ben svg{width:44px;height:44px;padding:10px;border-radius:12px;background:#E3F3EA;stroke:var(--green);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.steps li:not(:last-child):after{content:"";position:absolute;left:32px;top:50px;bottom:-16px;width:2px;background:var(--line)}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:16px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.cmp th,.cmp td{padding:13px 14px;text-align:center;border-bottom:1px solid var(--line)}.cmp th:first-child,.cmp td:first-child{text-align:left;width:40%}.cmp tr:last-child td{border-bottom:0}.cmp thead th{font-size:14px;color:var(--mut);font-weight:600}.cmp .us{background:#E3F3EA;font-weight:700;color:var(--green)}.cmp thead .us{background:var(--green);color:#fff}.cmp .no{color:#aab0ac}
+.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(21,24,27,.1)}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:36px}.chat{transform:none;max-width:420px}}
+@media(max-width:600px){.cmp{font-size:14px}.cmp th,.cmp td{padding:10px 6px}.cmp th:first-child,.cmp td:first-child{width:36%}.steps li:not(:last-child):after{left:30px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+.g4{grid-template-columns:repeat(4,1fr);gap:26px}.ben h3{margin:0}.ben p{margin:0;font-size:16px}@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.g4{grid-template-columns:1fr}}
+
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}html.js .rv.in{opacity:1;transform:none}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes slam{0%{opacity:0;transform:rotate(-8deg) scale(2.2)}60%{opacity:1;transform:rotate(-8deg) scale(.94)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+html.js .chat>.b,html.js .chat>.nudge{opacity:0;animation:pop .5s ease forwards}
+html.js .chat>:nth-child(2){animation-delay:.5s}html.js .chat>:nth-child(3){animation-delay:1.4s}html.js .chat>:nth-child(4){animation-delay:2.3s}html.js .chat>:nth-child(5){animation-delay:3s}html.js .chat>:nth-child(6){animation-delay:3.9s}
+html.js .chat>.stamp.big{opacity:0;animation:slam .5s cubic-bezier(.2,.9,.3,1.2) 4.7s forwards}
+.leak{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;height:250px;margin-top:28px}
+.leak div{position:relative;border-radius:10px 10px 0 0;background:linear-gradient(#2f9a69,#17794F);display:flex;align-items:flex-start;justify-content:center;transition:height 1s ease}
+.leak div.lk{background:linear-gradient(#f0b85c,#E8A33D)}
+.leak em{position:absolute;top:-30px;font-style:normal;font-size:12px;font-weight:700;color:#8a5a0c;white-space:nowrap}
+.leaklab{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center;font-weight:600;font-size:15px;margin-top:10px}
+@media(max-width:600px){.leak{height:200px;gap:6px}.leaklab{gap:6px;font-size:12px}.leak em{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html.js .rv,html.js .chat>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
+</style></head><body><script>document.documentElement.classList.add("js")</script>
 
 <div class="dark"><header><div class="wrap"><span class="stamp">Оплачено</span><a class="btn sm" href="#form">Подати заявку</a></div></header>
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap hero-grid"><div>
 <h1>Заявки є.<br><span style="color:var(--amber)">Оплат могло бути більше.</span></h1>
 <p class="lead">Приватна система продажу для експертів: розбір ваших діалогів, скрипти у вашому голосі й контроль щотижня. Ви продаєте на рівні вашої експертності. Спокійно, без тиску й без вибачень за ціну.</p>
 <div class="cta"><a class="btn" href="#form">Подати заявку на безкоштовний розбір</a><a class="btn sec" href="diagnostic.html">Діагностична карта (3 хв)</a></div>
 <p class="sub">За опитуванням NP Digital (лютий 2026, 500 маркетологів) лише 3% команд відповідають на нову заявку за 5 хвилин, а 31% відповідають через добу й довше. <a href="https://neilpatel.com/marketing-stats/response-time-new-leads/" rel="noopener">Джерело</a></p>
-</div></section></div>
+</div>
+<div class="chat" role="img" aria-label="Приклад діалогу: від питання про ціну до оплати"><div class="chat-h"><i></i><b>Direct</b><span>приклад діалогу</span></div>
+<div class="b in">Скільки це коштує?</div>
+<div class="b out">Розкажіть коротко, яка ситуація й ціль. Тоді назву точну ціну.</div>
+<div class="b in">Дякую, подумаю</div>
+<div class="nudge">дожим · день +1 · нова цінність</div>
+<div class="b out">Надсилаю приклад і короткий план: кому підійде, а кому ні.</div>
+<div class="b in ok">Беру. Куди платити?</div>
+<span class="stamp big">Оплачено</span></div></div></section></div>
 
 <section><div class="wrap">
 <h2>Знайомо?</h2>
@@ -55,13 +92,21 @@ footer{padding:34px 0;font-size:14px;color:var(--mut);border-top:1px solid var(-
 <p class="lead" style="margin-top:26px">Ви експерт у своїй справі. Продаж не мусить бути тим, що відбирає сили й залишає неприємний осад. Він може бути спокійним, чітким і вашим.</p>
 </div></section>
 
+<section style="background:#fff;border-block:1px solid var(--line)"><div class="wrap rv">
+<h2>Де зникають оплати</h2>
+<p class="lead" style="font-size:19px">Зазвичай не на заявці, а на двох кроках після неї.</p>
+<div class="leak" role="img" aria-label="Схема воронки: заявка, відповідь, ціна, подумаю, оплата. Найбільші втрати на кроках «ціна» і «подумаю»"><div style="height:100%"></div><div style="height:78%"></div><div class="lk" style="height:52%"><em>тут зникають</em></div><div class="lk" style="height:34%"><em>тут зникають</em></div><div style="height:20%"></div></div>
+<div class="leaklab"><span>Заявка</span><span>Відповідь</span><span>Ціна</span><span>«Подумаю»</span><span>Оплата</span></div>
+<p class="mut" style="margin-top:12px">Схема для пояснення, не статистика. У вашому розборі будуть ваші реальні цифри.</p>
+</div></section>
+
 <section style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
 <h2>Яким це стає</h2>
-<div class="grid">
-<div><h3>Спокій</h3><p>Кожна заявка має статус, дату й наступний крок. Вранці ви знаєте, з чого почати.</p></div>
-<div><h3>Впевненість</h3><p>Ви знаєте, що сказати на «дорого», «подумаю» й «порадимось». Ціну називаєте без вибачень.</p></div>
-<div><h3>Контроль</h3><p>Ви бачите воронку в цифрах і знаєте, де саме люди зупиняються й чому.</p></div>
-<div><h3>Присутність</h3><p>Ви не залишаєтесь із системою наодинці. Поруч той, хто дивиться ваші розмови й підказує.</p></div>
+<div class="grid g4">
+<div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg><h3>Спокій</h3><p>Кожна заявка має статус, дату й наступний крок. Вранці ви знаєте, з чого почати.</p></div>
+<div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 9.5"/></svg><h3>Впевненість</h3><p>Ви знаєте, що сказати на «дорого», «подумаю» й «порадимось». Ціну називаєте без вибачень.</p></div>
+<div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><h3>Контроль</h3><p>Ви бачите воронку в цифрах і знаєте, де саме люди зупиняються й чому.</p></div>
+<div class="ben"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><h3>Присутність</h3><p>Ви не залишаєтесь із системою наодинці. Поруч той, хто дивиться ваші розмови й підказує.</p></div>
 </div></div></section>
 
 <section><div class="wrap">
@@ -71,6 +116,18 @@ footer{padding:34px 0;font-size:14px;color:var(--mut);border-top:1px solid var(-
 <li><b>Приватна робота.</b> Беремо ваші діалоги, вашу програму й ваш голос. Будуємо систему продажу, яка звучить як ви, і навчаємо вас чи вашого адміністратора.</li>
 <li><b>Контроль.</b> Щотижня розбираємо нові розмови за карткою оцінки. Ви бачите динаміку, а не здогадки.</li>
 </ol>
+</div></section>
+
+<section><div class="wrap">
+<h2>Чим це відрізняється</h2>
+<table class="cmp"><thead><tr><th></th><th>Курс з продажів</th><th>Аудит відділу продажів</th><th class="us">Оплачено</th></tr></thead><tbody>
+<tr><td>Працюємо з вашими діалогами</td><td class="no">—</td><td>✓</td><td class="us">✓</td></tr>
+<tr><td>Скрипти у вашому голосі</td><td class="no">—</td><td class="no">—</td><td class="us">✓</td></tr>
+<tr><td>Для одного експерта, не колл-центру</td><td>✓</td><td class="no">—</td><td class="us">✓</td></tr>
+<tr><td>Контроль щотижня після запуску</td><td class="no">—</td><td class="no">—</td><td class="us">✓</td></tr>
+<tr><td>Без тиску й «закривання»</td><td class="no">—</td><td class="no">—</td><td class="us">✓</td></tr>
+</tbody></table>
+<p class="mut" style="margin-top:10px">Типові формати на ринку. Деталі залежать від виконавця.</p>
 </div></section>
 
 <section style="background:#fff;border-block:1px solid var(--line)" id="price"><div class="wrap">
@@ -169,4 +226,7 @@ document.getElementById("ck-y").onclick=function(){try{localStorage.setItem(k,"y
 document.getElementById("ck-n").onclick=function(){try{localStorage.setItem(k,"n")}catch(e){}b.style.display="none"};
 })();
 </script>
-</body></html>
+<script>(function(){var els=document.querySelectorAll("section .wrap:not(.hero-grid):not(.rv)");els.forEach(function(e){e.classList.add("rv")});
+if(!("IntersectionObserver" in window)){document.querySelectorAll(".rv").forEach(function(e){e.classList.add("in")});return}
+var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.08});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});setTimeout(function(){document.querySelectorAll(".rv").forEach(function(e){e.classList.add("in")})},6000)})();</script></body></html>
