@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Діагностична карта продажів для експерта · Оплачено</title>
+<meta name="description" content="10 питань за 3 хвилини: де ваші заявки втрачаються між першою відповіддю й оплатою, і скільки це може коштувати.">
+<style>
+:root{--paper:#F4F0E6;--ink:#15181B;--green:#17794F;--amber:#E8A33D;--line:#cfc8b6;--mut:#5b625f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+.stamp{display:inline-block;border:3px solid var(--green);color:var(--green);font-weight:800;letter-spacing:2px;padding:2px 10px;transform:rotate(-4deg);text-transform:uppercase;font-size:15px;border-radius:4px}
+h1{font-size:30px;line-height:1.15;margin:18px 0 8px}h2{font-size:22px;margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin:16px 0}
+.btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:8px;padding:14px 22px;font-size:17px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.btn:focus-visible,.opt:focus-within{outline:3px solid var(--amber);outline-offset:2px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 0 14px}.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .25s}
+.opt{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--green)}.opt input{margin-right:10px;accent-color:var(--green)}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row label{flex:1;min-width:150px;font-size:14px;color:var(--mut)}
+input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;font-size:17px;margin-top:4px}
+.score{font-size:54px;font-weight:800;color:var(--green);line-height:1}
+.tier{display:inline-block;padding:3px 12px;border-radius:20px;font-weight:700;font-size:14px;background:var(--amber);color:var(--ink)}
+.loss{background:#FFF3D6;border-left:5px solid var(--amber);padding:12px 16px;border-radius:2px;margin:12px 0}
+ul{padding-left:20px}li{margin:4px 0}.hide{display:none}
+.hint{font-size:14px;color:var(--mut);margin-top:6px}
+</style></head><body><div class="wrap">
+<span class="stamp">Оплачено</span>
+<section id="intro">
+<h1>Діагностична карта продажів для експерта</h1>
+<p>10 питань за 3 хвилини. Покажу, на якому етапі між заявкою й оплатою ви найімовірніше втрачаєте людей, і скільки це може коштувати на місяць.</p>
+<div class="card"><b>Як це працює.</b> Відповідайте чесно про те, як є зараз, а не як мало б бути. Результат побачите одразу. Дані не надсилаються нікуди, поки ви самі не натиснете кнопку.</div>
+<button class="btn" id="start">Почати</button>
+<p class="mut">Це самооцінка, а не вимір. Вона показує напрямок, а не точну цифру.</p>
+</section>
+
+<section id="quiz" class="hide">
+<div class="bar"><i id="prog"></i></div>
+<div class="mut" id="qn"></div>
+<h2 id="qt"></h2>
+<div id="opts" role="radiogroup" aria-labelledby="qt"></div>
+<div style="margin-top:14px"><button class="btn sec" id="back">Назад</button></div>
+</section>
+
+<section id="calc" class="hide">
+<h2>Ваші цифри</h2>
+<p>Щоб порахувати, що це означає в грошах:</p>
+<div class="row">
+<label>Заявок на місяць<input type="number" id="n" min="1" value="40"></label>
+<label>Середній чек, €<input type="number" id="p" min="1" value="400"></label>
+<label>Оплат з 100 заявок<input type="number" id="c" min="0" max="100" value="5"></label>
+</div>
+<div class="hint">Якщо не знаєте точно, поставте приблизно. Можна змінити пізніше.</div>
+<div style="margin-top:14px"><button class="btn" id="show">Показати результат</button></div>
+</section>
+
+<section id="res" class="hide">
+<div class="card">
+<div class="mut">Ваш результат</div>
+<div class="score" id="sc">0</div><div class="mut">з 20 балів</div>
+<p><span class="tier" id="tier"></span></p>
+<p id="desc"></p>
+</div>
+<div class="card"><h2>Де ви найімовірніше втрачаєте</h2><ul id="weak"></ul></div>
+<div class="loss" id="loss"></div>
+<div class="card">
+<h2>Що робити далі</h2>
+<p id="next"></p>
+<a class="btn" id="tg" href="#" target="_blank" rel="noopener">Отримати безкоштовний розбір у Telegram</a>
+<p class="hint">Напишіть мені, і я надішлю розбір вашого шляху від реклами до першої відповіді. Без зобов'язань.</p>
+</div>
+<button class="btn sec" id="again">Пройти ще раз</button>
+<p class="mut" style="margin-top:24px">Розрахунок це сценарій, а не обіцянка. Результат залежить від продукту, трафіку й ваших дій. Орієнтир ринку: за опитуванням NP Digital (лютий 2026, 500 маркетологів) лише 3% команд відповідають на заявку за 5 хвилин, а 31% відповідають через добу й довше.</p>
+</section>
+</div>
+<script>
+var CONFIG={telegram:"vlad_dev_studio"};
+var Q=[
+{t:"Як швидко ви зазвичай відповідаєте на нову заявку?",k:"Швидкість першої відповіді",a:["Більше доби або по-різному","Протягом кількох годин","До 30 хвилин у робочий час"]},
+{t:"Хто відповідає на заявки?",k:"Хто веде розмову",a:["Хто-небудь, коли є час","Я сама/сам, але без розкладу","Закріплена людина або чіткий розклад"]},
+{t:"Чи є у вас письмовий скрипт діагностики (питання, у якому порядку)?",k:"Структура розмови",a:["Ні, веду з голови","Є нотатки, але не завжди користуюся","Так, скрипт і ним користуються"]},
+{t:"Чи ставите ви питання про ситуацію й ціль людини до того, як назвати ціну?",k:"Діагностика перед ціною",a:["Зазвичай одразу кажу ціну","Іноді","Завжди, ціна лише після цього"]},
+{t:"Що ви робите, коли людина каже «дорого»?",k:"Робота із запереченням",a:["Знижую ціну або мовчу","Пояснюю цінність загалом","Уточнюю причину й відповідаю на неї"]},
+{t:"Чи домовляєтесь ви про конкретний наступний крок з датою?",k:"Наступний крок",a:["Ні: «пишіть, якщо що»","Іноді","Завжди: дія, дата, хто робить"]},
+{t:"Чи робите дожим людям, які замовкли?",k:"Дожим",a:["Ні","Один раз або як пригадаю","Так, за розкладом протягом 2 тижнів"]},
+{t:"Чи фіксуєте ви заявки й статуси (таблиця, CRM)?",k:"Облік заявок",a:["Ні, у переписках","Частково","Так, кожна заявка має статус"]},
+{t:"Чи знаєте ви, з якої причини люди відмовляються?",k:"Причини відмов",a:["Ні","Здогадуюсь","Так, записую кожну причину"]},
+{t:"Чи переглядаєте ви власні розмови продажу, щоб покращити їх?",k:"Розбір розмов",a:["Ніколи","Рідко, коли щось пішло не так","Регулярно, є критерії оцінки"]}];
+var i=0,ans=[],$=function(id){return document.getElementById(id)};
+function show(id){["intro","quiz","calc","res"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});window.scrollTo(0,0)}
+function render(){
+ var q=Q[i];$("qn").textContent="Питання "+(i+1)+" з "+Q.length;$("qt").textContent=q.t;$("prog").style.width=(i/Q.length*100)+"%";
+ var h="";q.a.forEach(function(a,j){h+='<label class="opt"><input type="radio" name="o" value="'+j+'"'+(ans[i]===j?" checked":"")+'>'+a+'</label>'});
+ $("opts").innerHTML=h;
+ Array.prototype.forEach.call(document.querySelectorAll('input[name=o]'),function(r){r.addEventListener("change",function(){ans[i]=+r.value;setTimeout(next,180)})});
+ $("back").style.visibility=i?"visible":"hidden";
+}
+function next(){if(i<Q.length-1){i++;render()}else{$("prog").style.width="100%";show("calc")}}
+$("start").onclick=function(){i=0;ans=[];show("quiz");render()};
+$("back").onclick=function(){if(i>0){i--;render()}};
+$("again").onclick=function(){show("intro")};
+function fmt(x){return Math.round(x).toLocaleString("uk-UA")}
+$("show").onclick=function(){
+ var n=Math.max(0,+$("n").value||0),p=Math.max(0,+$("p").value||0),c=Math.min(100,Math.max(0,+$("c").value||0));
+ var sum=ans.reduce(function(a,b){return a+b},0);$("sc").textContent=sum;
+ var tier,desc,nxt;
+ if(sum<=8){tier="Багато втрат";desc="У вашому процесі продажу немає опори на систему. Це нормально для експерта, який продає сам: більшість починає саме так. Тут найбільше потенціалу покращити без зайвих витрат.";nxt="Почніть з безкоштовного розбору: я покажу 3 головні місця втрат саме у вашому акаунті. Для самостійної роботи є «Протокол» (97 €): скрипт діагностики, дожими, відповіді на заперечення."}
+ else if(sum<=14){tier="Є основа, є втрати";desc="Частина процесу працює, але є місця, де людина випадає. Часто це дожим, робота із запереченням або відсутність обліку.";nxt="Вам підійде «Система» (розбір ваших діалогів, скрипти під вашу програму, навчання) або приватна робота PRIVATE, якщо у вас 30+ заявок на місяць."}
+ else{tier="Сильний процес";desc="У вас вже є система. Перевірте не процес, а якість: чи відповідає практика скрипту, і де слабкі діалоги.";nxt="Вам, імовірно, підійде регулярний розбір розмов («Партнер»): щотижня видно слабкі місця й дії на наступний тиждень."}
+ $("tier").textContent=tier;$("desc").textContent=desc;$("next").textContent=nxt;
+ var w=ans.map(function(a,k){return{k:Q[k].k,a:a,i:k}}).filter(function(x){return x.a===0}).slice(0,4);
+ if(!w.length)w=ans.map(function(a,k){return{k:Q[k].k,a:a}}).filter(function(x){return x.a===1}).slice(0,3);
+ $("weak").innerHTML=w.length?w.map(function(x){return"<li>"+x.k+"</li>"}).join(""):"<li>Явних слабких місць за вашими відповідями немає. Варто перевірити їх на реальних діалогах.</li>";
+ var now=n*c/100*p,gain=n*0.01*p;
+ $("loss").innerHTML="<b>Що це може означати в грошах.</b><br>Зараз за вашими цифрами: приблизно "+fmt(n*c/100)+" оплат і "+fmt(now)+" € на місяць. Кожен додатковий 1% конверсії (це приклад, не обіцянка) дорівнює "+fmt(gain)+" € на місяць, або "+fmt(gain*12)+" € на рік.";
+ var msg="Добрий день! Пройшов(ла) діагностичну карту: "+sum+" з 20. Хочу безкоштовний розбір.";
+ $("tg").href="https://t.me/"+CONFIG.telegram+"?text="+encodeURIComponent(msg);
+ show("res");
+};
+</script></body></html>

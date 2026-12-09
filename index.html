@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Оплачено: приватна система продажу для експертів</title>
+<meta name="description" content="Заявки є. Оплат могло бути більше. Приватна робота один на один: розбір ваших діалогів, система продажу у вашому голосі, контроль щотижня.">
+<meta property="og:title" content="Оплачено: приватна система продажу для експертів"><meta property="og:description" content="Продавайте на рівні вашої експертності. Спокійно, без тиску, з контролем."><meta property="og:type" content="website">
+<style>
+:root{--paper:#F4F0E6;--ink:#15181B;--green:#17794F;--amber:#E8A33D;--line:#cfc8b6;--mut:#5b625f;--soft:#e7e1d1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--green)}.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.stamp{display:inline-block;border:3px solid var(--green);color:var(--green);font-weight:800;letter-spacing:2px;padding:2px 10px;transform:rotate(-4deg);text-transform:uppercase;font-size:16px;border-radius:4px}
+.dark .stamp{border-color:#6fd3a2;color:#6fd3a2}
+header{padding:18px 0}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:6px;padding:15px 26px;font-size:17px;font-weight:600;cursor:pointer;text-decoration:none;letter-spacing:.2px}
+.btn.sec{background:transparent;color:inherit;border:1.5px solid currentColor}.btn.sm{padding:10px 18px;font-size:15px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+section{padding:72px 0}h1{font-size:clamp(34px,6vw,60px);line-height:1.06;margin:0 0 20px;letter-spacing:-1px;font-weight:700}h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;margin:0 0 20px;letter-spacing:-.5px}h3{margin:0 0 8px;font-size:20px}
+.lead{font-size:clamp(18px,2.2vw,22px);max-width:660px;opacity:.92}.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.dark{background:var(--ink);color:#F4F0E6}.dark a{color:#9ad9b8}.dark .btn{color:#fff}
+.hero{padding:56px 0 84px}.sub{font-size:14px;opacity:.7;margin-top:18px;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}.card.hl{border:2px solid var(--green);position:relative}
+.tag{position:absolute;top:-13px;left:20px;background:var(--green);color:#fff;font-size:13px;font-weight:700;padding:3px 12px;border-radius:12px;letter-spacing:.5px}
+.price{font-size:34px;font-weight:800;color:var(--green);margin:6px 0 2px}.mut{color:var(--mut);font-size:14px}
+.feel{border-left:4px solid var(--amber);padding:4px 0 4px 18px;margin:16px 0;font-size:20px}
+ul.ck{list-style:none;padding:0;margin:12px 0 0}ul.ck li{padding-left:26px;position:relative;margin:7px 0}ul.ck li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.steps{list-style:none;padding:0;display:grid;gap:14px;counter-reset:s}.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px 18px 62px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;text-align:center;line-height:30px}
+details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:600}
+form{display:grid;gap:14px;max-width:580px}label{font-size:14px;display:grid;gap:5px;opacity:.9}
+input,textarea,select{font:inherit;padding:13px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.msg{padding:12px;border-radius:8px;display:none;color:var(--ink)}.msg.ok{display:block;background:#E3F3EA}.msg.err{display:block;background:#FFF3D6}
+.hp{position:absolute;left:-9999px;opacity:0;height:0}
+.demo{border:2px dashed var(--amber);background:#FFF9E8;padding:22px;border-radius:10px}
+.demo{overflow-x:auto}.demo table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;table-layout:fixed}.demo td,.demo th{word-break:break-word}.demo th,.demo td{border:1px solid var(--line);padding:8px 10px;text-align:left}.demo th{background:var(--green);color:#fff}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+footer{padding:34px 0;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+</style></head><body>
+
+<div class="dark"><header><div class="wrap"><span class="stamp">Оплачено</span><a class="btn sm" href="#form">Подати заявку</a></div></header>
+<section class="hero"><div class="wrap">
+<h1>Заявки є. Оплат могло бути більше.</h1>
+<p class="lead">Приватна система продажу для експертів: розбір ваших діалогів, скрипти у вашому голосі й контроль щотижня. Ви продаєте на рівні вашої експертності. Спокійно, без тиску й без вибачень за ціну.</p>
+<div class="cta"><a class="btn" href="#form">Подати заявку на безкоштовний розбір</a><a class="btn sec" href="diagnostic.html">Діагностична карта (3 хв)</a></div>
+<p class="sub">За опитуванням NP Digital (лютий 2026, 500 маркетологів) лише 3% команд відповідають на нову заявку за 5 хвилин, а 31% відповідають через добу й довше. <a href="https://neilpatel.com/marketing-stats/response-time-new-leads/" rel="noopener">Джерело</a></p>
+</div></section></div>
+
+<section><div class="wrap">
+<h2>Знайомо?</h2>
+<div class="feel">Ви відкриваєте Direct уранці й не впевнені, кому вже відповіли, а кому ні.</div>
+<div class="feel">Ви називаєте ціну, людина зникає, і ви думаєте: «Напевно, дорого».</div>
+<div class="feel">Заявки приходять з реклами, яку ви оплатили, а що з ними сталося потім, ви достеменно не знаєте.</div>
+<p class="lead" style="margin-top:26px">Ви експерт у своїй справі. Продаж не мусить бути тим, що відбирає сили й залишає неприємний осад. Він може бути спокійним, чітким і вашим.</p>
+</div></section>
+
+<section style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+<h2>Яким це стає</h2>
+<div class="grid">
+<div><h3>Спокій</h3><p>Кожна заявка має статус, дату й наступний крок. Вранці ви знаєте, з чого почати.</p></div>
+<div><h3>Впевненість</h3><p>Ви знаєте, що сказати на «дорого», «подумаю» й «порадимось». Ціну називаєте без вибачень.</p></div>
+<div><h3>Контроль</h3><p>Ви бачите воронку в цифрах і знаєте, де саме люди зупиняються й чому.</p></div>
+<div><h3>Присутність</h3><p>Ви не залишаєтесь із системою наодинці. Поруч той, хто дивиться ваші розмови й підказує.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>Як ми працюємо</h2>
+<ol class="steps">
+<li><b>Розбір (безкоштовно).</b> Дивлюся, що відбувається із заявкою у вашому Direct: швидкість, питання, ціна, наступний крок, дожим. Один аркуш: три місця, де люди зупиняються.</li>
+<li><b>Приватна робота.</b> Беремо ваші діалоги, вашу програму й ваш голос. Будуємо систему продажу, яка звучить як ви, і навчаємо вас чи вашого адміністратора.</li>
+<li><b>Контроль.</b> Щотижня розбираємо нові розмови за карткою оцінки. Ви бачите динаміку, а не здогадки.</li>
+</ol>
+</div></section>
+
+<section style="background:#fff;border-block:1px solid var(--line)" id="price"><div class="wrap">
+<h2>Формати</h2>
+<div class="grid">
+<div class="card hl"><span class="tag">ПРИВАТНО · ЗА ЗАЯВКОЮ</span><h3>PRIVATE</h3><div class="price">1 990 €</div><p class="mut">8 тижнів один на один. 2–3 місця на місяць.</p>
+<ul class="ck"><li>Розбір до 30 ваших діалогів</li><li>Архітектура продажів під вашу програму</li><li>4 особисті сесії</li><li>Живий розбір перших 10 нових розмов</li><li>Скрипти й дожими у вашому голосі</li><li>Навчання адміністратора або менеджера</li><li>Особистий канал у Telegram</li><li>Підсумковий аудит «до/після»</li></ul>
+<p class="mut">Оплата: 50/50 або три платежі.</p></div>
+<div class="card"><h3>Система</h3><div class="price">790 €</div><p class="mut">4 тижні</p>
+<ul class="ck"><li>Розбір 20 діалогів</li><li>Скрипти під вашу програму</li><li>Лід-трекер</li><li>2 сесії по 60 хв</li><li>14 днів підтримки</li></ul></div>
+<div class="card"><h3>Партнер</h3><div class="price">390 €/міс</div><p class="mut">Після PRIVATE або Системи</p>
+<ul class="ck"><li>Щотижневий розбір розмов</li><li>Письмовий коментар</li><li>Стратегічна сесія щомісяця</li><li>Пріоритет у Telegram</li></ul></div>
+<div class="card"><h3>Протокол</h3><div class="price">97 €</div><p class="mut">Самостійно</p>
+<ul class="ck"><li>Гайд і скрипт діагностики</li><li>25 відповідей на заперечення</li><li>7 дожимів</li><li>Лід-трекер (таблиця)</li></ul></div>
+</div>
+<p class="mut" style="margin-top:16px">Ціни в євро. Договір і рахунок до оплати. Повернення: «Протокол» 7 днів, якщо матеріалами не користувались; «Система» та «PRIVATE»: 50% після першої сесії, якщо формат не підходить. Повні умови в договорі. Ми не гарантуємо зростання продажів: воно залежить від продукту, трафіку й ваших дій.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Як виглядає розбір</h2>
+<div class="demo"><b>Приклад на вигаданому експерті, щоб показати формат. Це не реальний клієнт.</b>
+<table><tr><th>Що перевіряємо</th><th>Що знайшли</th><th>Що змінюємо за тиждень</th></tr>
+<tr><td>Перша відповідь</td><td>Через 5 годин у середньому</td><td>Шаблон першої відповіді й розклад: до 30 хв у робочий час</td></tr>
+<tr><td>Діагностика</td><td>Ціна називається в 2-му повідомленні</td><td>3 питання про ситуацію й ціль до ціни</td></tr>
+<tr><td>Після «подумаю»</td><td>Дожим відсутній</td><td>Дожим у день +1, +3, +7 з новою цінністю</td></tr></table>
+<p class="mut">Цифри вигадані. У вашому розборі будуть ваші реальні дані.</p></div>
+<h3 style="margin-top:34px">Хто за цим</h3>
+<p>Владислав, продюсер-маркетолог. Понад 5 років у продажах, понад 500 проведених діагностик. Працюю зі скриптами, CRM-таблицями й ШІ-розбором розмов. Беру 2–3 приватні проєкти на місяць, бо кожен веду особисто.</p>
+</div></section>
+
+<section><div class="wrap"><h2>Кейси</h2>
+<p class="lead">Я відкрито набираю перших клієнтів, тому реальних кейсів поки немає, і вигаданих я не показую. Перші 3 приватні проєкти беру за пілотною ціною в обмін на письмовий кейс із вашим дозволом: PRIVATE 990 € замість 1 990 € або «Система» 490 € замість 790 €. Усі цифри в кейсі будуть вашими, з вашої таблиці.</p>
+<div class="cta"><a class="btn" href="#form">Забронювати пілотне місце</a></div></div></section>
+<section style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+<h2>Питання</h2>
+<details><summary>Ви гарантуєте зростання продажів?</summary><p>Ні, і це чесно. Результат залежить від продукту, трафіку й ваших дій. Я гарантую розбір ваших діалогів, конкретні скрипти, сесії й контроль. Якщо після першої сесії відчуєте, що формат не підходить, повернемо 50%.</p></details>
+<details><summary>Чим це відрізняється від курсу з продажів?</summary><p>Курс дає загальні знання. Я працюю з вашими діалогами, вашою програмою й вашим голосом і налаштовую процес, а потім контролюю його.</p></details>
+<details><summary>Що з конфіденційністю розмов моїх клієнтів?</summary><p>Імена й контакти прибираю до аналізу. Є договір з NDA й угода про обробку даних. Записи видаляю через 30 днів після завершення. Записи приймаю лише там, де учасників попередили.</p></details>
+<details><summary>ШІ замінить мене в розмовах?</summary><p>Ні. ШІ допомагає оцінювати розмови, а висновки й коментар даю я. Розмови ведете ви.</p></details>
+<details><summary>Я працюю зі здоров'ям. Це можливо?</summary><p>Так, але без медичних обіцянок у скриптах. Ми працюємо над процесом спілкування, не над діагнозами.</p></details>
+<details><summary>Скільки часу це забере?</summary><p>Анкета 15 хвилин, сесії за графіком, далі ви працюєте за новим процесом. У PRIVATE близько 2–3 годин на тиждень.</p></details>
+<details><summary>Чому розбір безкоштовний?</summary><p>Щоб ви побачили на своїх даних, чи є що виправляти. Якщо нічого цінного не знайду, скажу це прямо.</p></details>
+<details><summary>Що з оплатою й документами?</summary><p>Договір, рахунок, оплата банківським переказом. Умови повернення прописані в договорі.</p></details>
+</div></section>
+
+<div class="dark" id="form"><section><div class="wrap">
+<h2>Заявка на безкоштовний розбір</h2>
+<p class="lead">Залиште контакт і посилання на ваш Instagram чи сторінку програми. Надішлю розбір протягом 2 робочих днів. Для PRIVATE ми потім коротко поговоримо, щоб перевірити, що це вам підходить.</p>
+<form id="f" novalidate style="margin-top:22px">
+<label>Ім'я<input name="name" required autocomplete="name"></label>
+<label>Telegram або Instagram (нік)<input name="contact" required placeholder="@нік"></label>
+<label>Посилання на профіль чи програму<input name="link" placeholder="https://..."></label>
+<label>Скільки заявок на місяць?<select name="leads"><option value="">не знаю</option><option>до 15</option><option>15–40</option><option>40–100</option><option>100+</option></select></label>
+<label>Яка ціна вашої програми?<select name="check"><option value="">не вказувати</option><option>до 300 €</option><option>300–1000 €</option><option>1000–3000 €</option><option>3000 € і більше</option></select></label>
+<label>Що найбільше турбує?<textarea name="note" rows="3"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk"><input type="checkbox" name="consent" required style="margin-top:4px"><span>Погоджуюсь, що Владислав зв'яжеться зі мною щодо розбору й обробить ці дані для цієї мети згідно з <a href="privacy.html">Політикою конфіденційності</a>.</span></label>
+<button class="btn" type="submit" id="send">Надіслати заявку</button>
+<div class="msg" id="m" role="status"></div>
+</form>
+<p style="margin-top:20px">Або напишіть напряму: <a href="#" id="tgl">Telegram</a></p>
+</div></section></div>
+
+<footer><div class="wrap">© Оплачено · <a href="privacy.html">Конфіденційність</a> · <a href="terms.html">Умови та відмова від відповідальності</a><br>Розрахунки й приклади на сайті є сценаріями, а не гарантією результату. Виконавець: [ДАНІ ВЛАДА: ПІБ, NIF, адреса, e-mail].</div></footer>
+
+<script>
+/* НАЛАШТУВАННЯ: вставте URL веб-застосунку Google Apps Script (див. README_деплой.md) */
+var CONFIG={endpoint:"",telegram:"vlad_dev_studio"};
+document.getElementById("tgl").href="https://t.me/"+CONFIG.telegram;
+var f=document.getElementById("f"),m=document.getElementById("m"),sent=false;
+function say(c,t){m.className="msg "+c;m.textContent=t}
+f.addEventListener("submit",function(e){
+ e.preventDefault();if(sent)return;
+ var d=Object.fromEntries(new FormData(f).entries());
+ if(d.website)return;
+ if(!d.name||!d.contact||!f.consent.checked){say("err","Заповніть ім'я, контакт і поставте галочку згоди.");return}
+ var btn=document.getElementById("send");btn.disabled=true;btn.textContent="Надсилаю...";
+ var payload={name:d.name,contact:d.contact,link:d.link||"",leads:d.leads||"",check:d.check||"",note:d.note||"",page:location.href,ts:new Date().toISOString()};
+ function fallback(){
+  var t="Добрий день! Хочу безкоштовний розбір. Ім'я: "+d.name+". Контакт: "+d.contact+(d.link?". Посилання: "+d.link:"")+".";
+  window.open("https://t.me/"+CONFIG.telegram+"?text="+encodeURIComponent(t),"_blank");
+  say("ok","Відкрив Telegram з готовим повідомленням. Натисніть «Надіслати» там.");btn.disabled=false;btn.textContent="Надіслати заявку";
+ }
+ if(!CONFIG.endpoint){fallback();return}
+ fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+ .then(function(r){return r.json()}).then(function(j){
+   if(j&&j.ok){sent=true;say("ok","Дякую. Заявку отримано. Надішлю розбір протягом 2 робочих днів.");btn.textContent="Надіслано"}else throw new Error("bad")
+ }).catch(function(){say("err","Не вдалося надіслати. Напишіть мені у Telegram.");btn.disabled=false;btn.textContent="Надіслати заявку";});
+});
+</script></body></html>
