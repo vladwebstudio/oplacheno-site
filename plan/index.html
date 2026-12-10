@@ -71,6 +71,13 @@ svg#ln{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}svg#l
 .nd.done{transition:border-color .6s,background .6s}.cb{transition:background .35s,color .35s,border-color .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}@keyframes cbp{0%{transform:scale(1)}35%{transform:scale(1.5)}100%{transform:scale(1)}}
 .rg{position:fixed;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid #2E9E6B;pointer-events:none;z-index:59;animation:rgx 1.1s cubic-bezier(.2,.6,.3,1) forwards}@keyframes rgx{from{transform:scale(1);opacity:.7}to{transform:scale(16);opacity:0;border-width:1px}}
 .dg button{transition:background .3s,color .3s,border-color .3s,transform .2s}.dg button:not(:disabled):active{transform:scale(.92)}
+.nd.app{width:380px;padding:12px;background:#fff;border:1.5px solid var(--line);border-radius:22px;box-shadow:0 12px 26px -18px rgba(217,26,71,.4)}
+.ap{display:block;text-decoration:none;color:inherit;cursor:pointer}.ap-t{display:block;font:600 11px var(--mono);letter-spacing:.26em;color:var(--red);margin:4px 6px 10px}
+.ap-s{background:#0F1220;border-radius:14px;padding:10px;transition:box-shadow .3s,transform .3s}.ap:hover .ap-s{box-shadow:0 0 0 2px var(--red)}
+.ap-n{display:flex;gap:6px;margin-bottom:9px}.ap-n i{font:600 10px Inter;font-style:normal;color:#8d94b3;padding:4px 8px;border-radius:8px}.ap-n i.on{background:#6C63F2;color:#fff}
+.ap-k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.ap-k div{background:#171a2b;border-radius:9px;padding:8px}.ap-k small{display:block;color:#8d94b3;font:500 8.5px Inter}.ap-k b{color:#fff;font:700 18px Inter}
+.ap-r{background:#171a2b;border-radius:9px;padding:8px 10px;margin-top:6px;border-left:3px solid #4a4f72}.ap-r.bad{border-left-color:#D91A47;background:#2a1620}.ap-r b{display:block;color:#fff;font:700 10.5px Inter}.ap-r span{color:#a4aac6;font:500 9.5px Inter}
+.nd.app strong{display:block;margin:12px 6px 2px;font:800 16px Inter;color:var(--ink)}.nd.app em{display:block;margin:0 6px 4px;font:600 13px Inter;font-style:normal;color:var(--red)}
 </style></head><body>
 <div class="bar"><div class="logo"><i></i><span>План роботи</span></div><span class="sub">Система продажу, що доводить заявки до оплат</span>
 <div class="prog"><span id="ptx">ПРОГРЕС: 0 / 9 (0%)</span><span class="t"><i id="pb"></i></span></div><div class="sp"></div>
@@ -119,7 +126,7 @@ var S=[
   {y:"lf",t:"Передача вам на оплату",s:"Ви підключаєтесь, коли людина готова"}]},
  {y:"q",h:"В обох вітках ми <em>повністю навчимо вас або вашого помічника</em> працювати із заявками разом зі ШІ: швидко, за готовими скриптами, без місяців навчання."}]},
 {t:"ШІ-аналіз ваших дзвінків",k:[{y:"q",h:"Кожна розмова стає <em>даними</em>, а не відчуттям.",k:[
- {y:"how",items:["Ви записуєте розмову (з дозволу клієнта)","ШІ розшифровує її текстом","Оцінка за скоркартою: структура, питання, заперечення","Список помилок і сильних моментів","Рекомендація, що змінити в наступному дзвінку"]}]}]},
+ {y:"how",items:["Ви записуєте розмову (з дозволу клієнта)","ШІ розшифровує її текстом","Оцінка за скоркартою: структура, питання, заперечення","Список помилок і сильних моментів","Рекомендація, що змінити в наступному дзвінку"]},{y:"app"}]}]},
 {t:"Запуск, облік і порівняння до/після",k:[
  {y:"q",h:"Теорія не рахується, поки не зустрінеться з клієнтом. А те, що не міряється, <em>повертається</em>."},
  {y:"lf",t:"Старт і живий супровід перших розмов",s:"Правимо скрипти за реальними відповідями"},
@@ -142,6 +149,7 @@ function mk(n,p,i){n.p=p;n.id=p?p.id+"."+i:"r";n.k=n.k||[];n.open=n===root?true:
  else if(n.y==="lf")e.innerHTML="<b>"+esc(n.t)+"</b><span>"+esc(n.s)+"</span>";
  else if(n.y==="how")e.innerHTML="<small>ЯК ЦЕ ПРАЦЮЄ</small><ol>"+n.items.map(function(x,j){return"<li><i>"+(j+1)+"</i><span>"+esc(x)+"</span></li>"}).join("")+"</ol>";
  else if(n.y==="cb2"){e.innerHTML="<b>"+esc(n.t)+"</b><p>"+esc(n.s)+'</p><button type="button" class="gb2"></button>';n.btn=e.querySelector(".gb2");n.btn.onclick=function(ev){ev.stopPropagation();tog(n)}}
+ else if(n.y==="app"){e.innerHTML='<a class="ap" href="https://vladwebstudio.github.io/Aleksa/#/overview" target="_blank" rel="noopener"><span class="ap-t">ПРИКЛАД СИСТЕМИ</span><div class="ap-s"><div class="ap-n"><i class="on">Огляд</i><i>Розмови</i><i>Прогрес</i><i>Скрипти</i></div><div class="ap-k"><div><small>Розмов за період</small><b>9</b></div><div><small>Середня оцінка</small><b>71%</b></div><div><small>В обробці</small><b>7</b></div></div><div class="ap-r bad"><b>Критичні помилки менеджера</b><span>Немає фіксації наступного контакту</span></div><div class="ap-r"><b>Останні розмови</b><span>Оцінка за скоркартою · в черзі</span></div></div><strong>Контроль якості розмов на ШІ</strong><em>Відкрити живу систему ↗</em></a>'}
  else if(n.y==="cal")buildCal(n);
  if(n.y==="st"||n.y==="q"||n.y==="br"){var c=document.createElement("button");c.type="button";c.className="cb";c.setAttribute("aria-label","Позначити виконаним");c.onclick=function(ev){ev.stopPropagation();done[n.id]=!done[n.id];sv(KD,done);paint();prog();if(done[n.id]){boom(n.el);if(root.k.every(function(x){return done[x.id]}))setTimeout(finale,500)}};e.appendChild(c);n.chk=c}
  if(n.k.length&&n.y!=="cb2"){var b=document.createElement("button");b.type="button";b.className="pm";b.onclick=function(ev){ev.stopPropagation();tog(n)};e.appendChild(b);n.pm=b}
