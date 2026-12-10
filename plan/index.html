@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Карта плану · Оплачено</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/base.css">
+<style>
+body{overflow-x:hidden}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 0}
+.prog{flex:1;min-width:200px;max-width:360px}.prog small{font-size:12px;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--mut)}
+.prog .t{height:8px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}.prog .t i{display:block;height:100%;width:0;background:var(--em2);transition:width .3s}
+.cv{position:relative;height:calc(100vh - 210px);min-height:520px;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:radial-gradient(circle,#dce7e1 1px,transparent 1px) 0 0/26px 26px,#fbfdfc;touch-action:none;cursor:grab}
+.cv.drag{cursor:grabbing}.world{position:absolute;left:0;top:0;width:1200px;height:900px;transform-origin:0 0}
+.world svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.core{position:absolute;left:450px;top:340px;width:300px;padding:22px;border-radius:24px;background:linear-gradient(160deg,#00B07A,#005C41);color:#fff;text-align:center;box-shadow:0 30px 60px -24px rgba(0,92,65,.6)}
+.core b{font-family:var(--serif);font-size:22px;line-height:1.2;display:block}.core span{font-size:13px;color:#d4f5e6;display:block;margin-top:8px}
+.nd{position:absolute;width:230px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 14px 30px -18px rgba(20,38,30,.4);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.nd:hover{border-color:var(--em2)}.nd .no{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold-d)}.nd b{display:block;font-size:15px;line-height:1.3;margin-top:2px}
+.nd.done{background:var(--tint);border-color:var(--em2)}.nd.done .no:after{content:" ✓";color:var(--em)}.nd.open{border-color:var(--em);box-shadow:0 0 0 3px rgba(0,160,107,.25)}
+.nd:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.zoom{position:absolute;right:14px;bottom:14px;display:flex;gap:6px;z-index:5}.zoom button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:20px;font-weight:700;cursor:pointer;color:var(--em)}
+.zoom button.t{width:auto;padding:0 12px;font-size:13px}
+.hint{position:absolute;left:14px;bottom:14px;font-size:12.5px;color:var(--mut);background:rgba(255,255,255,.9);padding:6px 10px;border-radius:10px;z-index:5}
+.panel{position:fixed;right:0;top:0;bottom:0;width:min(440px,100%);background:#fff;border-left:1px solid var(--line);box-shadow:-30px 0 60px -30px rgba(20,38,30,.3);z-index:60;transform:translateX(105%);transition:transform .25s;overflow:auto;padding:26px 24px 100px}
+.panel.on{transform:none}.panel h2{font-size:26px}.panel .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer}
+.panel blockquote{margin:12px 0;padding:12px 16px;border-left:4px solid var(--lime);background:var(--sand);border-radius:0 12px 12px 0;font-family:var(--serif);font-size:18px}
+.panel ul{padding:0;margin:14px 0;list-style:none}.panel li{padding:10px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;font-size:15px}.panel li b{display:block}
+.nxt2{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:700px){.cv{height:calc(100vh - 250px);min-height:460px}}
+</style></head><body>
+<div class="topbar"><div class="wrap"><a class="stamp" href="../">Оплачено</a><a class="btn sm line" href="../karta/">← Діагностична карта</a></div></div>
+<main class="wrap"><div class="bar"><div><div class="eyebrow" style="margin:0">Карта плану</div><h1 style="font-size:clamp(24px,3.4vw,36px)">Як піде наша робота</h1></div>
+<div class="prog"><small id="pt">Прогрес: 0/8 кроків (0%)</small><div class="t"><i id="pb"></i></div></div></div>
+<div class="cv" id="cv" aria-label="Інтерактивна карта плану. Перетягуйте, щоб рухати. Натисніть на крок, щоб відкрити."><div class="world" id="w"><svg id="ln" viewBox="0 0 1200 900"></svg>
+<div class="core"><b>Більше оплат із тих самих заявок</b><span>Спокійно, у вашому голосі, з контролем</span></div></div>
+<div class="hint">Тягніть карту · колесо миші для масштабу · натисніть крок</div>
+<div class="zoom"><button type="button" id="zo" aria-label="Зменшити">−</button><span class="pill" id="zv" style="align-self:center;background:#fff;border:1px solid var(--line);padding:9px 10px;border-radius:12px;font-size:13px;font-weight:700">100%</span><button type="button" id="zi" aria-label="Збільшити">+</button><button type="button" class="t" id="zc">До центру</button></div></div>
+<div class="nxt2"><a class="btn" href="../tarify/">Переглянути умови та тарифи →</a></div></main>
+<aside class="panel" id="pn" aria-live="polite"><button class="x" id="px" type="button" aria-label="Закрити">✕</button><div id="pc"></div></aside>
+<script>
+(function(){
+var S=[
+{t:"Діалоги й цифри",q:"Спершу дивимось, що є насправді.",d:[["Збираю діалоги","20–30 реальних розмов із заявками за останні тижні."],["Рахую воронку","Від заявки до оплати: де людей стає менше."],["Фіксую точку А","Конверсія, швидкість відповіді, причини відмов."]]},
+{t:"Розбір і помилки",q:"Помилки видно, коли дивишся на розмову очима клієнта.",d:[["Де зникають люди","Конкретні повідомлення, після яких розмова зупиняється."],["Що ви кажете про ціну","Коли, як і з яким відчуттям."],["Список виправлень","Від найбільшого впливу до найменшого."]]},
+{t:"Структура розмови",q:"Спочатку питання, потім пропозиція.",d:[["Виявлення потреб","Які питання ставити, щоб людина сама сказала, чому їй це потрібно."],["Презентація","Як говорити про вашу експертність без тиску."],["Закриття","Як називати ціну й вести до рішення."]]},
+{t:"Скрипти у вашому голосі",q:"Не шаблони з інтернету, а ваші слова.",d:[["Перша відповідь","Швидка, жива, з одним питанням."],["Відповіді на заперечення","«Дорого», «подумаю», «порадимось»."],["Дожими","Дні 1, 3, 7 з новою цінністю, а не «ну що?»."]]},
+{t:"Запуск і перші розмови",q:"Теорія не рахується, поки не зустрінеться з клієнтом.",d:[["Старт","Ви починаєте писати за новою структурою."],["Живий розбір","Дивимось перші розмови й одразу поправляємо."],["Адміністратор","Якщо у вас є помічник, навчаємо його."]]},
+{t:"Облік і контроль",q:"Те, що не міряється, повертається.",d:[["Простий трекер","Статуси розмов, дати наступних кроків."],["Причини відмов","Фіксуємо, чому не купили."],["Тижневий зріз","Три числа, за якими видно, чи працює процес."]]},
+{t:"Порівняння до і після",q:"Чесно дивимось на цифри.",d:[["Повторний зріз","Ті самі метрики, що й на старті."],["Що спрацювало","А що ні, і чому."],["Наступний крок","Закріплюємо або міняємо підхід."]]},
+{t:"Підтримка після",q:"Процес живе, поки його доглядають.",d:[["Щотижневий розбір","Беру ваші діалоги в роботу й розбираю кожного тижня."],["Письмові коментарі","Конкретно, що виправити."],["Спільнота й питання","Швидка відповідь, коли щось пішло не так."]]}];
+var K="opl_plan_v1",done={};try{done=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+var cv=document.getElementById("cv"),w=document.getElementById("w"),ln=document.getElementById("ln"),pn=document.getElementById("pn"),pc=document.getElementById("pc");
+var cx=600,cy=420,R=[[100,60],[500,20],[870,60],[930,360],[870,680],[500,740],[100,680],[40,360]];
+var NS="http://www.w3.org/2000/svg",nodes=[];
+S.forEach(function(s,i){var p=R[i],l=document.createElementNS(NS,"path");var x=p[0]+115,y=p[1]+34;l.setAttribute("d","M"+cx+","+(cy+10)+" Q"+((cx+x)/2)+","+((cy+y)/2-30)+" "+x+","+y);l.setAttribute("stroke","#bfd6cb");l.setAttribute("stroke-width","2.5");l.setAttribute("fill","none");l.setAttribute("stroke-dasharray","6 6");ln.appendChild(l);
+var b=document.createElement("button");b.type="button";b.className="nd";b.style.left=p[0]+"px";b.style.top=p[1]+"px";b.innerHTML='<span class="no">КРОК 0'+(i+1)+'</span><b></b>';b.querySelector("b").textContent=s.t;b.onclick=function(e){if(moved)return;open(i)};w.appendChild(b);nodes.push(b)});
+function upd(){var n=0;nodes.forEach(function(b,i){var d=!!done[i];b.classList.toggle("done",d);if(d)n++});var p=Math.round(n/S.length*100);document.getElementById("pt").textContent="Прогрес: "+n+"/"+S.length+" кроків ("+p+"%)";document.getElementById("pb").style.width=p+"%"}
+function open(i){nodes.forEach(function(b){b.classList.remove("open")});nodes[i].classList.add("open");var s=S[i];pc.innerHTML="";var h=document.createElement("div");h.innerHTML='<div class="eyebrow">Крок 0'+(i+1)+'</div><h2></h2><blockquote></blockquote><ul></ul><div class="nxt2"><button type="button" class="btn sm" id="dn"></button></div>';h.querySelector("h2").textContent=s.t;h.querySelector("blockquote").textContent=s.q;var u=h.querySelector("ul");s.d.forEach(function(x){var li=document.createElement("li");li.innerHTML="<b></b><span class='mut'></span>";li.querySelector("b").textContent=x[0];li.querySelector("span").textContent=x[1];u.appendChild(li)});var dn=h.querySelector("#dn");function lab(){dn.textContent=done[i]?"Знято позначку":"Позначити крок розглянутим"}lab();dn.onclick=function(){done[i]=!done[i];try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}lab();upd()};pc.appendChild(h);pn.classList.add("on");document.getElementById("px").focus()}
+document.getElementById("px").onclick=function(){pn.classList.remove("on");nodes.forEach(function(b){b.classList.remove("open")})};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("px").click()});
+var sc=1,tx=0,ty=0,moved=false;
+function ap(){w.style.transform="translate("+tx+"px,"+ty+"px) scale("+sc+")";document.getElementById("zv").textContent=Math.round(sc*100)+"%"}
+function center(){var r=cv.getBoundingClientRect();sc=Math.min(r.width/1200,r.height/900,1);tx=(r.width-1200*sc)/2;ty=(r.height-900*sc)/2;ap()}
+function zoom(f,px,py){var r=cv.getBoundingClientRect();px=px==null?r.width/2:px;py=py==null?r.height/2:py;var n=Math.min(2,Math.max(.3,sc*f));tx=px-(px-tx)*(n/sc);ty=py-(py-ty)*(n/sc);sc=n;ap()}
+document.getElementById("zi").onclick=function(){zoom(1.2)};document.getElementById("zo").onclick=function(){zoom(1/1.2)};document.getElementById("zc").onclick=center;
+cv.addEventListener("wheel",function(e){e.preventDefault();var r=cv.getBoundingClientRect();zoom(e.deltaY<0?1.1:1/1.1,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+var dr=null;cv.addEventListener("pointerdown",function(e){dr={x:e.clientX,y:e.clientY,tx:tx,ty:ty};moved=false});
+window.addEventListener("pointermove",function(e){if(!dr)return;var dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>5){moved=true;cv.classList.add("drag")}if(moved){tx=dr.tx+dx;ty=dr.ty+dy;ap()}});
+window.addEventListener("pointerup",function(){dr=null;cv.classList.remove("drag");setTimeout(function(){moved=false},0)});
+window.addEventListener("resize",center);center();upd();
+})();
+</script></body></html>
