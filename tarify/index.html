@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Умови та тарифи · Оплачено</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/base.css">
+<style>
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px;counter-reset:s}.how div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;counter-increment:s}
+.how div:before{content:"0" counter(s);font:700 13px Inter;letter-spacing:.14em;color:var(--gold-d);display:block;margin-bottom:6px}.how b{display:block;margin-bottom:4px}.how p{font-size:14px;color:var(--mut);margin:0}
+.mode{display:inline-flex;background:var(--sand);padding:5px;border-radius:16px;gap:4px;margin:22px 0 0;flex-wrap:wrap}.mode button{min-height:46px;padding:0 18px;border:0;background:transparent;border-radius:12px;font:700 15px Inter,system-ui,sans-serif;color:var(--mut);cursor:pointer}
+.mode button[aria-pressed=true]{background:#fff;color:var(--em);box-shadow:0 2px 8px rgba(20,38,30,.12)}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px;align-items:stretch}
+.p{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:28px 24px;display:flex;flex-direction:column}
+.p.hot{border-color:var(--em2);box-shadow:0 30px 60px -30px rgba(0,122,82,.5)}.p .bdg{position:absolute;top:-13px;left:24px}
+.p h3{font-size:26px}.p .for{color:var(--mut);font-size:14px;min-height:44px}
+.pr{margin:16px 0 4px;font-family:var(--serif);font-size:46px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1}.pr small{font:600 14px Inter;color:var(--mut);letter-spacing:0}
+.old{color:var(--mut);text-decoration:line-through;font-size:16px;min-height:22px}
+.p ul{list-style:none;padding:0;margin:18px 0;flex:1}.p li{padding:7px 0 7px 26px;position:relative;font-size:15px;border-bottom:1px dashed var(--line)}.p li:before{content:"";position:absolute;left:0;top:13px;width:14px;height:8px;border-left:2.5px solid var(--em2);border-bottom:2.5px solid var(--em2);transform:rotate(-45deg)}
+.p li.x{color:#9aaba2}.p li.x:before{border-color:#c5d3cb}
+.offer{margin-top:28px;background:linear-gradient(160deg,#00B07A,#005C41);color:#fff;border-radius:24px;padding:28px}.offer h2{color:#fff;font-size:28px}.offer ul{margin:12px 0 0;padding-left:20px}.offer li{color:#e2f7ec;margin-bottom:6px}.offer b{color:var(--lime)}
+.sup{margin-top:50px;border:2px dashed var(--em);border-radius:28px;padding:30px;background:#fff}
+.sup .g{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.fine{font-size:13px;color:var(--mut);margin-top:18px}
+@media(max-width:900px){.pk,.how,.sup .g{grid-template-columns:1fr}}
+</style></head><body>
+<div class="topbar"><div class="wrap"><a class="stamp" href="../">Оплачено</a><a class="btn sm line" href="../plan/">← Карта плану</a></div></div>
+<main class="wrap">
+<section style="padding-bottom:20px"><div class="eyebrow">Умови співпраці</div><h1>Як ми працюємо й що це коштує</h1>
+<p class="lead">Усе, що ми обговорили на консультації, зібрано тут: хід роботи, три формати та умови для тих, хто вирішує одразу.</p>
+<div class="how"><div><b>Старт</b><p>Оплата, договір, короткий бриф. Починаємо протягом 2 робочих днів.</p></div><div><b>Розбір</b><p>Читаю ваші діалоги, рахую воронку, складаю список помилок.</p></div><div><b>Впровадження</b><p>Структура розмови, скрипти у вашому голосі, дожими, облік.</p></div><div><b>Контроль</b><p>Перші живі розмови, повторний зріз, висновки і наступні кроки.</p></div></div></section>
+
+<section style="padding-top:20px"><h2>Три формати</h2><p class="lead" style="margin-top:0">Оберіть, який підходить вашій ситуації. Ціни нижче діють за умови оплати за домовленістю на консультації.</p>
+<div class="mode" role="group" aria-label="Умови оплати"><button type="button" data-m="std" aria-pressed="false">Звичайна ціна</button><button type="button" data-m="res" aria-pressed="false">З бронюванням</button><button type="button" data-m="now" aria-pressed="true">Оплата зараз</button></div>
+<div class="pk" id="pk"></div>
+<div class="offer"><h2>Спеціальні умови</h2><ul><li><b>Бронювання місця:</b> фіксую за вами місце й ціну, передоплата повертається, якщо за 3 дні ви передумали до початку роботи.</li><li><b>Оплата зараз:</b> найнижча ціна й старт на цьому тижні.</li><li>Умови діють <b>48 годин після консультації</b>. Потім діє звичайна ціна й черга.</li></ul></div>
+<p class="fine">Результат залежить від вашого потоку заявок і того, як ви впроваджуєте зміни. Я не обіцяю конкретних сум. Дані клієнтів лишаються між нами. Остаточні умови фіксуються в договорі.</p></section>
+
+<section class="sup"><div class="eyebrow">Після основної роботи</div><h2>Підтримка</h2>
+<p style="max-width:640px">Коли процес налаштовано, його треба доглядати. Я беру ваш бізнес у постійну роботу й кожного тижня розбираю діалоги.</p>
+<div class="g"><div class="card" style="background:var(--sand)"><h3>Партнер · <span id="sp1"></span> / міс</h3><p class="mut">Щотижневий розбір діалогів, письмові коментарі, одна стратегічна сесія на місяць, пріоритет у Telegram.</p></div>
+<div class="card" style="background:var(--sand)"><h3>Контроль Lite · <span id="sp2"></span> / міс</h3><p class="mut">Облік і щотижневий зріз ключових чисел, відповіді на запитання письмово. Без розбору кожної розмови.</p></div></div>
+<p class="fine">Скасувати можна будь-коли з наступного місяця.</p></section>
+
+<section style="padding-top:0;text-align:center"><div class="card" style="padding:34px"><h2>Готові починати?</h2><p class="mut">Напишіть мені в Telegram, і ми зафіксуємо формат та дату старту.</p><a class="btn" id="tgl" target="_blank" rel="noopener" href="#">Домовитись у Telegram →</a></div></section>
+</main>
+<footer style="padding:30px 0;color:var(--mut);font-size:13px;text-align:center"><div class="wrap">© Оплачено · <a href="../privacy.html">Конфіденційність</a> · <a href="../terms.html">Умови</a></div></footer>
+<script>
+var CFG={tg:"vlad_dev_studio",support:{partner:390,lite:99},
+ tiers:[
+ {n:"Аудит",f:"Якщо хочете побачити помилки й отримати чіткий список виправлень, а вносити їх будете самі.",std:290,res:240,now:190,
+  y:["Розбір 20 ваших діалогів","Воронка: де зникають люди","Список помилок за пріоритетом","Письмовий звіт","1 сесія розбору (60 хв)"],
+  no:["Скрипти під вашу програму","Живий розбір перших розмов"]},
+ {n:"Система",hot:1,f:"Якщо хочете не лише помилки, а й готовий процес: скрипти, дожими й облік.",std:790,res:690,now:590,
+  y:["Усе з «Аудиту»","Розбір 20 діалогів + перші нові","Скрипти у вашому голосі","Дожими й відповіді на заперечення","2 сесії з розбору й порад","Простий трекер розмов","Підтримка в Telegram 4 тижні"],
+  no:["Особисте супроводження 8 тижнів"]},
+ {n:"PRIVATE",f:"Особиста робота один на один: усі розмови, навчання помічника, мій постійний контроль.",std:1990,res:1790,now:1590,
+  y:["Усе із «Системи»","Розбір 30 діалогів","Архітектура продажу під ваш продукт","4 особисті сесії за 8 тижнів","Живий розбір перших 10 розмов","Навчання адміністратора","Особистий канал у Telegram","Аудит до і після"],no:[]}]};
+var mode="now",pk=document.getElementById("pk");
+function eur(n){return n.toLocaleString("uk-UA").replace(/ /g," ")+" €"}
+function draw(){pk.innerHTML="";CFG.tiers.forEach(function(t){var d=document.createElement("div");d.className="p"+(t.hot?" hot":"");var cur=t[mode];
+d.innerHTML=(t.hot?'<span class="tag bdg">Оптимально для старту</span>':"")+'<h3></h3><p class="for"></p><div class="old"></div><div class="pr"><span class="v"></span></div><ul></ul><button type="button" class="btn go">Обрати формат</button>';
+d.querySelector("h3").textContent=t.n;d.querySelector(".for").textContent=t.f;d.querySelector(".old").textContent=mode==="std"?"":eur(t.std);d.querySelector(".v").textContent=eur(cur);
+var u=d.querySelector("ul");t.y.forEach(function(x){var l=document.createElement("li");l.textContent=x;u.appendChild(l)});t.no.forEach(function(x){var l=document.createElement("li");l.className="x";l.textContent=x;u.appendChild(l)});
+d.querySelector(".go").onclick=function(){var m={std:"за звичайною ціною",res:"з бронюванням",now:"з оплатою зараз"}[mode];window.open("https://t.me/"+CFG.tg+"?text="+encodeURIComponent("Добрий день! Хочу формат «"+t.n+"» ("+m+", "+eur(cur)+") після консультації."),"_blank","noopener")};pk.appendChild(d)});
+document.querySelectorAll(".mode button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.m===mode))})}
+document.querySelectorAll(".mode button").forEach(function(b){b.onclick=function(){mode=b.dataset.m;draw()}});
+document.getElementById("sp1").textContent=eur(CFG.support.partner);document.getElementById("sp2").textContent=eur(CFG.support.lite);
+document.getElementById("tgl").href="https://t.me/"+CFG.tg;draw();
+</script></body></html>
