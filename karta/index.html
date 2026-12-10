@@ -35,6 +35,9 @@ textarea{min-height:84px;resize:vertical}input[type=range]{width:100%;accent-col
 @media(max-width:860px){.pf{display:block}}@media(min-width:861px){.pf{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}}
 .topbar .wrap,main.wrap,.sticky .wrap{max-width:1600px;padding-left:32px;padding-right:32px}@media(min-width:861px){.pf{grid-template-columns:2fr 3fr}}@media(max-width:700px){.topbar .wrap,main.wrap,.sticky .wrap{padding-left:16px;padding-right:16px}}
 .grid1{display:grid;gap:18px;margin-top:6px}.grid1 textarea{min-height:120px}.prod,#b4{display:none}
+.top{padding:22px 28px;gap:24px;margin-top:14px;border-radius:20px}.top h1{font-size:clamp(24px,2.6vw,38px);line-height:1.12;margin:8px 0}.top .qt{padding:10px 16px;font-size:15px;margin:8px 0}.top p{font-size:14.5px!important;margin:0}.top .ph-slot{min-height:0;height:170px;max-height:170px;border-radius:16px}.top .pl{font-size:11px;padding:4px 12px}.card.blk{padding:20px 22px;border-radius:18px}.grid1{gap:12px}.grid1 textarea{min-height:64px}.card.blk input,.card.blk select{min-height:42px}.pf{margin-top:14px}@media(max-width:860px){.top .ph-slot{height:120px;max-height:120px;max-width:100%}}
+.mono,.pill.timer,.f,.mm,.cur{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}.inc{position:relative}.inc input{padding-left:38px!important}.cur{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;font-size:15px}.ca{color:#E11D48}.cb{color:#00A06B}.rg{width:100%;margin:10px 0 2px;height:6px}.ra{accent-color:#E11D48}.rb{accent-color:#00A06B}.mm{display:flex;justify-content:space-between;font-size:11px;color:#53645C}.gwrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.gn{color:#00A06B!important;font-size:28px}.mx{font:700 14px "JetBrains Mono",monospace;color:#00A06B;background:rgba(0,160,107,.15);border-radius:8px;padding:5px 10px}.pill.timer{border:1.5px solid rgba(0,160,107,.45);box-shadow:0 0 0 4px rgba(0,160,107,.1)}.pill.dk{font-family:"JetBrains Mono",monospace}
+@media(max-width:700px){.pill.timer{font-size:11px;padding:6px 9px;box-shadow:none}.hd{gap:6px}.pill{font-size:11px}}
 </style></head><body>
 <div class="topbar"><div class="wrap"><div class="me"><i>В<img src="../img/vlad.jpg" alt="" onerror="this.remove()"></i><span>ВЛАДИСЛАВ</span></div>
 <div class="hd"><span class="pill timer" id="tm">Сесія активна 00:00:00</span><span class="pill dk" id="st">STEP 1 / 4 · Блок 1: Профіль та Точка А/Б</span></div></div></div>
@@ -51,9 +54,9 @@ textarea{min-height:84px;resize:vertical}input[type=range]{width:100%;accent-col
 <div><label class="f" for="nm">Ім’я клієнта</label><input type="text" id="nm" data-k="nm" autocomplete="off"></div>
 <div><label class="f" for="ni">Ніша / напрямок</label><input type="text" id="ni" data-k="ni" placeholder="Оберіть нішу…"></div>
 <div><label class="f" for="ex">Досвід у ніші</label><select id="ex" data-k="ex"><option value="">Оберіть</option><option>0-1 рік</option><option>1-3 роки</option><option>3+ років</option></select></div>
-<div><label class="f" for="ia">Поточний дохід (точка А), €</label><input type="number" min="0" id="ia" data-k="ia" value="1200"></div>
-<div><label class="f" for="ib">Бажаний дохід (точка Б), €</label><input type="number" min="0" id="ib" data-k="ib" value="4000"></div>
-<div><label class="f">Необхідний приріст</label><div class="big" id="gr">+0 € /міс</div></div>
+<div><label class="f" for="ia">Поточний дохід (точка А)</label><div class="inc"><span class="cur ca">€</span><input type="number" min="0" id="ia" data-k="ia" value="1200"></div><input type="range" class="rg ra" id="ra" min="0" max="15000" step="100" value="1200"><div class="mm"><span>0 €</span><span>15 000 €</span></div></div>
+<div><label class="f" for="ib">Бажаний дохід (точка Б)</label><div class="inc"><span class="cur cb">€</span><input type="number" min="0" id="ib" data-k="ib" value="4000"></div><input type="range" class="rg rb" id="rb" min="0" max="50000" step="100" value="4000"><div class="mm"><span>0 €</span><span>50 000 €</span></div></div>
+<div><label class="f">Необхідний приріст</label><div class="gwrap"><div class="big gn" id="gr">+0 € /міс</div><span class="mx" id="mx">x—</span></div></div>
 <div><label class="f" for="tr">Бажаний термін росту</label><select id="tr" data-k="tr"><option value="">Оберіть</option><option>1 місяць</option><option>3 місяці</option><option>6 місяців</option></select></div>
 <div><label class="f" for="em">Поточна зайнятість</label><select id="em" data-k="em"><option value="">Оберіть</option><option>Працюю сам(а) 24/7</option><option>Є помічник, але зайнятий 110%</option><option>Маю команду, але все на мені</option></select></div>
 </div></div>
@@ -73,7 +76,8 @@ var K="opl_karta_v3",D={};try{D=JSON.parse(localStorage.getItem(K)||"{}")}catch(
 function sv(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
 var E=function(i){return document.getElementById(i)},fmt=function(n){return Math.round(n).toLocaleString("uk-UA")+" €"};
 function calc(){var A=+E("ia").value||0,B=+E("ib").value||0,G=Math.max(B-A,0);
-E("ab2").textContent=fmt(A)+" → "+fmt(B);E("gr").textContent="+"+fmt(G)+" /міс";E("lost3").textContent="+"+fmt(G)}
+E("ab2").textContent=fmt(A)+" → "+fmt(B);E("gr").textContent="+"+fmt(G)+" /міс";E("lost3").textContent="+"+fmt(G);E("mx").textContent=A>0?"x"+(B/A).toFixed(1):"x—";E("ra").value=A;E("rb").value=B}
+[["ra","ia"],["rb","ib"]].forEach(function(p){E(p[0]).addEventListener("input",function(){E(p[1]).value=this.value;E(p[1]).dispatchEvent(new Event("input"))})})
 document.querySelectorAll("[data-k]").forEach(function(e){if(D[e.dataset.k]!=null&&D[e.dataset.k]!=="")e.value=D[e.dataset.k];var f=function(){D[e.dataset.k]=e.value;sv();calc()};e.addEventListener("input",f);e.addEventListener("change",f)});calc();
 var t0=+D.t0||Date.now();if(!D.t0){D.t0=t0;sv()}
 setInterval(function(){var s=Math.floor((Date.now()-t0)/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);E("tm").textContent="Сесія активна "+("0"+h).slice(-2)+":"+("0"+m).slice(-2)+":"+("0"+s%60).slice(-2)},1000);
