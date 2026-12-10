@@ -52,7 +52,7 @@ svg#ln{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}svg#l
 .hint{margin:10px 0 0;color:#8a8a96;font-size:12.5px;line-height:1.45}
 .cx{display:none;margin-top:10px;height:34px;border:1.5px solid #6a5a3a;background:none;color:#DDAA4F;border-radius:12px;font:600 13px Inter;padding:0 14px;cursor:pointer}.cx.on{display:inline-block}.cx:hover{background:#2b2417}
 .pr{display:flex;gap:14px;align-items:flex-start;border:1.5px solid #5b4a2c;border-radius:22px;padding:13px 14px;background:#0e0e12;margin-bottom:10px;transition:border-color .2s}.pr.act{border-color:#DDAA4F}.pr .dt{width:112px;flex:none;font:700 12.5px/1.4 var(--mono);letter-spacing:.08em;color:#DDAA4F;text-transform:uppercase;padding-top:5px}
-.pr textarea{flex:1;min-height:76px;border:1.5px solid #4a3d28;border-radius:16px;background:#141419;color:#fff;font:14px/1.45 Inter,system-ui;padding:10px 13px;resize:vertical;min-width:0}.pr textarea::placeholder{color:#7d7d89}
+.pr textarea{flex:1;min-height:64px;height:64px;overflow:hidden;display:block;border:1.5px solid #4a3d28;border-radius:16px;background:#141419;color:#fff;font:14px/1.45 Inter,system-ui;padding:10px 13px;resize:none;min-width:0}.pr textarea::placeholder{color:#7d7d89}
 .pr .rm{width:32px;height:32px;border:0;background:none;color:#8a8a96;cursor:pointer;border-radius:10px;display:grid;place-items:center;flex:none}.pr .rm:hover{color:#ff8aa3;background:#201a1d}
 .emp{color:#6c6c78;font-size:14px;padding:4px}
 .zv{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:6px 14px;font:600 12px var(--mono);color:var(--mut);z-index:20;white-space:nowrap}
@@ -209,6 +209,7 @@ var MN=["Січень","Лютий","Березень","Квітень","Тра�
 function iso(y,m,d){return y+"-"+("0"+(m+1)).slice(-2)+"-"+("0"+d).slice(-2)}
 function lab(s){var a=s.split("-");return +a[2]+" "+MG[+a[1]-1]}
 var now=new Date(),TD=iso(now.getFullYear(),now.getMonth(),now.getDate()),vy=now.getFullYear(),vm=now.getMonth(),pend=null;
+function gw(t){t.style.height="auto";t.style.height=Math.max(64,t.scrollHeight+2)+"px"}
 function buildCal(n){var e=n.el;
  e.innerHTML='<div class="dk cl"><h4>'+ICO.replace('width="16" height="16"','width="20" height="20"')+'Календар</h4><div class="cn"><button type="button" id="cp" aria-label="Попередній місяць">‹</button><b id="cm"></b><button type="button" id="cx" aria-label="Наступний місяць">›</button></div><div class="wd"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>НД</span></div><div class="dg" id="dg"></div><p class="hint" id="hn">Натисніть першу дату, потім другу — праворуч з’явиться поле для плану на цей період.</p><button type="button" class="cx" id="cc">Скасувати вибір</button></div><div class="dk pl"><h4>Покроковий план по датах</h4><div id="pr"></div></div>';
  e.querySelector("#cp").onclick=function(){vm--;if(vm<0){vm=11;vy--}drawCal()};e.querySelector("#cx").onclick=function(){vm++;if(vm>11){vm=0;vy++}drawCal()};
@@ -223,10 +224,10 @@ function pick(s){if(!pend){pend=s;drawCal();return}var a=pend<s?pend:s,b=pend<s?
 function drawPlan(focus){var box=document.getElementById("pr");if(!box)return;box.innerHTML="";cal.sort(function(a,b){return a.s<b.s?-1:a.s>b.s?1:0});
  if(!cal.length){box.innerHTML='<div class="emp">Поки що порожньо. Оберіть початок і кінець періоду в календарі.</div>';lay();return}
  cal.forEach(function(r){var row=document.createElement("div");row.className="pr"+(r.id===act?" act":"");row.innerHTML='<div class="dt">'+(r.s===r.e?lab(r.s):lab(r.s)+" — "+lab(r.e))+'</div><textarea placeholder="Робимо: …" aria-label="План на період"></textarea><button type="button" class="rm" aria-label="Видалити період"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>';
-  var ta=row.querySelector("textarea");ta.value=r.t;ta.oninput=function(){r.t=ta.value;sv(KC,cal)};
+  var ta=row.querySelector("textarea");ta.rows=2;ta.value=r.t;ta.oninput=function(){r.t=ta.value;sv(KC,cal);gw(ta)};
   ta.onfocus=function(){if(act!==r.id){act=r.id;[].forEach.call(box.children,function(c){c.classList.remove("act")});row.classList.add("act");drawCal()}};
   row.querySelector(".rm").onclick=function(){cal=cal.filter(function(x){return x!==r});if(act===r.id)act=null;sv(KC,cal);drawCal();drawPlan()};box.appendChild(row)});
- if(focus){var t=box.querySelectorAll("textarea"),i=cal.findIndex(function(r){return r.id===act});if(t[i])t[i].focus({preventScroll:true})}lay()}
+ box.querySelectorAll("textarea").forEach(gw);if(focus){var t=box.querySelectorAll("textarea"),i=cal.findIndex(function(r){return r.id===act});if(t[i])t[i].focus({preventScroll:true})}lay()}
 mk(root,null,0);paint();prog();layout({instant:true});
 if(window.ResizeObserver){var ro=new ResizeObserver(function(){lay()});all.forEach(function(n){ro.observe(n.el)})}
 fit();
