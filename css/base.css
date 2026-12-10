@@ -11,7 +11,7 @@ p{margin:0 0 12px}.lead{font-size:clamp(17px,1.9vw,20px);color:#2d4238;max-width
 .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;background:linear-gradient(180deg,#FF8447,#FF5A1F);color:#fff;border:0;border-radius:14px;padding:0 28px;font:700 16px/1 Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 14px 28px -10px rgba(255,90,31,.7),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .18s,box-shadow .18s}
-.btn:hover{transform:translateY(-2px)}.btn.sm{min-height:42px;padding:0 16px;font-size:14px;border-radius:12px}
+.btn:hover{}.btn.sm{min-height:42px;padding:0 16px;font-size:14px;border-radius:12px}
 .btn.line{background:transparent;color:var(--em);border:2px solid var(--em);box-shadow:none}.btn.dark{background:var(--ink);box-shadow:none}
 .btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--em2);outline-offset:2px;border-radius:inherit}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--em2)!important;box-shadow:0 0 0 3px rgba(0,160,107,.16)}
