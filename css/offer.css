@@ -36,3 +36,4 @@ details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:
 .ph b{display:block;font:800 17px Inter;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}.ph .pr{color:#fff}.ph .pl{color:#cdf5e2;margin:6px 0 0}
 .pbd{flex:1;padding:0 8px}
 @media(max-width:900px){.wcs{grid-template-columns:1fr}}
+.topbar .btn.sm{min-height:40px;padding:0 18px;font-size:14px}
