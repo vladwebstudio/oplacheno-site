@@ -154,6 +154,18 @@ input[type=text],input[type=number],select{font-size:14px;min-height:46px}textar
 .clr:hover{border-color:var(--red);color:var(--red);transform:translateY(-1px)}
 .card,.sh{animation:rise .6s cubic-bezier(.2,.7,.3,1) both}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.card,.sh{animation:none}html{scroll-behavior:auto}}
+
+/* v4 like reference */
+.card{border-radius:22px;padding:22px}.pf .card{padding:22px 22px 26px}
+input[type=text],input[type=number],select,textarea{font-size:14px;padding:8px 12px;min-height:38px;border-radius:12px;border-width:1px}
+textarea{min-height:92px;resize:none;overflow:hidden;line-height:1.45;display:block}
+.seg{border-radius:12px;border-width:1px}.seg span{padding:9px 6px;border-radius:9px;font-size:13.5px}
+.rows span{padding:10px 14px;border-radius:12px;border-width:1px;font-size:13.5px}.rows{gap:8px}
+.mi{width:auto;max-width:none;min-width:128px}.mi input{width:128px;min-height:32px;padding:4px 10px 4px 26px;border-radius:12px;font:700 14px var(--mono);border-width:1px}.mi b{left:10px;font-size:13px}
+.ac{padding:16px;border-radius:18px;border-width:1px}.ac h3{font-size:15px}.ac p{font-size:13px;margin:2px 0 10px}.an{gap:14px;margin-top:14px}
+.fld{margin-bottom:20px}hr{margin:22px 0}.lbl{margin-bottom:8px}
+.gain{border-radius:14px;padding:12px 16px;border-width:1px}.idx{border-radius:18px}.m{border-radius:14px}.mx{border-radius:12px}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 </style></head><body>
 <header class="tb">
 <div class="l"><span class="av">В<img src="../img/vlad.jpg" alt="" onerror="this.remove()"></span><span class="nm">ВЛАДИСЛАВ</span><span class="tm" id="tm"><i></i>Сесія активна 00:00:00</span></div>
@@ -300,7 +312,10 @@ $$("#b1,#b2").forEach(function(s){s.addEventListener("focusin",function(){cs=+s.
 function onS(){E("sk").classList.toggle("on",scrollY>380);var c=null,y=innerHeight*.55;[E("b3"),E("b5")].forEach(function(s){if(s.getBoundingClientRect().top<y)c=s});
  if(c)step(+c.dataset.n,c.dataset.t);else{var s=E("b"+cs);step(cs,s.dataset.t)}}
 addEventListener("scroll",onS,{passive:true});onS();
-E("clr").onclick=function(){try{localStorage.removeItem(K)}catch(e){}try{history.scrollRestoration="manual"}catch(e){}scrollTo({top:0,behavior:"smooth"});setTimeout(function(){location.reload()},420)};
+
+function gr(t){t.style.height="auto";t.style.height=Math.max(92,t.scrollHeight+2)+"px"}
+$$("textarea").forEach(function(t){t.rows=3;t.addEventListener("input",function(){gr(t)});gr(t)});addEventListener("load",function(){$$("textarea").forEach(gr)});addEventListener("resize",function(){$$("textarea").forEach(gr)});
+E("clr").onclick=function(){try{Object.keys(localStorage).filter(function(k){return k.indexOf("opl_")===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}try{history.scrollRestoration="manual"}catch(e){}scrollTo({top:0,behavior:"smooth"});setTimeout(function(){location.reload()},420)};
 ["ia","ib"].forEach(function(i){E(i).addEventListener("change",function(){this.value=Math.max(0,Math.round(N(i)/100)*100);this.dispatchEvent(new Event("input"))})});
 })();
 </script></body></html>
