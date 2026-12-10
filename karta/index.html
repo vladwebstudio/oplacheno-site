@@ -56,7 +56,7 @@ hr{border:0;border-top:1.5px solid var(--line);margin:22px 0}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:8px;background:#e4e8f1;margin:12px 0 4px;outline-offset:6px}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--ct,var(--red));border:5px solid #fff;box-shadow:0 0 0 2px var(--ct,var(--red)),0 4px 10px rgba(0,0,0,.2);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ct,var(--red));border:5px solid #fff;box-shadow:0 0 0 2px var(--ct,var(--red));cursor:pointer}
-.ra{--ct:var(--red);background:var(--redbg)}.rb{--ct:var(--grn);background:var(--grnbg)}.rn{--ct:var(--ink)}
+.ra{--ct:var(--red);background:var(--redbg)}.rb{--ct:var(--grn);background:var(--grnbg)}.rn{--ct:var(--grn)}
 .mm{display:flex;justify-content:space-between;font:12.5px var(--mono);color:var(--mut)}
 .gain{background:var(--grnbg);border:1.5px solid #9fd2b9;border-radius:22px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0}
 .gain .lbl{margin:0 0 4px}.gain .v{font:800 34px var(--mono);color:var(--grn);line-height:1.1}.gain .v small{font:500 17px var(--mono);color:var(--mut)}
@@ -131,7 +131,7 @@ input[type=range]::-webkit-slider-runnable-track{height:8px;background:transpare
 input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-6px;border:0;background:var(--ct,var(--red));box-shadow:0 0 0 6px var(--halo)}
 input[type=range]::-moz-range-track{height:8px;background:transparent}input[type=range]::-moz-range-progress{background:transparent}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;background:var(--ct,var(--red));box-shadow:0 0 0 6px var(--halo)}
-.ra{--tr:#F6D3DB;--halo:rgba(217,26,71,.18)}.rb{--tr:#D4EADF;--halo:rgba(46,158,107,.2)}.rn{--ct:var(--ink)}
+.ra{--tr:#F6D3DB;--halo:rgba(217,26,71,.18)}.rb{--tr:#D4EADF;--halo:rgba(46,158,107,.2)}.rn{--ct:var(--grn)}
 @media(max-width:1100px){.hero{grid-template-columns:1fr}.ph1{width:240px}}
 @media(max-width:700px){.hero{padding:18px}.ph1{width:100%;max-width:300px}.ph1 .pi{height:240px}.tb{padding:8px 12px}}
 
@@ -190,6 +190,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .cs2.open .xl{opacity:1;transform:none;pointer-events:auto;visibility:visible}
 .cs2 .xo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:9px;font-size:14px;cursor:pointer;color:var(--ink);transition:background .15s,color .15s}
 .cs2 .xo:hover,.cs2 .xo.hl{background:var(--redbg);color:#8f1230}.cs2 .xo.on{font-weight:700}.cs2 .xo.on:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+.rn{--tr:#D4EADF;--halo:transparent}
 </style></head><body>
 <header class="tb">
 <div class="l"><span class="av">В<img src="../img/vlad.jpg" alt="" onerror="this.remove()"></span><span class="nm">ВЛАДИСЛАВ</span><span class="tm" id="tm"><i></i>Сесія активна 00:00:00</span></div>
@@ -228,26 +229,25 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 </div></section>
 </div>
 
-<div class="sh" id="b3" data-n="3" data-t="Блок 3: Емоційний стан та час"><div><small>Емоційний стан</small><h2>Емоційний стан &amp; Якість життя</h2><p>Фіксуємо, що зараз не так, скільки сил і часу забирає ручна робота з лідами.</p></div><span class="rk">РИЗИК <b id="rkv">Втрати продажів 0%</b></span></div>
+<div class="sh" id="b3" data-n="3" data-t="Блок 3: Емоційний стан та час"><div><small>Емоційний стан</small><h2>Емоційний стан &amp; Якість життя</h2><p>Як ви почуваєтесь у продажах зараз: що виснажує, що не подобається і скільки сил забирає ручна робота.</p></div><span class="rk">НАВАНТАЖЕННЯ <b id="rkv">0%</b></span></div>
 <div class="g2">
-<section class="card"><div class="ttl">Що зараз не так</div><p style="color:var(--mut);margin-top:6px">Позначайте те, що клієнт озвучує вголос під час розбору</p>
+<section class="card"><div class="ttl">Що зараз не так</div><p style="color:var(--mut);margin-top:6px">Позначайте те, що клієнт відчуває й озвучує вголос під час розбору</p>
 <div class="chips" id="sy">
-<label><input type="checkbox" data-s="0"><span>Охоплення є, а оплат мало</span></label>
-<label><input type="checkbox" data-s="1"><span>Ліди зникають після першого повідомлення</span></label>
-<label><input type="checkbox" data-s="2"><span>Відповідаю в DM вручну 24/7</span></label>
-<label><input type="checkbox" data-s="3"><span>Не знаю, на якому кроці втрачаю гроші</span></label>
+<label><input type="checkbox" data-s="0"><span>Образливо, що охоплення є, а оплат мало</span></label>
+<label><input type="checkbox" data-s="1"><span>Тривога, коли заявка мовчить або «холоне»</span></label>
+<label><input type="checkbox" data-s="2"><span>Виснажує відповідати в DM вручну 24/7</span></label>
+<label><input type="checkbox" data-s="3"><span>Втома: не знаю, на якому кроці втрачаю гроші</span></label>
 <label><input type="checkbox" data-s="4"><span>Соромно називати свою ціну</span></label>
-<label><input type="checkbox" data-s="5"><span>Даю знижки замість аргументів</span></label>
-<label><input type="checkbox" data-s="6"><span>Дохід залежить від мого настрою й сил</span></label></div>
+<label><input type="checkbox" data-s="5"><span>Злюся на себе, коли даю знижку</span></label>
+<label><input type="checkbox" data-s="6"><span>Немає часу на сім’ю й відпочинок — дохід залежить від настрою</span></label></div>
 <div class="idx"><div class="gg"><svg viewBox="0 0 160 92" aria-hidden="true"><path d="M12 84 A68 68 0 0 1 148 84" fill="none" stroke="#C9D0E0" stroke-width="16" stroke-linecap="round"/><path id="gp" d="M12 84 A68 68 0 0 1 148 84" fill="none" stroke="#D91A47" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 214"/></svg><b id="gv">0%</b></div>
-<div><span class="lbl">Індекс втрат у продажах</span><strong id="gt">Спокійно — фіксуємо як точку опори</strong><small id="gs">Обрано 0 із 7 симптомів</small></div></div></section>
+<div><span class="lbl">Індекс емоційного навантаження</span><strong id="gt">Спокійно — фіксуємо як точку опори</strong><small id="gs">Обрано 0 із 7 симптомів</small></div></div></section>
 <section class="card"><div class="ttl">Калькулятор втраченого часу</div>
-<div style="margin-top:18px"><div class="rg"><span class="lbl" style="margin:0">Лідів на місяць</span><span class="pillv n" id="lmv">0</span></div><input type="range" class="rn" id="lm" min="0" max="500" step="5" value="0" data-k="lm" aria-label="Лідів на місяць"><div class="mm"><span>0</span><span>500</span></div></div>
+<div style="margin-top:18px"><div class="rg"><span class="lbl" style="margin:0">Лідів на місяць</span><span class="pillv n" id="lmv">0</span></div><input type="range" class="rb" id="lm" min="0" max="500" step="5" value="0" data-k="lm" aria-label="Лідів на місяць"><div class="mm"><span>0</span><span>500</span></div></div>
 <div style="margin-top:18px"><div class="rg"><span class="lbl" style="margin:0">Хвилин на одного ліда (переписка, нагадування, дзвінки)</span><span class="pillv" id="mnv">0 хв</span></div><input type="range" class="ra" id="mn" min="0" max="90" step="1" value="0" data-k="mn" aria-label="Хвилин на ліда"><div class="mm"><span>0 хв</span><span>90 хв</span></div></div>
 <div style="margin-top:18px"><div class="row2"><label class="lbl" for="hp">Скільки коштує ваша година (оцінка)</label><div class="mi"><b class="cs1">$</b><input type="number" min="0" step="any" id="hp" data-k="hp" value="0" inputmode="decimal"></div></div></div>
 <div class="mc"><div class="m"><span class="lbl">Марно витрачено на місяць</span><div class="v" id="hm">0 год</div><small id="hmm">≈ $0 на місяць</small></div><div class="m"><span class="lbl">Робочих місяців на рік</span><div class="v" id="ml">0.0 міс</div><small>віддано рутині замість стратегії та відпочинку</small></div></div>
-<div style="margin-top:22px"><div class="rg"><span class="lbl" style="margin:0">Яку частину закриє ШІ-чат-бот</span><span class="pillv g" id="bsv">70%</span></div><input type="range" class="rb" id="bs" min="0" max="90" step="5" value="70" data-k="bs" aria-label="Частка автоматизації"><div class="mm"><span>0%</span><span>90%</span></div></div>
-<div class="bot"><div class="v" id="bsh">0 год</div><p>звільнить чат-бот щомісяця: перша відповідь, кваліфікація заявки і нагадування без вашої участі. Частка орієнтовна, уточнюємо на розборі.</p></div></section>
+<div class="bot"><div class="v" id="bsh">0 год</div><p>звільнить чат-бот щомісяця: перша відповідь, кваліфікація заявки і нагадування без вашої участі.</p></div></section>
 </div>
 <div class="re"><div class="bad"><h3>Якщо залишити все як є</h3><p id="rb1">— 0 год за рік у ручних переписках</p><p>— Дохід залежить від вашої особистої присутності</p><p id="rb3">— Ризик втрат у продажах 0%, теплі ліди «холонуть»</p><p>— Реклама дорожчає, а оплат не додається</p></div>
 <div class="good"><h3>Після впровадження системи</h3><p id="rg1">— До 0 год на рік звільнено</p><p>— Перша відповідь і нагадування йдуть автоматично (ШІ-чат-бот)</p><p>— Видно, на якому кроці відпадають люди</p><p>— Продаж іде за скриптом у вашому голосі, а не з настрою</p></div></div>
@@ -298,7 +298,7 @@ function setCur(c,conv){
  E("ra").max=ma;E("ra").step=100;E("rb").max=mb;E("rb").step=100;
  E("a0").textContent=M(0);E("a1").textContent=M(ma);E("b0").textContent=M(0);E("b1x").textContent=M(mb);
  calc()}
-var SN=["Спокійно — фіксуємо як точку опори","Є вузькі місця — починаємо з них","Продажі тримаються на ваших силах","Гроші витікають щодня — потрібна система"];
+var SN=["Спокійно — фіксуємо як точку опори","Є напруга — починаємо з неї","Продажі тримаються на ваших силах","Високе навантаження — час розвантажити себе"];
 function calc(){
  $$("input[type=range]").forEach(function(r){r.style.setProperty("--p",((r.value-r.min)/(r.max-r.min||1)*100)+"%")});
  var A=N("ia"),B=N("ib"),G=Math.max(B-A,0);
@@ -306,13 +306,13 @@ function calc(){
  E("gr").innerHTML="+"+M(G)+" <small>/міс</small>";E("mx").textContent=A>0?"x"+(B/A).toFixed(1):"x—";
  E("sa").textContent=M(A);E("sb").textContent=M(B);E("sl2").textContent=M(G*12);
  var n=$$("#sy input:checked").length,ix=Math.round(n/7*100);
- E("gv").textContent=ix+"%";E("gp").setAttribute("stroke-dasharray",(ix/100*214)+" 214");E("rkv").textContent="Втрати продажів "+ix+"%";
- E("gt").textContent=SN[n===0?0:ix<40?1:ix<70?2:3];E("gs").textContent="Обрано "+n+" із 7 симптомів";
- var L=N("lm"),mn=N("mn"),H=L*mn/60,bs=N("bs"),sv2=H*bs/100;
- E("lmv").textContent=L;E("mnv").textContent=mn+" хв";E("bsv").textContent=bs+"%";
+ E("gv").textContent=ix+"%";E("gp").setAttribute("stroke-dasharray",(ix/100*214)+" 214");E("rkv").textContent=ix+"%";
+ E("gt").textContent=SN[n===0?0:ix<40?1:ix<70?2:3];E("gs").textContent="Обрано "+n+" із 7 відчуттів";
+ var L=N("lm"),mn=N("mn"),H=L*mn/60,bs=40,sv2=H*bs/100;
+ E("lmv").textContent=L;E("mnv").textContent=mn+" хв";
  E("hm").textContent=Math.round(H)+" год";E("hmm").textContent="≈ "+M(H*N("hp"))+" на місяць";E("ml").textContent=(H*12/160).toFixed(1)+" міс";
  E("bsh").textContent=Math.round(sv2)+" год";
- E("rb1").textContent="— "+Math.round(H*12)+" год за рік у ручних переписках";E("rb3").textContent="— Ризик втрат у продажах "+ix+"%, теплі ліди «холонуть»";E("rg1").textContent="— До "+Math.round(sv2*12)+" год на рік звільнено";
+ E("rb1").textContent="— "+Math.round(H*12)+" год за рік у ручних переписках";E("rb3").textContent="— Емоційне навантаження "+ix+"%: постійна напруга й відчуття, що не встигаєте";E("rg1").textContent="— До "+Math.round(sv2*12)+" год на рік звільнено";
  var bd=N("bd"),lp=N("lp"),ck=N("ck"),rp=N("rp"),cp=N("cp"),u1=N("u1"),u2=N("u2");
  var ld=lp>0?bd/lp:0,tk=ld*rp/100,sl=tk*cp/100,to=sl*ck,nt=to-bd;
  E("rpv").textContent=rp+"%";E("cpv").textContent=cp+"%";E("u1v").textContent="+"+u1+"%";E("u2v").textContent="+"+u2+"%";
