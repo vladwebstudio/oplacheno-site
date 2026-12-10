@@ -134,6 +134,26 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;background:v
 .ra{--tr:#F6D3DB;--halo:rgba(217,26,71,.18)}.rb{--tr:#D4EADF;--halo:rgba(46,158,107,.2)}.rn{--ct:var(--ink)}
 @media(max-width:1100px){.hero{grid-template-columns:1fr}.ph1{width:240px}}
 @media(max-width:700px){.hero{padding:18px}.ph1{width:100%;max-width:300px}.ph1 .pi{height:240px}.tb{padding:8px 12px}}
+
+/* v3 */
+html{scroll-behavior:smooth}
+input[type=range]{--halo:transparent;transition:background .15s}
+input[type=range]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-4px;box-shadow:none!important;transition:transform .18s cubic-bezier(.3,.7,.3,1)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;box-shadow:none!important}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
+.ra,.rb{--halo:transparent}
+.fld{margin-bottom:24px}hr{margin:26px 0}.lbl{font-size:11px;margin-bottom:9px;letter-spacing:.13em}
+.pf .card{padding:30px 30px 34px}.pf{gap:26px}
+input[type=text],input[type=number],select{font-size:14px;min-height:46px}textarea{font-size:14px;min-height:96px}
+.seg span,.rows span{font-size:13.5px}.rows span{padding:13px 16px}.rows{gap:10px}.seg span{padding:12px 6px}
+.mi input{font-size:15px}.pillv,.mx{font-size:13px}.ac{padding:20px 22px}.ac h3{font-size:16px}.ac p{font-size:13.5px}.an{gap:20px}
+.seg span,.rows span,.chips span,.cta,.cs button,.clr,.mi,input,select,textarea,.ac,.m,.re>div{transition:background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+.chips span:hover,.rows span:hover,.seg span:hover{transform:translateY(-1px)}
+.cta:hover{transform:translateY(-2px)}
+.clr{display:block;margin:46px auto 14px;text-decoration:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:30px;padding:0 26px;font:700 13.5px Inter;min-height:46px;box-shadow:0 8px 18px -14px rgba(15,23,48,.4)}
+.clr:hover{border-color:var(--red);color:var(--red);transform:translateY(-1px)}
+.card,.sh{animation:rise .6s cubic-bezier(.2,.7,.3,1) both}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.card,.sh{animation:none}html{scroll-behavior:auto}}
 </style></head><body>
 <header class="tb">
 <div class="l"><span class="av">В<img src="../img/vlad.jpg" alt="" onerror="this.remove()"></span><span class="nm">ВЛАДИСЛАВ</span><span class="tm" id="tm"><i></i>Сесія активна 00:00:00</span></div>
@@ -155,8 +175,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;background:v
 <div class="fld"><label class="lbl" for="ni">Ніша / напрямок</label><select id="ni" data-k="ni"><option value="">Оберіть нішу…</option><option>Експерт-консультант</option><option>Психолог / коуч</option><option>Освіта / курси</option><option>Здоров’я / фітнес</option><option>Б’юті / естетика</option><option>Бізнес-наставник</option><option>Інше</option></select></div>
 <div class="fld"><span class="lbl">Досвід у ніші</span><div class="seg" role="radiogroup"><label><input type="radio" name="ex" data-g="ex" value="0-1 рік"><span>0-1 рік</span></label><label><input type="radio" name="ex" data-g="ex" value="1-3 роки"><span>1-3 роки</span></label><label><input type="radio" name="ex" data-g="ex" value="3+ років"><span>3+ років</span></label></div></div>
 <hr>
-<div class="fld"><div class="row2"><label class="lbl" for="ia">Поточний дохід (точка А)</label><div class="mi a"><b class="cs1">$</b><input type="number" min="0" step="any" id="ia" data-k="ia" value="0" inputmode="decimal"></div></div><input type="range" class="ra" id="ra" min="0" max="15000" step="100" value="0" aria-label="Поточний дохід"><div class="mm"><span id="a0"></span><span id="a1"></span></div></div>
-<div class="fld"><div class="row2"><label class="lbl" for="ib">Бажаний дохід (точка Б)</label><div class="mi b"><b class="cs1">$</b><input type="number" min="0" step="any" id="ib" data-k="ib" value="0" inputmode="decimal"></div></div><input type="range" class="rb" id="rb" min="0" max="50000" step="100" value="0" aria-label="Бажаний дохід"><div class="mm"><span id="b0"></span><span id="b1x"></span></div></div>
+<div class="fld"><div class="row2"><label class="lbl" for="ia">Поточний дохід (точка А)</label><div class="mi a"><b class="cs1">$</b><input type="number" min="0" step="100" id="ia" data-k="ia" step="100" value="0" inputmode="decimal"></div></div><input type="range" class="ra" id="ra" min="0" max="15000" step="100" value="0" aria-label="Поточний дохід"><div class="mm"><span id="a0"></span><span id="a1"></span></div></div>
+<div class="fld"><div class="row2"><label class="lbl" for="ib">Бажаний дохід (точка Б)</label><div class="mi b"><b class="cs1">$</b><input type="number" min="0" step="100" id="ib" data-k="ib" value="0" inputmode="decimal"></div></div><input type="range" class="rb" id="rb" min="0" max="50000" step="100" value="0" aria-label="Бажаний дохід"><div class="mm"><span id="b0"></span><span id="b1x"></span></div></div>
 <div class="gain"><div><span class="lbl">Необхідний приріст</span><div class="v" id="gr">+$0 <small>/міс</small></div></div><span class="mx" id="mx">x—</span></div>
 <div class="fld"><span class="lbl">Бажаний термін росту</span><div class="seg" role="radiogroup"><label><input type="radio" name="tr" data-g="tr" value="1 місяць"><span>1 місяць</span></label><label><input type="radio" name="tr" data-g="tr" value="3 місяці"><span>3 місяці</span></label><label><input type="radio" name="tr" data-g="tr" value="6 місяців"><span>6 місяців</span></label></div></div>
 <hr>
@@ -234,12 +254,12 @@ function M(n){return SY[cur]+Math.round(n||0).toLocaleString("en-US")}
 function N(i){return +E(i).value||0}
 function nice(x){return x>=5000?Math.max(5000,Math.round(x/5000)*5000):Math.round(x)}
 function setCur(c,conv){
- if(conv&&c!==cur){MF.forEach(function(id){var v=N(id)*R[c]/R[cur];v=v<20?Math.round(v*10)/10:Math.round(v);E(id).value=v;D[id]=String(v)})}
+ if(conv&&c!==cur){MF.forEach(function(id){var v=N(id)*R[c]/R[cur];v=(id==="ia"||id==="ib")?Math.round(v/100)*100:(v<20?Math.round(v*10)/10:Math.round(v));E(id).value=v;D[id]=String(v)})}
  cur=c;D.cur=c;sv();
  $$(".cs1").forEach(function(e){e.textContent=SY[c]});
  $$("#cs button").forEach(function(b){b.classList.toggle("on",b.dataset.c===c)});
- var ma=nice(15000*R[c]),mb=nice(50000*R[c]);
- E("ra").max=ma;E("ra").step=ma/150;E("rb").max=mb;E("rb").step=mb/500;
+ var ma=Math.round(nice(15000*R[c])/100)*100,mb=Math.round(nice(50000*R[c])/100)*100;
+ E("ra").max=ma;E("ra").step=100;E("rb").max=mb;E("rb").step=100;
  E("a0").textContent=M(0);E("a1").textContent=M(ma);E("b0").textContent=M(0);E("b1x").textContent=M(mb);
  calc()}
 var SN=["Спокійно — фіксуємо як точку опори","Є вузькі місця — починаємо з них","Продажі тримаються на ваших силах","Гроші витікають щодня — потрібна система"];
@@ -280,6 +300,7 @@ $$("#b1,#b2").forEach(function(s){s.addEventListener("focusin",function(){cs=+s.
 function onS(){E("sk").classList.toggle("on",scrollY>380);var c=null,y=innerHeight*.55;[E("b3"),E("b5")].forEach(function(s){if(s.getBoundingClientRect().top<y)c=s});
  if(c)step(+c.dataset.n,c.dataset.t);else{var s=E("b"+cs);step(cs,s.dataset.t)}}
 addEventListener("scroll",onS,{passive:true});onS();
-E("clr").onclick=function(){if(confirm("Очистити карту? Усі введені дані зникнуть.")){try{localStorage.removeItem(K)}catch(e){}location.reload()}};
+E("clr").onclick=function(){try{localStorage.removeItem(K)}catch(e){}try{history.scrollRestoration="manual"}catch(e){}scrollTo({top:0,behavior:"smooth"});setTimeout(function(){location.reload()},420)};
+["ia","ib"].forEach(function(i){E(i).addEventListener("change",function(){this.value=Math.max(0,Math.round(N(i)/100)*100);this.dispatchEvent(new Event("input"))})});
 })();
 </script></body></html>
