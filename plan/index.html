@@ -1,70 +1,91 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Карта плану · Оплачено</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/base.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
-body{overflow-x:hidden}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 0}
-.prog{flex:1;min-width:200px;max-width:360px}.prog small{font-size:12px;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--mut)}
-.prog .t{height:8px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}.prog .t i{display:block;height:100%;width:0;background:var(--em2);transition:width .3s}
-.cv{position:relative;height:calc(100vh - 210px);min-height:520px;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:radial-gradient(circle,#dce7e1 1px,transparent 1px) 0 0/26px 26px,#fbfdfc;touch-action:none;cursor:grab}
-.cv.drag{cursor:grabbing}.world{position:absolute;left:0;top:0;width:1200px;height:900px;transform-origin:0 0}
-.world svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.core{position:absolute;left:450px;top:340px;width:300px;padding:22px;border-radius:24px;background:linear-gradient(160deg,#00B07A,#005C41);color:#fff;text-align:center;box-shadow:0 30px 60px -24px rgba(0,92,65,.6)}
-.core b{font-family:var(--serif);font-size:22px;line-height:1.2;display:block}.core span{font-size:13px;color:#d4f5e6;display:block;margin-top:8px}
-.nd{position:absolute;width:230px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 14px 30px -18px rgba(20,38,30,.4);cursor:pointer;text-align:left;font:inherit;color:inherit}
-.nd:hover{border-color:var(--em2)}.nd .no{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold-d)}.nd b{display:block;font-size:15px;line-height:1.3;margin-top:2px}
-.nd.done{background:var(--tint);border-color:var(--em2)}.nd.done .no:after{content:" ✓";color:var(--em)}.nd.open{border-color:var(--em);box-shadow:0 0 0 3px rgba(0,160,107,.25)}
-.nd:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.zoom{position:absolute;right:14px;bottom:14px;display:flex;gap:6px;z-index:5}.zoom button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:20px;font-weight:700;cursor:pointer;color:var(--em)}
-.zoom button.t{width:auto;padding:0 12px;font-size:13px}
-.hint{position:absolute;left:14px;bottom:14px;font-size:12.5px;color:var(--mut);background:rgba(255,255,255,.9);padding:6px 10px;border-radius:10px;z-index:5}
-.panel{position:fixed;right:0;top:0;bottom:0;width:min(440px,100%);background:#fff;border-left:1px solid var(--line);box-shadow:-30px 0 60px -30px rgba(20,38,30,.3);z-index:60;transform:translateX(105%);transition:transform .25s;overflow:auto;padding:26px 24px 100px}
-.panel.on{transform:none}.panel h2{font-size:26px}.panel .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer}
-.panel blockquote{margin:12px 0;padding:12px 16px;border-left:4px solid var(--lime);background:var(--sand);border-radius:0 12px 12px 0;font-family:var(--serif);font-size:18px}
-.panel ul{padding:0;margin:14px 0;list-style:none}.panel li{padding:10px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;font-size:15px}.panel li b{display:block}
-.nxt2{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
-@media(max-width:700px){.cv{height:calc(100vh - 250px);min-height:460px}}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}
+body{font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#0B1F1A;background:#fbfdfc;-webkit-font-smoothing:antialiased}
+:root{--em:#007A52;--em2:#00A06B;--line:#DCE7E1;--mut:#53645C;--tint:#DDF6EA;--gold:#C2410C;--lime:#D6FF5C;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.bar{position:fixed;left:0;right:0;top:0;height:64px;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;font-size:14px;text-transform:uppercase;white-space:nowrap}.logo i{width:12px;height:12px;border-radius:50%;background:var(--em2);display:inline-block}
+.sub{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:30px;padding:7px 14px;font:700 12px "SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--em);white-space:nowrap}.prog .t{width:90px;height:6px;background:var(--line);border-radius:6px;overflow:hidden}.prog .t i{display:block;height:100%;width:0;background:var(--em2);transition:width .3s}
+.sp{flex:1}
+.ctl{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:30px;padding:4px 8px;background:#fff}
+.ctl button,.back{border:0;background:none;color:var(--ink,#0B1F1A);font:700 13px Inter,system-ui;cursor:pointer;min-height:40px;min-width:40px;border-radius:20px;padding:0 10px}
+.ctl button:hover,.back:hover{background:var(--tint)}.ctl .tx{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.cv{position:fixed;left:0;right:0;top:64px;bottom:0;overflow:hidden;cursor:grab;touch-action:none;background:radial-gradient(circle,#d9e6df 1px,transparent 1px) 0 0/28px 28px,radial-gradient(900px 500px at 8% 40%,rgba(0,160,107,.08),transparent 70%),#fbfdfc}
+.cv.drag{cursor:grabbing}.world{position:absolute;left:0;top:0;transform-origin:0 0}
+svg#ln{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.nd{position:absolute;transition:top .35s ease,left .35s ease}
+.core{width:240px;padding:18px 20px;border-radius:20px;background:linear-gradient(160deg,#00B07A,#005C41);color:#fff;box-shadow:0 30px 60px -26px rgba(0,92,65,.6)}
+.core small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:800;margin-bottom:6px}.core b{font:700 19px/1.2 var(--serif);display:block}
+.st{width:270px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 44px 12px 14px;box-shadow:0 14px 30px -20px rgba(20,38,30,.5);min-height:70px;display:flex;flex-direction:column;justify-content:center}
+.st .no{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--gold)}.st b{font-size:14.5px;line-height:1.25}
+.st.done{background:var(--tint);border-color:var(--em2)}.st.done .no:after{content:" ✓";color:var(--em)}.st.open{border-color:var(--em);box-shadow:0 0 0 3px rgba(0,160,107,.18)}
+.pm{position:absolute;right:-13px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--em);background:#fff;color:var(--em);font:700 18px/1 Inter;display:grid;place-items:center;cursor:pointer;padding:0}
+.pm:hover{background:var(--em);color:#fff}.pm:focus-visible{outline:2px solid var(--em2);outline-offset:2px}
+.ch{width:320px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:13.5px;box-shadow:0 12px 26px -20px rgba(20,38,30,.5);animation:in .3s ease both}
+.ch b{display:block;font-size:13.5px;margin-bottom:2px}.ch span{color:var(--mut)}.ch.q{font-family:var(--serif);font-style:italic;font-size:15px;background:#F2FAF5;border-color:#cde8da}
+.ch .ok{margin-top:8px;border:1.5px solid var(--em);background:#fff;color:var(--em);border-radius:20px;font:700 12px Inter;padding:6px 12px;cursor:pointer;min-height:32px}.ch .ok.on{background:var(--em);color:#fff}
+@keyframes in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.zv{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--mut);z-index:20}
+.back{position:fixed;left:16px;bottom:14px;z-index:25;background:#fff;border:1.5px solid var(--em);color:var(--em);border-radius:30px;min-height:46px;padding:0 20px;text-decoration:none;display:flex;align-items:center}
+@media(max-width:820px){.sub,.ctl .tx{display:none}.prog .t{width:50px}.logo span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<div class="topbar"><div class="wrap"><a class="stamp" href="../">Оплачено</a><a class="btn sm line" href="../karta/">← Діагностична карта</a></div></div>
-<main class="wrap"><div class="bar"><div><div class="eyebrow" style="margin:0">Карта плану</div><h1 style="font-size:clamp(24px,3.4vw,36px)">Як піде наша робота</h1></div>
-<div class="prog"><small id="pt">Прогрес: 0/8 кроків (0%)</small><div class="t"><i id="pb"></i></div></div></div>
-<div class="cv" id="cv" aria-label="Інтерактивна карта плану. Перетягуйте, щоб рухати. Натисніть на крок, щоб відкрити."><div class="world" id="w"><svg id="ln" viewBox="0 0 1200 900"></svg>
-<div class="core"><b>Більше оплат із тих самих заявок</b><span>Спокійно, у вашому голосі, з контролем</span></div></div>
-<div class="hint">Тягніть карту · колесо миші для масштабу · натисніть крок</div>
-<div class="zoom"><button type="button" id="zo" aria-label="Зменшити">−</button><span class="pill" id="zv" style="align-self:center;background:#fff;border:1px solid var(--line);padding:9px 10px;border-radius:12px;font-size:13px;font-weight:700">100%</span><button type="button" id="zi" aria-label="Збільшити">+</button><button type="button" class="t" id="zc">До центру</button></div></div>
-<div class="nxt2"><a class="btn" href="../tarify/">Формати для старту →</a><a class="btn line" href="../premium/">Розширені формати →</a></div></main>
-<aside class="panel" id="pn" aria-live="polite"><button class="x" id="px" type="button" aria-label="Закрити">✕</button><div id="pc"></div></aside>
+<div class="bar"><div class="logo"><i></i><span>План роботи</span></div><span class="sub">Система продажу, що доводить заявки до оплат</span>
+<div class="prog" id="pt"><span id="ptx">ПРОГРЕС: 0 / 8 (0%)</span><span class="t"><i id="pb"></i></span></div><div class="sp"></div>
+<div class="ctl"><button id="zo" type="button" aria-label="Зменшити">−</button><button id="zi" type="button" aria-label="Збільшити">+</button><button id="fs" type="button" aria-label="На весь екран">⤢</button><button id="zc" type="button"><span class="tx">До центру</span><span aria-hidden="true">⌂</span></button></div></div>
+<div class="cv" id="cv" aria-label="Інтерактивна карта плану. Перетягуйте, щоб рухати. Натискайте плюс, щоб відкрити крок."><div class="world" id="w"><svg id="ln"></svg></div></div>
+<div class="zv" id="zv">100%</div>
+<a class="back" href="../karta/">← Діагностика</a>
 <script>
 (function(){
 var S=[
 {t:"Діалоги й цифри",q:"Спершу дивимось, що є насправді.",d:[["Збираю діалоги","20–30 реальних розмов із заявками за останні тижні."],["Рахую воронку","Від заявки до оплати: де людей стає менше."],["Фіксую точку А","Конверсія, швидкість відповіді, причини відмов."]]},
-{t:"Розбір і помилки",q:"Помилки видно, коли дивишся на розмову очима клієнта.",d:[["Де зникають люди","Конкретні повідомлення, після яких розмова зупиняється."],["Що ви кажете про ціну","Коли, як і з яким відчуттям."],["Список виправлень","Від найбільшого впливу до найменшого."]]},
-{t:"Структура розмови",q:"Спочатку питання, потім пропозиція.",d:[["Виявлення потреб","Які питання ставити, щоб людина сама сказала, чому їй це потрібно."],["Презентація","Як говорити про вашу експертність без тиску."],["Закриття","Як називати ціну й вести до рішення."]]},
-{t:"Скрипти у вашому голосі",q:"Не шаблони з інтернету, а ваші слова.",d:[["Перша відповідь","Швидка, жива, з одним питанням."],["Відповіді на заперечення","«Дорого», «подумаю», «порадимось»."],["Дожими","Дні 1, 3, 7 з новою цінністю, а не «ну що?»."]]},
-{t:"Запуск і перші розмови",q:"Теорія не рахується, поки не зустрінеться з клієнтом.",d:[["Старт","Ви починаєте писати за новою структурою."],["Живий розбір","Дивимось перші розмови й одразу поправляємо."],["Адміністратор","Якщо у вас є помічник, навчаємо його."]]},
-{t:"Облік і контроль",q:"Те, що не міряється, повертається.",d:[["Простий трекер","Статуси розмов, дати наступних кроків."],["Причини відмов","Фіксуємо, чому не купили."],["Тижневий зріз","Три числа, за якими видно, чи працює процес."]]},
-{t:"Порівняння до і після",q:"Чесно дивимось на цифри.",d:[["Повторний зріз","Ті самі метрики, що й на старті."],["Що спрацювало","А що ні, і чому."],["Наступний крок","Закріплюємо або міняємо підхід."]]},
-{t:"Підтримка після",q:"Процес живе, поки його доглядають.",d:[["Щотижневий розбір","Беру ваші діалоги в роботу й розбираю кожного тижня."],["Письмові коментарі","Конкретно, що виправити."],["Спільнота й питання","Швидка відповідь, коли щось пішло не так."]]}];
-var K="opl_plan_v1",done={};try{done=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
-var cv=document.getElementById("cv"),w=document.getElementById("w"),ln=document.getElementById("ln"),pn=document.getElementById("pn"),pc=document.getElementById("pc");
-var cx=600,cy=420,R=[[100,60],[500,20],[870,60],[930,360],[870,680],[500,740],[100,680],[40,360]];
-var NS="http://www.w3.org/2000/svg",nodes=[];
-S.forEach(function(s,i){var p=R[i],l=document.createElementNS(NS,"path");var x=p[0]+115,y=p[1]+34;l.setAttribute("d","M"+cx+","+(cy+10)+" Q"+((cx+x)/2)+","+((cy+y)/2-30)+" "+x+","+y);l.setAttribute("stroke","#bfd6cb");l.setAttribute("stroke-width","2.5");l.setAttribute("fill","none");l.setAttribute("stroke-dasharray","6 6");ln.appendChild(l);
-var b=document.createElement("button");b.type="button";b.className="nd";b.style.left=p[0]+"px";b.style.top=p[1]+"px";b.innerHTML='<span class="no">КРОК 0'+(i+1)+'</span><b></b>';b.querySelector("b").textContent=s.t;b.onclick=function(e){if(moved)return;open(i)};w.appendChild(b);nodes.push(b)});
-function upd(){var n=0;nodes.forEach(function(b,i){var d=!!done[i];b.classList.toggle("done",d);if(d)n++});var p=Math.round(n/S.length*100);document.getElementById("pt").textContent="Прогрес: "+n+"/"+S.length+" кроків ("+p+"%)";document.getElementById("pb").style.width=p+"%"}
-function open(i){nodes.forEach(function(b){b.classList.remove("open")});nodes[i].classList.add("open");var s=S[i];pc.innerHTML="";var h=document.createElement("div");h.innerHTML='<div class="eyebrow">Крок 0'+(i+1)+'</div><h2></h2><blockquote></blockquote><ul></ul><div class="nxt2"><button type="button" class="btn sm" id="dn"></button></div>';h.querySelector("h2").textContent=s.t;h.querySelector("blockquote").textContent=s.q;var u=h.querySelector("ul");s.d.forEach(function(x){var li=document.createElement("li");li.innerHTML="<b></b><span class='mut'></span>";li.querySelector("b").textContent=x[0];li.querySelector("span").textContent=x[1];u.appendChild(li)});var dn=h.querySelector("#dn");function lab(){dn.textContent=done[i]?"Знято позначку":"Позначити крок розглянутим"}lab();dn.onclick=function(){done[i]=!done[i];try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}lab();upd()};pc.appendChild(h);pn.classList.add("on");document.getElementById("px").focus()}
-document.getElementById("px").onclick=function(){pn.classList.remove("on");nodes.forEach(function(b){b.classList.remove("open")})};
-document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("px").click()});
+{t:"Розбір і помилки",q:"Помилки видно, коли дивишся очима клієнта.",d:[["Де зникають люди","Конкретні повідомлення, після яких розмова зупиняється."],["Що ви кажете про ціну","Коли, як і з яким відчуттям."],["Список виправлень","Від найбільшого впливу до найменшого."]]},
+{t:"Структура розмови",q:"Спочатку питання, потім пропозиція.",d:[["Виявлення потреб","Питання, після яких людина сама називає, чому їй це потрібно."],["Презентація","Як говорити про вашу експертність без тиску."],["Закриття","Як називати ціну й вести до рішення."]]},
+{t:"Скрипти у вашому голосі",q:"Не шаблони з інтернету, а ваші слова.",d:[["Перша відповідь","Швидка, жива, з одним питанням."],["Заперечення","«Дорого», «подумаю», «порадимось»."],["Дожими","Дні 1, 3, 7 з новою цінністю."]]},
+{t:"ШІ-асистент і чат-бот",q:"Перша відповідь не чекає, поки ви вийдете з сесії.",d:[["Асистент першої відповіді","Привітання й кваліфікація заявки за вашим скриптом."],["Чат-бот для запису","Збирає відповіді й передає розмову вам."],["Межі","Бот не продає замість вас, він лише тримає ритм."]]},
+{t:"ШІ-аналіз дзвінків",q:"Кожна розмова стає даними, а не відчуттям.",d:[["Оцінка за скорекартою","Структура, питання, робота із запереченнями."],["Щотижневий звіт","Сильні сторони, помилки, динаміка."],["По менеджерах","Хто що виконує і де просідає."]]},
+{t:"Запуск і живий розбір",q:"Теорія не рахується, поки не зустрінеться з клієнтом.",d:[["Старт","Ви говорите за новою структурою."],["Живий розбір","Дивимось перші розмови й одразу правимо."],["Навчання команди","Якщо є адміністратор або менеджер."]]},
+{t:"Облік і порівняння до/після",q:"Те, що не міряється, повертається.",d:[["Трекер розмов","Статуси, дати наступних кроків, причини відмов."],["Повторний зріз","Ті самі метрики, що й на старті."],["Наступний крок","Закріплюємо або міняємо підхід."]]}];
+var K="opl_plan_v2",done={},open={};try{done=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+var cv=document.getElementById("cv"),w=document.getElementById("w"),ln=document.getElementById("ln");
+var NS="http://www.w3.org/2000/svg",CX=60,SX=420,CHX=800,SW=270,CW=320,GAP=22,stEls=[],chEls=[],paths=[];
+function el(c,h){var d=document.createElement("div");d.className=c;d.innerHTML=h;return d}
+var core=el("nd core",'<small>План роботи</small><b>Система продажу, що доводить заявки до оплат</b>');core.style.left=CX+"px";w.appendChild(core);
+S.forEach(function(s,i){var n=el("nd st",'<span class="no">КРОК 0'+(i+1)+'</span><b></b><button type="button" class="pm" aria-expanded="false" aria-label="Відкрити крок">+</button>');n.querySelector("b").textContent=s.t;n.style.left=SX+"px";
+ n.querySelector(".pm").onclick=function(e){e.stopPropagation();open[i]=!open[i];draw()};w.appendChild(n);stEls.push(n);
+ var kids=[];var q=el("nd ch q","");q.textContent="«"+s.q+"»";kids.push(q);
+ s.d.forEach(function(x){var c=el("nd ch","<b></b><span></span>");c.querySelector("b").textContent=x[0];c.querySelector("span").textContent=x[1];kids.push(c)});
+ var ok=el("nd ch",'<button type="button" class="ok"></button>');kids.push(ok);var b=ok.querySelector(".ok");b.onclick=function(){done[i]=!done[i];try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}draw()};
+ kids.forEach(function(k){k.style.left=CHX+"px";k.style.display="none";w.appendChild(k)});chEls.push(kids)});
+function path(x1,y1,x2,y2,c){var p=document.createElementNS(NS,"path"),m=(x1+x2)/2;p.setAttribute("d","M"+x1+","+y1+" C"+m+","+y1+" "+m+","+y2+" "+x2+","+y2);p.setAttribute("fill","none");p.setAttribute("stroke",c||"#bfd6cb");p.setAttribute("stroke-width","2");ln.appendChild(p)}
+var W=0,H=0;
+function draw(){while(ln.firstChild)ln.removeChild(ln.firstChild);var y=30,pos=[],n=0;
+ S.forEach(function(s,i){var kids=chEls[i],isOpen=!!open[i],h=70;
+  if(isOpen){var ch=0;kids.forEach(function(k){k.style.display="";ch+=k.offsetHeight+10});h=Math.max(70,ch-10)}else kids.forEach(function(k){k.style.display="none"});
+  var cy=y+h/2;pos.push(cy);stEls[i].style.top=(cy-35)+"px";stEls[i].classList.toggle("done",!!done[i]);stEls[i].classList.toggle("open",isOpen);
+  var pm=stEls[i].querySelector(".pm");pm.textContent=isOpen?"−":"+";pm.setAttribute("aria-expanded",isOpen);
+  if(done[i])n++;
+  if(isOpen){var ky=y;kids.forEach(function(k,j){k.style.top=ky+"px";var kh=k.offsetHeight;path(SX+SW+13,cy,CHX,ky+kh/2,"#9fd3bb");ky+=kh+10});kids[kids.length-1].querySelector(".ok").textContent=done[i]?"Крок виконано ✓":"Позначити крок виконаним";kids[kids.length-1].querySelector(".ok").classList.toggle("on",!!done[i])}
+  y+=h+GAP});
+ H=y+30;var mid=(pos[0]+pos[pos.length-1])/2;core.style.top=(mid-core.offsetHeight/2)+"px";
+ pos.forEach(function(cy){path(CX+240,mid,SX,cy)});
+ W=CHX+CW+60;w.style.width=W+"px";w.style.height=H+"px";ln.setAttribute("width",W);ln.setAttribute("height",H);
+ var p=Math.round(n/S.length*100);document.getElementById("ptx").textContent="ПРОГРЕС: "+n+" / "+S.length+" ("+p+"%)";document.getElementById("pb").style.width=p+"%"}
 var sc=1,tx=0,ty=0,moved=false;
 function ap(){w.style.transform="translate("+tx+"px,"+ty+"px) scale("+sc+")";document.getElementById("zv").textContent=Math.round(sc*100)+"%"}
-function center(){var r=cv.getBoundingClientRect();sc=Math.min(r.width/1200,r.height/900,1);tx=(r.width-1200*sc)/2;ty=(r.height-900*sc)/2;ap()}
-function zoom(f,px,py){var r=cv.getBoundingClientRect();px=px==null?r.width/2:px;py=py==null?r.height/2:py;var n=Math.min(2,Math.max(.3,sc*f));tx=px-(px-tx)*(n/sc);ty=py-(py-ty)*(n/sc);sc=n;ap()}
+function center(){var r=cv.getBoundingClientRect();sc=Math.min(1,Math.max(.4,Math.min(r.width/(SX+SW+80),r.height/H)));tx=Math.max(16,(r.width-(SX+SW+60)*sc)/2);ty=Math.max(10,(r.height-H*sc)/2);ap()}
+function zoom(f,px,py){var r=cv.getBoundingClientRect();px=px==null?r.width/2:px;py=py==null?r.height/2:py;var n=Math.min(2,Math.max(.25,sc*f));tx=px-(px-tx)*(n/sc);ty=py-(py-ty)*(n/sc);sc=n;ap()}
 document.getElementById("zi").onclick=function(){zoom(1.2)};document.getElementById("zo").onclick=function(){zoom(1/1.2)};document.getElementById("zc").onclick=center;
-cv.addEventListener("wheel",function(e){e.preventDefault();var r=cv.getBoundingClientRect();zoom(e.deltaY<0?1.1:1/1.1,e.clientX-r.left,e.clientY-r.top)},{passive:false});
-var dr=null;cv.addEventListener("pointerdown",function(e){dr={x:e.clientX,y:e.clientY,tx:tx,ty:ty};moved=false});
-window.addEventListener("pointermove",function(e){if(!dr)return;var dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>5){moved=true;cv.classList.add("drag")}if(moved){tx=dr.tx+dx;ty=dr.ty+dy;ap()}});
-window.addEventListener("pointerup",function(){dr=null;cv.classList.remove("drag");setTimeout(function(){moved=false},0)});
-window.addEventListener("resize",center);center();upd();
+document.getElementById("fs").onclick=function(){var d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen()};
+cv.addEventListener("wheel",function(e){e.preventDefault();var r=cv.getBoundingClientRect();if(e.ctrlKey||Math.abs(e.deltaY)>50&&!e.shiftKey&&false)zoom(e.deltaY<0?1.1:1/1.1,e.clientX-r.left,e.clientY-r.top);else{tx-=e.deltaX;ty-=e.deltaY;ap()}},{passive:false});
+var dr=null;cv.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;dr={x:e.clientX,y:e.clientY,tx:tx,ty:ty};moved=false});
+addEventListener("pointermove",function(e){if(!dr)return;var dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;cv.classList.add("drag");tx=dr.tx+dx;ty=dr.ty+dy;ap()}});
+addEventListener("pointerup",function(){dr=null;cv.classList.remove("drag")});
+addEventListener("resize",center);draw();center();
 })();
 </script></body></html>
