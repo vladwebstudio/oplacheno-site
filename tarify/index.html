@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Умови та тарифи · Оплачено</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFFFFF">
+<title>Умови для старту · Оплачено</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/base.css">
 <style>
 .how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px;counter-reset:s}.how div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;counter-increment:s}
@@ -23,11 +23,11 @@
 </style></head><body>
 <div class="topbar"><div class="wrap"><a class="stamp" href="../">Оплачено</a><a class="btn sm line" href="../plan/">← Карта плану</a></div></div>
 <main class="wrap">
-<section style="padding-bottom:20px"><div class="eyebrow">Умови співпраці</div><h1>Як ми працюємо й що це коштує</h1>
+<section style="padding-bottom:20px"><div class="eyebrow">Умови співпраці</div><h1>Формати для старту</h1>
 <p class="lead">Усе, що ми обговорили на консультації, зібрано тут: хід роботи, три формати та умови для тих, хто вирішує одразу.</p>
 <div class="how"><div><b>Старт</b><p>Оплата, договір, короткий бриф. Починаємо протягом 2 робочих днів.</p></div><div><b>Розбір</b><p>Читаю ваші діалоги, рахую воронку, складаю список помилок.</p></div><div><b>Впровадження</b><p>Структура розмови, скрипти у вашому голосі, дожими, облік.</p></div><div><b>Контроль</b><p>Перші живі розмови, повторний зріз, висновки і наступні кроки.</p></div></div></section>
 
-<section style="padding-top:20px"><h2>Три формати</h2><p class="lead" style="margin-top:0">Оберіть, який підходить вашій ситуації. Ціни нижче діють за умови оплати за домовленістю на консультації.</p>
+<section style="padding-top:20px"><h2>Три доступні формати</h2><p class="lead" style="margin-top:0">Оберіть, який підходить вашій ситуації. Ціни нижче діють за умови оплати за домовленістю на консультації.</p>
 <div class="mode" role="group" aria-label="Умови оплати"><button type="button" data-m="std" aria-pressed="false">Звичайна ціна</button><button type="button" data-m="res" aria-pressed="false">З бронюванням</button><button type="button" data-m="now" aria-pressed="true">Оплата зараз</button></div>
 <div class="pk" id="pk"></div>
 <div class="offer"><h2>Спеціальні умови</h2><ul><li><b>Бронювання місця:</b> фіксую за вами місце й ціну, передоплата повертається, якщо за 3 дні ви передумали до початку роботи.</li><li><b>Оплата зараз:</b> найнижча ціна й старт на цьому тижні.</li><li>Умови діють <b>48 годин після консультації</b>. Потім діє звичайна ціна й черга.</li></ul></div>
@@ -39,20 +39,19 @@
 <div class="card" style="background:var(--sand)"><h3>Контроль Lite · <span id="sp2"></span> / міс</h3><p class="mut">Облік і щотижневий зріз ключових чисел, відповіді на запитання письмово. Без розбору кожної розмови.</p></div></div>
 <p class="fine">Скасувати можна будь-коли з наступного місяця.</p></section>
 
+<section style="padding-top:0"><div class="card" style="background:var(--sand);display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap"><div><b>Високий чек, потік заявок, команда?</b><p class="mut" style="margin:2px 0 0">Є розширені формати з більшою роботою та ШІ-аналізом дзвінків.</p></div><a class="btn sm line" href="../premium/">Розширені формати →</a></div></section>
 <section style="padding-top:0;text-align:center"><div class="card" style="padding:34px"><h2>Готові починати?</h2><p class="mut">Напишіть мені в Telegram, і ми зафіксуємо формат та дату старту.</p><a class="btn" id="tgl" target="_blank" rel="noopener" href="#">Домовитись у Telegram →</a></div></section>
 </main>
 <footer style="padding:30px 0;color:var(--mut);font-size:13px;text-align:center"><div class="wrap">© Оплачено · <a href="../privacy.html">Конфіденційність</a> · <a href="../terms.html">Умови</a></div></footer>
 <script>
 var CFG={tg:"vlad_dev_studio",support:{partner:390,lite:99},
  tiers:[
- {n:"Аудит",f:"Якщо хочете побачити помилки й отримати чіткий список виправлень, а вносити їх будете самі.",std:290,res:240,now:190,
-  y:["Розбір 20 ваших діалогів","Воронка: де зникають люди","Список помилок за пріоритетом","Письмовий звіт","1 сесія розбору (60 хв)"],
-  no:["Скрипти під вашу програму","Живий розбір перших розмов"]},
- {n:"Система",hot:1,f:"Якщо хочете не лише помилки, а й готовий процес: скрипти, дожими й облік.",std:790,res:690,now:590,
-  y:["Усе з «Аудиту»","Розбір 20 діалогів + перші нові","Скрипти у вашому голосі","Дожими й відповіді на заперечення","2 сесії з розбору й порад","Простий трекер розмов","Підтримка в Telegram 4 тижні"],
-  no:["Особисте супроводження 8 тижнів"]},
- {n:"PRIVATE",f:"Особиста робота один на один: усі розмови, навчання помічника, мій постійний контроль.",std:1990,res:1790,now:1590,
-  y:["Усе із «Системи»","Розбір 30 діалогів","Архітектура продажу під ваш продукт","4 особисті сесії за 8 тижнів","Живий розбір перших 10 розмов","Навчання адміністратора","Особистий канал у Telegram","Аудит до і після"],no:[]}]};
+ {n:"Аудит",f:"Побачити помилки й отримати чіткий список виправлень, які ви вносите самі.",std:290,res:240,now:190,
+  y:["Розбір 10 ваших діалогів","Де зникають люди: коротка воронка","Список помилок за пріоритетом","Письмовий звіт","Сесія розбору 45 хв"],no:["Скрипти","Живий розбір"]},
+ {n:"Протокол",hot:1,f:"Готові скрипти й дожими під ваш продукт плюс розбір, щоб почати відповідати інакше вже зараз.",std:590,res:490,now:390,
+  y:["Усе з «Аудиту»","Розбір 15 діалогів","Скрипти у вашому голосі","Дожими й відповіді на заперечення","Шаблон першої відповіді","Чат у Telegram 2 тижні"],no:["Облік і трекер","Особисті сесії"]},
+ {n:"Старт із контролем",f:"Те саме, що «Протокол», плюс облік і мій контроль перших розмов.",std:890,res:790,now:690,
+  y:["Усе з «Протоколу»","Простий трекер розмов","2 сесії з порад (по 45 хв)","Розбір перших 5 нових розмов","Чат у Telegram 4 тижні"],no:[]}]};
 var mode="now",pk=document.getElementById("pk");
 function eur(n){return n.toLocaleString("uk-UA").replace(/ /g," ")+" €"}
 function draw(){pk.innerHTML="";CFG.tiers.forEach(function(t){var d=document.createElement("div");d.className="p"+(t.hot?" hot":"");var cur=t[mode];
