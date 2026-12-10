@@ -20,10 +20,11 @@ svg#ln{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .nd{position:absolute;transition:top .35s ease,left .35s ease}
 .core{width:240px;padding:18px 20px;border-radius:20px;background:linear-gradient(160deg,#00B07A,#005C41);color:#fff;box-shadow:0 30px 60px -26px rgba(0,92,65,.6)}
 .core small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:800;margin-bottom:6px}.core b{font:700 19px/1.2 var(--serif);display:block}
-.st{width:270px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 44px 12px 14px;box-shadow:0 14px 30px -20px rgba(20,38,30,.5);min-height:70px;display:flex;flex-direction:column;justify-content:center}
+.st{width:270px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 54px 12px 14px;box-shadow:0 14px 30px -20px rgba(20,38,30,.5);min-height:70px;display:flex;flex-direction:column;justify-content:center}
 .st .no{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--gold)}.st b{font-size:14.5px;line-height:1.25}
-.st.done{background:var(--tint);border-color:var(--em2)}.st.done .no:after{content:" ✓";color:var(--em)}.st.open{border-color:var(--em);box-shadow:0 0 0 3px rgba(0,160,107,.18)}
+.st.done{background:var(--tint);border-color:var(--em2)}.st.open{border-color:var(--em);box-shadow:0 0 0 3px rgba(0,160,107,.18)}
 .pm{position:absolute;right:-13px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--em);background:#fff;color:var(--em);font:700 18px/1 Inter;display:grid;place-items:center;cursor:pointer;padding:0}
+.cb{position:absolute;right:20px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;border:1.5px solid #b9d3c6;background:#fff;color:transparent;font:700 14px/1 Inter;display:grid;place-items:center;cursor:pointer;padding:0}.cb:hover{border-color:var(--em);color:var(--em)}.st.done .cb{background:var(--em);border-color:var(--em);color:#fff}.cb:focus-visible{outline:2px solid var(--em2);outline-offset:2px}
 .pm:hover{background:var(--em);color:#fff}.pm:focus-visible{outline:2px solid var(--em2);outline-offset:2px}
 .ch{width:320px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:13.5px;box-shadow:0 12px 26px -20px rgba(20,38,30,.5);animation:in .3s ease both}
 .ch b{display:block;font-size:13.5px;margin-bottom:2px}.ch span{color:var(--mut)}.ch.q{font-family:var(--serif);font-style:italic;font-size:15px;background:#F2FAF5;border-color:#cde8da}
@@ -35,7 +36,7 @@ svg#ln{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <div class="bar"><div class="logo"><i></i><span>План роботи</span></div><span class="sub">Система продажу, що доводить заявки до оплат</span>
-<div class="prog" id="pt"><span id="ptx">ПРОГРЕС: 0 / 8 (0%)</span><span class="t"><i id="pb"></i></span></div><div class="sp"></div>
+<div class="prog" id="pt"><span id="ptx">ПРОГРЕС: 0 / 10 (0%)</span><span class="t"><i id="pb"></i></span></div><div class="sp"></div>
 <div class="ctl"><button id="zo" type="button" aria-label="Зменшити">−</button><button id="zi" type="button" aria-label="Збільшити">+</button><button id="fs" type="button" aria-label="На весь екран">⤢</button><button id="zc" type="button"><span class="tx">До центру</span><span aria-hidden="true">⌂</span></button></div></div>
 <div class="cv" id="cv" aria-label="Інтерактивна карта плану. Перетягуйте, щоб рухати. Натискайте плюс, щоб відкрити крок."><div class="world" id="w"><svg id="ln"></svg></div></div>
 <div class="zv" id="zv">100%</div>
@@ -43,24 +44,25 @@ svg#ln{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 <script>
 (function(){
 var S=[
-{t:"Діалоги й цифри",q:"Спершу дивимось, що є насправді.",d:[["Збираю діалоги","20–30 реальних розмов із заявками за останні тижні."],["Рахую воронку","Від заявки до оплати: де людей стає менше."],["Фіксую точку А","Конверсія, швидкість відповіді, причини відмов."]]},
-{t:"Розбір і помилки",q:"Помилки видно, коли дивишся очима клієнта.",d:[["Де зникають люди","Конкретні повідомлення, після яких розмова зупиняється."],["Що ви кажете про ціну","Коли, як і з яким відчуттям."],["Список виправлень","Від найбільшого впливу до найменшого."]]},
-{t:"Структура розмови",q:"Спочатку питання, потім пропозиція.",d:[["Виявлення потреб","Питання, після яких людина сама називає, чому їй це потрібно."],["Презентація","Як говорити про вашу експертність без тиску."],["Закриття","Як називати ціну й вести до рішення."]]},
-{t:"Скрипти у вашому голосі",q:"Не шаблони з інтернету, а ваші слова.",d:[["Перша відповідь","Швидка, жива, з одним питанням."],["Заперечення","«Дорого», «подумаю», «порадимось»."],["Дожими","Дні 1, 3, 7 з новою цінністю."]]},
-{t:"ШІ-асистент і чат-бот",q:"Перша відповідь не чекає, поки ви вийдете з сесії.",d:[["Асистент першої відповіді","Привітання й кваліфікація заявки за вашим скриптом."],["Чат-бот для запису","Збирає відповіді й передає розмову вам."],["Межі","Бот не продає замість вас, він лише тримає ритм."]]},
-{t:"ШІ-аналіз дзвінків",q:"Кожна розмова стає даними, а не відчуттям.",d:[["Оцінка за скорекартою","Структура, питання, робота із запереченнями."],["Щотижневий звіт","Сильні сторони, помилки, динаміка."],["По менеджерах","Хто що виконує і де просідає."]]},
-{t:"Запуск і живий розбір",q:"Теорія не рахується, поки не зустрінеться з клієнтом.",d:[["Старт","Ви говорите за новою структурою."],["Живий розбір","Дивимось перші розмови й одразу правимо."],["Навчання команди","Якщо є адміністратор або менеджер."]]},
-{t:"Облік і порівняння до/після",q:"Те, що не міряється, повертається.",d:[["Трекер розмов","Статуси, дати наступних кроків, причини відмов."],["Повторний зріз","Ті самі метрики, що й на старті."],["Наступний крок","Закріплюємо або міняємо підхід."]]}];
+{t:"Як працює система, яку ми вам будуємо",q:"Ми будуємо з вами систему, яка доводить заявки до оплат — без хаосу в месенджерах і без «подумаю».",d:[["Що ми беремо за основу","Ваші реальні розмови, а не шаблони з інтернету."],["Що ви отримаєте на виході","Структуру розмови, скрипти, облік і щотижневу картину в цифрах."],["Скільки це триває","6–8 тижнів роботи, кілька особистих сесій по 60 хв."]]},
+{t:"Діалоги й точка А",q:"Спершу дивимось, що є насправді, а не як вам здається.",d:[["Збираємо ваші діалоги","20–40 реальних розмов із заявками за останні тижні."],["Рахуємо вашу воронку","Від заявки до оплати: де саме люди зникають."],["Фіксуємо точку А","Ваша конверсія, швидкість відповіді, причини відмов."]]},
+{t:"Розбір ваших помилок",q:"Помилки видно, коли дивишся на розмову очима вашого клієнта.",d:[["Де людина зникає","Конкретні повідомлення, після яких розмова зупиняється."],["Як ви говорите про ціну","Коли, як і з яким відчуттям ви її називаєте."],["Список виправлень","Від найбільшого впливу до найменшого."]]},
+{t:"Структура вашої продажної розмови",q:"Спочатку питання, потім пропозиція. Без тиску.",d:[["Виявлення потреб","Питання, після яких клієнт сам називає, чому йому це потрібно."],["Презентація","Як говорити про вашу експертність, щоб вас розуміли."],["Закриття","Як називати ціну й вести до рішення."]]},
+{t:"Скрипти у вашому голосі",q:"Не шаблони, а ваші слова, під вашу нішу й вашого клієнта.",d:[["Перша відповідь","Швидка, жива, з одним питанням."],["Заперечення","«Дорого», «подумаю», «порадимось»: розбираємо під ваш продукт."],["Дожими","Дні 1, 3 і 7 з новою цінністю, а не «ну що, ви як?»."]]},
+{t:"ШІ-асистент і чат-бот",q:"Перша відповідь не чекає, поки ви вийдете з сесії.",d:[["Асистент першої відповіді","Вітає й кваліфікує заявку за вашим скриптом."],["Чат-бот запису","Збирає відповіді й передає розмову вам, коли людина готова."],["Межі","Бот не продає замість вас, він тримає ритм."]]},
+{t:"ШІ-аналіз ваших дзвінків",q:"Кожна розмова стає даними, а не відчуттям.",d:[["Оцінка за скорекартою","Структура, питання, робота із запереченнями."],["Щотижневий звіт","Ваші сильні сторони, помилки, динаміка."],["По менеджерах","Хто що виконує і де просідає, якщо у вас є команда."]]},
+{t:"Запуск і навчання вашої команди",q:"Теорія не рахується, поки не зустрінеться з реальним клієнтом.",d:[["Старт","Ви починаєте говорити за новою структурою."],["Живий розбір","Дивимось ваші перші розмови й одразу правимо."],["Навчання менеджера","Якщо є адміністратор або менеджер, ми навчаємо й його."]]},
+{t:"Облік і порівняння до/після",q:"Те, що не міряється, повертається. Ми міряємо.",d:[["Трекер розмов","Статуси, дати наступних кроків, причини відмов."],["Повторний зріз","Ті самі метрики, що були на старті."],["Масштабування й делегування","Закріплюємо, що працює, і передаємо рутину команді."]]},
+{t:"Покроковий план дій",q:"Після консультації ви отримуєте план по тижнях і розумієте, що робити далі.",d:[["Тижні 1–2","Діалоги, воронка, ваша точка А."],["Тижні 3–4","Структура розмови, скрипти, заперечення, дожими."],["Тижні 5–6","ШІ-асистент, аналіз дзвінків, запуск, навчання команди."],["Тижні 7–8","Облік, порівняння до/після, план масштабування."]]}];
 var K="opl_plan_v2",done={},open={};try{done=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 var cv=document.getElementById("cv"),w=document.getElementById("w"),ln=document.getElementById("ln");
 var NS="http://www.w3.org/2000/svg",CX=60,SX=420,CHX=800,SW=270,CW=320,GAP=22,stEls=[],chEls=[],paths=[];
 function el(c,h){var d=document.createElement("div");d.className=c;d.innerHTML=h;return d}
-var core=el("nd core",'<small>План роботи</small><b>Система продажу, що доводить заявки до оплат</b>');core.style.left=CX+"px";w.appendChild(core);
-S.forEach(function(s,i){var n=el("nd st",'<span class="no">КРОК 0'+(i+1)+'</span><b></b><button type="button" class="pm" aria-expanded="false" aria-label="Відкрити крок">+</button>');n.querySelector("b").textContent=s.t;n.style.left=SX+"px";
- n.querySelector(".pm").onclick=function(e){e.stopPropagation();open[i]=!open[i];draw()};w.appendChild(n);stEls.push(n);
+var core=el("nd core",'<small>Оплачено</small><b>Система продажу, що доводить заявки до оплат</b>');core.style.left=CX+"px";w.appendChild(core);
+S.forEach(function(s,i){var n=el("nd st",'<span class="no">КРОК '+(i<9?'0':'')+(i+1)+'</span><b></b><button type="button" class="cb" aria-label="Позначити крок виконаним" title="Позначити крок виконаним">✓</button><button type="button" class="pm" aria-expanded="false" aria-label="Відкрити крок">+</button>');n.querySelector("b").textContent=s.t;n.style.left=SX+"px";
+ n.querySelector(".cb").onclick=function(e){e.stopPropagation();done[i]=!done[i];try{localStorage.setItem(K,JSON.stringify(done))}catch(x){}draw()};n.querySelector(".pm").onclick=function(e){e.stopPropagation();open[i]=!open[i];draw()};w.appendChild(n);stEls.push(n);
  var kids=[];var q=el("nd ch q","");q.textContent="«"+s.q+"»";kids.push(q);
  s.d.forEach(function(x){var c=el("nd ch","<b></b><span></span>");c.querySelector("b").textContent=x[0];c.querySelector("span").textContent=x[1];kids.push(c)});
- var ok=el("nd ch",'<button type="button" class="ok"></button>');kids.push(ok);var b=ok.querySelector(".ok");b.onclick=function(){done[i]=!done[i];try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}draw()};
  kids.forEach(function(k){k.style.left=CHX+"px";k.style.display="none";w.appendChild(k)});chEls.push(kids)});
 function path(x1,y1,x2,y2,c){var p=document.createElementNS(NS,"path"),m=(x1+x2)/2;p.setAttribute("d","M"+x1+","+y1+" C"+m+","+y1+" "+m+","+y2+" "+x2+","+y2);p.setAttribute("fill","none");p.setAttribute("stroke",c||"#bfd6cb");p.setAttribute("stroke-width","2");ln.appendChild(p)}
 var W=0,H=0;
@@ -70,7 +72,7 @@ function draw(){while(ln.firstChild)ln.removeChild(ln.firstChild);var y=30,pos=[
   var cy=y+h/2;pos.push(cy);stEls[i].style.top=(cy-35)+"px";stEls[i].classList.toggle("done",!!done[i]);stEls[i].classList.toggle("open",isOpen);
   var pm=stEls[i].querySelector(".pm");pm.textContent=isOpen?"−":"+";pm.setAttribute("aria-expanded",isOpen);
   if(done[i])n++;
-  if(isOpen){var ky=y;kids.forEach(function(k,j){k.style.top=ky+"px";var kh=k.offsetHeight;path(SX+SW+13,cy,CHX,ky+kh/2,"#9fd3bb");ky+=kh+10});kids[kids.length-1].querySelector(".ok").textContent=done[i]?"Крок виконано ✓":"Позначити крок виконаним";kids[kids.length-1].querySelector(".ok").classList.toggle("on",!!done[i])}
+  if(isOpen){var ky=y;kids.forEach(function(k,j){k.style.top=ky+"px";var kh=k.offsetHeight;path(SX+SW+13,cy,CHX,ky+kh/2,"#9fd3bb");ky+=kh+10});}
   y+=h+GAP});
  H=y+30;var mid=(pos[0]+pos[pos.length-1])/2;core.style.top=(mid-core.offsetHeight/2)+"px";
  pos.forEach(function(cy){path(CX+240,mid,SX,cy)});
@@ -82,7 +84,7 @@ function center(){var r=cv.getBoundingClientRect();sc=Math.min(1,Math.max(.4,Mat
 function zoom(f,px,py){var r=cv.getBoundingClientRect();px=px==null?r.width/2:px;py=py==null?r.height/2:py;var n=Math.min(2,Math.max(.25,sc*f));tx=px-(px-tx)*(n/sc);ty=py-(py-ty)*(n/sc);sc=n;ap()}
 document.getElementById("zi").onclick=function(){zoom(1.2)};document.getElementById("zo").onclick=function(){zoom(1/1.2)};document.getElementById("zc").onclick=center;
 document.getElementById("fs").onclick=function(){var d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen()};
-cv.addEventListener("wheel",function(e){e.preventDefault();var r=cv.getBoundingClientRect();if(e.ctrlKey||Math.abs(e.deltaY)>50&&!e.shiftKey&&false)zoom(e.deltaY<0?1.1:1/1.1,e.clientX-r.left,e.clientY-r.top);else{tx-=e.deltaX;ty-=e.deltaY;ap()}},{passive:false});
+cv.addEventListener("wheel",function(e){e.preventDefault();tx-=e.shiftKey?e.deltaY:e.deltaX;ty-=e.shiftKey?0:e.deltaY;ap()},{passive:false});
 var dr=null;cv.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;dr={x:e.clientX,y:e.clientY,tx:tx,ty:ty};moved=false});
 addEventListener("pointermove",function(e){if(!dr)return;var dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;cv.classList.add("drag");tx=dr.tx+dx;ty=dr.ty+dy;ap()}});
 addEventListener("pointerup",function(){dr=null;cv.classList.remove("drag")});
