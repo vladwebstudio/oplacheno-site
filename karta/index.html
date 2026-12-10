@@ -1,87 +1,258 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Діагностична карта · Оплачено</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/base.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-.hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pill{font-size:13px;font-weight:700;padding:7px 13px;border-radius:20px;background:var(--sand);color:var(--em);white-space:nowrap}.pill.dk{background:var(--ink);color:#fff}
-.me{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;font-size:14px}.me i{width:40px;height:40px;border-radius:50%;background:linear-gradient(160deg,#00B07A,#005C41);color:#fff;display:grid;place-items:center;font:700 18px var(--serif);font-style:normal;overflow:hidden;position:relative}.me i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.timer{font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:8px}.timer:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--em2)}
-.top{background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px;display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center;box-shadow:0 30px 60px -44px rgba(20,38,30,.4);margin-top:22px}
-.top .pl{display:inline-block;border:1.5px solid var(--ink);border-radius:30px;padding:6px 16px;font-size:12px;letter-spacing:.14em;font-weight:800;text-transform:uppercase;margin-bottom:18px}
-.top h1{font-size:clamp(30px,4.2vw,50px)}.qt{margin:20px 0;padding:14px 18px;border-left:4px solid var(--ink);background:var(--sand);border-radius:0 14px 14px 0;font-weight:600;font-style:italic}
-.tabs2{display:flex;overflow-x:auto;white-space:nowrap;gap:6px;margin:26px 0 0;border-bottom:1px solid var(--line)}.tabs2 a{padding:12px 16px;font-weight:700;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}.tabs2 a.on{color:var(--ink);border-color:var(--ink)}
-.blk{margin-top:22px;padding:26px 28px}.blk .n{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--gold-d);margin-bottom:6px}.blk h2{font-size:clamp(22px,2.6vw,30px)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-label.f{display:block;font-size:12px;font-weight:800;color:var(--mut);margin:0 0 6px;letter-spacing:.1em;text-transform:uppercase}
-input[type=text],input[type=number],select,textarea{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
-textarea{min-height:84px;resize:vertical}input[type=range]{width:100%;accent-color:var(--em2)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{cursor:pointer;position:relative}.chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{display:inline-block;padding:9px 14px;border:1.5px solid var(--line);border-radius:30px;font-size:14px;font-weight:600;background:#fff;transition:.15s}
-.chips input:checked+span{background:var(--tint);border-color:var(--em2);color:var(--em)}.chips input:focus-visible+span{box-shadow:0 0 0 3px rgba(0,160,107,.25)}
-.big{font-family:var(--serif);font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.02em}.big.loss{color:var(--loss)}.big.ok{color:var(--em2)}
-.say{background:var(--sand);border-left:4px solid var(--em2);border-radius:0 14px 14px 0;padding:14px 18px;font-size:15px;margin:14px 0}.say b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--em);margin-bottom:4px}
-.q{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px;cursor:pointer}.q:last-child{border:0}.q input{margin-top:4px;accent-color:var(--em2);width:18px;height:18px;flex:none}
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;transform:translateY(110%);transition:transform .3s;background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
-.sticky .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between;min-height:68px;flex-wrap:wrap;padding-block:8px}
-.sticky small{display:block;color:var(--mut);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}.sticky b{font-family:var(--serif);font-size:21px}
-.prod{background:linear-gradient(160deg,#00B07A,#005C41);color:#fff;border-radius:28px;padding:32px;margin-top:22px}.prod h2{color:#fff}.prod .n{color:var(--lime)}.prod p{color:#e2f7ec}
-.sys{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.sys div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px 16px;font-size:14.5px}.sys b{display:block;margin-bottom:2px}
-.prod textarea,.prod input{color:var(--ink)}
-.nxt{margin-top:22px;border:2px solid var(--ink);border-radius:24px;padding:26px;display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:#fff}
-.nxt small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);font-weight:800}.nxt h3{margin:4px 0 0}
-.clr{display:block;margin:40px auto 10px;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:600 14px Inter}
-@media(max-width:860px){.nxt .btn{width:100%;padding:0 14px}.hd{flex-wrap:nowrap}.pill.dk{display:none}.top{grid-template-columns:1fr;padding:24px}.top .ph-slot{max-width:260px}.grid2,.grid3,.sys{grid-template-columns:1fr}.hd .pill:nth-child(3){display:none}}
-#b1 .grid2,#b1 .grid3{grid-template-columns:1fr}.pf .blk{margin-top:22px}.sticky.on{transform:none}body{padding-bottom:84px}
-@media(max-width:860px){.pf{display:block}}@media(min-width:861px){.pf{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}}
-.topbar .wrap,main.wrap,.sticky .wrap{max-width:1600px;padding-left:32px;padding-right:32px}@media(min-width:861px){.pf{grid-template-columns:2fr 3fr}}@media(max-width:700px){.topbar .wrap,main.wrap,.sticky .wrap{padding-left:16px;padding-right:16px}}
-.grid1{display:grid;gap:18px;margin-top:6px}.grid1 textarea{min-height:120px}.prod,#b4{display:none}
-.top{padding:22px 28px;gap:24px;margin-top:14px;border-radius:20px}.top h1{font-size:clamp(24px,2.6vw,38px);line-height:1.12;margin:8px 0}.top .qt{padding:10px 16px;font-size:15px;margin:8px 0}.top p{font-size:14.5px!important;margin:0}.top .ph-slot{min-height:0;height:170px;max-height:170px;border-radius:16px}.top .pl{font-size:11px;padding:4px 12px}.card.blk{padding:20px 22px;border-radius:18px}.grid1{gap:12px}.grid1 textarea{min-height:64px}.card.blk input,.card.blk select{min-height:42px}.pf{margin-top:14px}@media(max-width:860px){.top .ph-slot{height:120px;max-height:120px;max-width:100%}}
-.mono,.pill.timer,.f,.mm,.cur{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}.inc{position:relative}.inc input{padding-left:38px!important}.cur{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;font-size:15px}.ca{color:#E11D48}.cb{color:#00A06B}.rg{width:100%;margin:10px 0 2px;height:6px}.ra{accent-color:#E11D48}.rb{accent-color:#00A06B}.mm{display:flex;justify-content:space-between;font-size:11px;color:#53645C}.gwrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.gn{color:#00A06B!important;font-size:28px}.mx{font:700 14px "JetBrains Mono",monospace;color:#00A06B;background:rgba(0,160,107,.15);border-radius:8px;padding:5px 10px}.pill.timer{border:1.5px solid rgba(0,160,107,.45);box-shadow:0 0 0 4px rgba(0,160,107,.1)}.pill.dk{font-family:"JetBrains Mono",monospace}
-@media(max-width:700px){.pill.timer{font-size:11px;padding:6px 9px;box-shadow:none}.hd{gap:6px}.pill{font-size:11px}}
+:root{--bg:#F1F4FA;--ink:#0F1730;--mut:#5B6478;--line:#DCE2EE;--red:#D91A47;--redbg:#FDECEF;--grn:#2E9E6B;--grnbg:#EAF5EF;--card:#fff;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:96px;overflow-x:hidden}
+h1,h2,h3,p{margin:0}button{font-family:inherit}
+:focus-visible{outline:2px solid var(--grn);outline-offset:2px}
+.mono{font-family:var(--mono)}
+/* header */
+.tb{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:12px 32px;min-height:66px}
+.tb .l{display:flex;align-items:center;gap:14px;min-width:0}.tb .r{display:flex;align-items:center;gap:18px;justify-content:flex-end;min-width:0}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(160deg,#2b3556,#0F1730);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;position:relative;overflow:hidden;flex:none;border:2px solid #e8ecf5}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tb .nm{font-weight:800;letter-spacing:.02em;font-size:17px;white-space:nowrap}
+.tm{display:inline-flex;align-items:center;gap:9px;font:600 14px var(--mono);color:var(--grn);background:var(--grnbg);border:2px solid rgba(46,158,107,.45);box-shadow:0 0 0 4px rgba(46,158,107,.1);border-radius:30px;padding:7px 16px;white-space:nowrap}.tm i{width:11px;height:11px;border-radius:50%;background:var(--grn);flex:none}
+.stp{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:30px;padding:10px 24px;font-weight:700;font-size:15px;white-space:nowrap;box-shadow:0 8px 20px -10px rgba(15,23,48,.6)}.stp em{font:500 13px var(--mono);font-style:normal;color:#aab3cc;letter-spacing:.06em}.stp u{width:1px;height:20px;background:#3a4466;text-decoration:none}
+.cs{display:flex;gap:2px;background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:4px}.cs button{border:0;background:none;border-radius:24px;padding:7px 14px;font-weight:700;font-size:14px;color:var(--ink);cursor:pointer;white-space:nowrap}.cs button.on{background:var(--ink);color:#fff}
+.wm{text-align:right;line-height:1.1;white-space:nowrap}.wm b{display:block;font-weight:800;letter-spacing:.24em;font-size:15px}.wm small{font:500 11px var(--mono);letter-spacing:.34em;color:var(--mut)}
+/* layout */
+.wrap{max-width:1600px;margin:0 auto;padding:0 32px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 22px 44px -34px rgba(15,23,48,.35)}
+.lbl{display:block;font:700 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.ttl{font:800 20px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#2a3350}
+/* hero */
+.hero{margin-top:22px;display:grid;grid-template-columns:1.25fr 1fr;gap:30px;align-items:center;padding:26px 36px}
+.tag{display:inline-block;border:1.5px solid var(--ink);border-radius:30px;padding:7px 20px;font:700 12.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-weight:800;letter-spacing:-.025em;line-height:1.08;font-size:clamp(28px,3.1vw,48px)}
+.qt{margin:16px 0 12px;padding:14px 22px;border-left:5px solid var(--ink);background:#F3F5FA;border-radius:0 22px 22px 0;font-weight:600;font-style:italic;font-size:clamp(15px,1.3vw,19px)}
+.hero p{color:var(--mut);font-size:15.5px;max-width:640px}
+.hp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ph{margin:0;position:relative;height:250px;border-radius:26px;overflow:hidden;border:1.5px solid var(--line);background:linear-gradient(170deg,#3a456e,#0F1730);color:#fff;display:grid;place-items:center}
+.ph>b{font:800 76px Inter;opacity:.9}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;background:linear-gradient(transparent,rgba(15,23,48,.82));font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.ph.fn{display:flex;flex-direction:column;justify-content:center;place-items:normal;padding:16px 16px 52px;background:linear-gradient(170deg,#18213f,#0F1730)}
+.ph.fn .t{font:600 11px var(--mono);letter-spacing:.16em;color:#9aa6c8;margin-bottom:12px}
+.fr{margin:0 0 9px;width:100%}.fr span{display:flex;justify-content:space-between;font:600 11px var(--mono);letter-spacing:.1em;color:#d6dcee;margin-bottom:4px}.fr i{display:block;height:9px;border-radius:5px;background:#5a6aa3}.fr.g i{background:var(--grn)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:14px 0 0;font-weight:700;font-size:20px}
+.tabs a{padding:18px 28px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}.tabs a+a{text-align:right;border-top:4px solid var(--ink)}
+/* form */
+.pf{display:grid;grid-template-columns:2fr 3fr;gap:22px;align-items:start;margin-top:8px}
+.fld{margin-bottom:20px}.fld:last-child{margin-bottom:0}
+input[type=text],input[type=number],select,textarea{width:100%;font:17px Inter,system-ui,sans-serif;padding:13px 16px;border:1.5px solid var(--line);border-radius:16px;background:#F6F8FC;color:var(--ink);min-height:50px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%235B6478' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+textarea{min-height:104px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#9AA3B8}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--line);border-radius:18px;background:#F6F8FC;padding:3px;gap:2px}.seg label{cursor:pointer}.seg input{position:absolute;opacity:0;pointer-events:none}.seg span{display:block;text-align:center;padding:12px 6px;border-radius:14px;font-weight:600;font-size:16px}.seg input:checked+span{background:#fff;box-shadow:0 2px 8px rgba(15,23,48,.12);font-weight:700}.seg input:focus-visible+span{outline:2px solid var(--grn)}
+hr{border:0;border-top:1.5px solid var(--line);margin:22px 0}
+.rows{display:grid;gap:10px}.rows label{cursor:pointer;position:relative;display:block}.rows input{position:absolute;opacity:0;pointer-events:none}.rows span{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1.5px solid var(--line);border-radius:18px;background:#F6F8FC;font-size:16.5px}.rows span:before{content:"";width:14px;height:14px;border-radius:50%;background:#C9D0E0;flex:none}.rows input:checked+span{border-color:var(--grn);background:var(--grnbg)}.rows input:checked+span:before{background:var(--grn)}.rows input:focus-visible+span{outline:2px solid var(--grn)}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}.row2 .lbl{margin:0}
+.mi{position:relative;width:46%;max-width:210px;flex:none}.mi b{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:700 17px var(--mono);pointer-events:none}.mi input{padding-left:40px;text-align:right;font:700 18px var(--mono);border-radius:30px}
+.mi.a b{color:var(--red)}.mi.a input{background:var(--redbg);border-color:#f3b6c4;color:var(--red)}.mi.b b{color:var(--grn)}.mi.b input{background:var(--grnbg);border-color:#b9dfcc;color:var(--grn)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:8px;background:#e4e8f1;margin:12px 0 4px;outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--ct,var(--red));border:5px solid #fff;box-shadow:0 0 0 2px var(--ct,var(--red)),0 4px 10px rgba(0,0,0,.2);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ct,var(--red));border:5px solid #fff;box-shadow:0 0 0 2px var(--ct,var(--red));cursor:pointer}
+.ra{--ct:var(--red);background:var(--redbg)}.rb{--ct:var(--grn);background:var(--grnbg)}.rn{--ct:var(--ink)}
+.mm{display:flex;justify-content:space-between;font:12.5px var(--mono);color:var(--mut)}
+.gain{background:var(--grnbg);border:1.5px solid #9fd2b9;border-radius:22px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0}
+.gain .lbl{margin:0 0 4px}.gain .v{font:800 34px var(--mono);color:var(--grn);line-height:1.1}.gain .v small{font:500 17px var(--mono);color:var(--mut)}
+.mx{font:700 20px var(--mono);color:var(--grn);background:#cfeadc;border:1.5px solid #9fd2b9;border-radius:18px;padding:10px 20px;white-space:nowrap}
+/* analysis cards */
+.an{display:grid;gap:22px;margin-top:22px}.ac{border:1.5px solid var(--line);border-radius:24px;padding:20px 24px;background:#FAFBFE;border-left:6px solid var(--ink)}.ac.r{border-left-color:var(--red)}.ac.g{border-left-color:var(--grn)}.ac.n{border-left-color:#cfd6e6}
+.ac h3{font-size:20px;font-weight:800}.ac.r h3{color:var(--red)}.ac.g h3{color:var(--grn)}.ac p{color:var(--mut);margin:2px 0 12px;font-size:15.5px}.ac textarea{background:#F3F5FA}
+/* section headers */
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:56px 0 18px}.sh small{font:600 12.5px var(--mono);letter-spacing:.3em;color:var(--mut);text-transform:uppercase}.sh h2{font-size:clamp(26px,2.6vw,38px);font-weight:800;letter-spacing:-.02em;margin:4px 0}.sh p{color:var(--mut)}
+.rk{display:inline-flex;align-items:center;gap:14px;background:var(--redbg);border:1.5px solid #f3b6c4;border-radius:30px;padding:10px 22px;font:600 14px var(--mono);letter-spacing:.08em;color:var(--mut);white-space:nowrap}.rk b{color:var(--red);font-size:18px;border-left:1.5px solid #f3b6c4;padding-left:14px;font-family:Inter}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px}.chips label{cursor:pointer;position:relative}.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1.5px solid var(--line);border-radius:30px;background:#F6F8FC;font-size:16px}.chips span:before{content:"";width:12px;height:12px;border-radius:50%;background:#C9D0E0;flex:none}
+.chips input:checked+span{background:var(--redbg);border-color:#f3b6c4;color:#8f1230;font-weight:600}.chips input:checked+span:before{background:var(--red)}.chips input:focus-visible+span{outline:2px solid var(--grn)}
+.idx{display:flex;align-items:center;gap:26px;background:var(--redbg);border:1.5px solid #f3b6c4;border-radius:22px;padding:22px 26px}
+.gg{position:relative;width:160px;flex:none}.gg svg{display:block;width:160px;height:92px}.gg b{position:absolute;left:0;right:0;bottom:2px;text-align:center;font:800 32px Inter}
+.idx .lbl{margin:0 0 6px}.idx strong{display:block;font-size:19px;line-height:1.3}.idx small{display:block;color:var(--mut);margin-top:6px;font-size:14.5px}
+.rg{display:flex;justify-content:space-between;align-items:center;gap:10px}.pillv{font:700 17px var(--mono);color:var(--red);background:var(--redbg);border:1.5px solid #f3b6c4;border-radius:30px;padding:6px 18px;white-space:nowrap}.pillv.n{color:var(--ink);background:#F3F5FA;border-color:var(--line)}.pillv.g{color:var(--grn);background:var(--grnbg);border-color:#b9dfcc}
+.mc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}.m{border:1.5px solid #f3b6c4;background:var(--redbg);border-radius:22px;padding:18px 20px}.m.g{border-color:#b9dfcc;background:var(--grnbg)}.m.d{border-color:var(--ink);background:var(--ink);color:#fff}.m.d .lbl{color:#aab3cc}
+.m .lbl{margin-bottom:6px}.m .v{font:800 34px var(--mono);color:var(--red);line-height:1.15}.m.g .v{color:var(--grn)}.m.d .v{color:#7be0ae}.m small{display:block;color:var(--mut);font-size:14px;margin-top:4px}.m.d small{color:#aab3cc}
+.mc .wide{grid-column:1/-1}
+.bot{margin-top:18px;display:flex;gap:16px;align-items:center;background:var(--grnbg);border:1.5px solid #b9dfcc;border-radius:22px;padding:16px 20px}.bot .v{font:800 28px var(--mono);color:var(--grn);white-space:nowrap}.bot p{font-size:14.5px;color:#245a43}
+.re{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.re>div{border-radius:22px;padding:22px 26px;border:1.5px solid}.re .bad{background:var(--redbg);border-color:#f3b6c4;border-left:6px solid var(--red)}.re .good{background:var(--grnbg);border-color:#b9dfcc;border-left:6px solid var(--grn)}
+.re h3{font-size:20px;font-weight:800;margin-bottom:10px}.re .bad h3{color:var(--red)}.re .good h3{color:var(--grn)}.re p{margin:6px 0;font-size:16px}
+/* next */
+.nx{margin-top:56px;text-align:center;border:1.5px solid #f0a9bb;border-radius:30px;padding:46px 24px;background:linear-gradient(120deg,#fbe6eb,#f7f9fc 70%)}
+.nx small{font:700 13px var(--mono);letter-spacing:.34em;color:var(--red);text-transform:uppercase}.nx h2{font-size:clamp(28px,3vw,44px);font-weight:800;letter-spacing:-.02em;margin:10px 0 6px}.nx p{color:var(--mut);font-size:19px;margin-bottom:24px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:19px;border-radius:40px;padding:20px 40px;min-height:60px;box-shadow:0 18px 36px -14px rgba(217,26,71,.6)}.cta:hover{filter:brightness(1.07)}
+/* calc */
+.cg{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:20px 22px}.fg .full{grid-column:1/-1}
+.nb{display:flex;align-items:center;position:relative}.nb input{font:700 19px var(--mono);padding-right:46px;border-radius:30px;min-height:56px}.nb b{position:absolute;right:20px;font:700 17px var(--mono);color:var(--mut);pointer-events:none}
+.ro{border:1.5px solid var(--line);border-radius:26px;background:#FAFBFE;padding:14px 22px}.ro .lbl{margin-bottom:4px}.ro .v{font:700 24px var(--mono)}.ro .v.g{color:var(--grn)}
+.sy{margin-top:26px;padding-top:22px;border-top:1.5px dashed var(--line)}.sy h3{font-size:18px;font-weight:800;margin-bottom:4px}.sy>p{color:var(--mut);font-size:14.5px;margin-bottom:6px}
+.note{margin-top:16px;font-size:13.5px;color:var(--mut);line-height:1.45}
+.rs{display:grid;gap:18px}.rs .m .v{font-size:40px}
+/* sticky + footer */
+.sticky{position:fixed;left:14px;right:14px;bottom:12px;z-index:40;transform:translateY(150%);transition:transform .3s;background:var(--ink);color:#fff;border-radius:26px;padding:12px 30px;display:flex;gap:30px;align-items:center;min-height:68px;box-shadow:0 20px 40px -18px rgba(15,23,48,.7);max-width:1572px;margin:0 auto}.sticky.on{transform:none}
+.sticky small{display:block;font:600 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#aab3cc}.sticky b{font:800 24px var(--mono);line-height:1.2}.sticky .ar{font-size:26px;color:#aab3cc}.sticky .sep{width:1px;align-self:stretch;background:#3a4466}.sticky .b2{color:#7be0ae}
+.clr{display:block;margin:46px auto 10px;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:600 14px Inter;min-height:44px}
+@media(max-width:1100px){.tb{grid-template-columns:1fr auto}.tb .c{display:none}.wm{display:none}.hero{grid-template-columns:1fr}.hp{max-width:560px}}
+@media(max-width:900px){.pf,.g2,.cg,.re{grid-template-columns:1fr}.sh{margin-top:40px}}
+@media(max-width:700px){.tb{padding:10px 14px;gap:8px;grid-template-columns:1fr}.tb .l{gap:8px}.tb .r{display:none}.tb .nm{display:none}.tm{font-size:12px;padding:6px 12px;box-shadow:none}.av{width:38px;height:38px}
+.wrap{padding:0 14px}.card{padding:20px;border-radius:22px}.hero{padding:20px}.hp{grid-template-columns:1fr 1fr;gap:12px}.ph{height:196px;border-radius:20px}.ph.fn{padding:12px 12px 46px}.ph.fn .t{margin-bottom:8px}.fr{margin-bottom:6px}.fr span{font-size:10px}.ph>b{font-size:54px}.tabs{font-size:16px}.tabs a{padding:14px 12px}
+.fg{grid-template-columns:1fr}.mc{grid-template-columns:1fr}.idx{flex-direction:column;align-items:flex-start}.m .v{font-size:28px}.rs .m .v{font-size:32px}.gain .v{font-size:26px}.sticky{left:8px;right:8px;gap:10px;padding:10px 14px;border-radius:20px;min-height:0}.sticky b{font-size:15px}.sticky small{font-size:9.5px;letter-spacing:.06em}.sticky .sep,.sticky .ar{display:none}.sticky .x{margin-left:auto;text-align:right}.cta{padding:16px 22px;font-size:16px}.row2{flex-wrap:wrap}.mi{width:100%;max-width:none}.bot{flex-direction:column;align-items:flex-start}.nx{padding:32px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<div class="topbar"><div class="wrap"><div class="me"><i>В<img src="../img/vlad.jpg" alt="" onerror="this.remove()"></i><span>ВЛАДИСЛАВ</span></div>
-<div class="hd"><span class="pill timer" id="tm">Сесія активна 00:00:00</span><span class="pill dk" id="st">STEP 1 / 4 · Блок 1: Профіль та Точка А/Б</span></div></div></div>
+<header class="tb">
+<div class="l"><span class="av">В<img src="../img/vlad.jpg" alt="" onerror="this.remove()"></span><span class="nm">ВЛАДИСЛАВ</span><span class="tm" id="tm"><i></i>Сесія активна 00:00:00</span></div>
+<div class="c"><span class="stp" id="st"><em>STEP 1 / 4</em><u></u><span id="stn">Блок 1: Профіль та Точка А/Б</span></span></div>
+<div class="r"><div class="cs" id="cs" role="group" aria-label="Валюта"><button type="button" data-c="USD">$ USD</button><button type="button" data-c="UAH">₴ UAH</button><button type="button" data-c="EUR">€ EUR</button></div><div class="wm"><b>ОПЛАЧЕНО</b><small>DASHBOARD</small></div></div>
+</header>
 <main class="wrap">
-<section class="top"><div><span class="pl">Діагностика та стратегія</span>
+<section class="card hero">
+<div><span class="tag">Преміум-аудит та стратегія</span>
 <h1>Персональна консультація: як перетворити заявки на оплати</h1>
 <div class="qt">«Я не вчу більше писати. Я допомагаю робити так, щоб люди платили.»</div>
-<p class="mut" style="font-size:16px">Покроковий розбір вашої ситуації: що відбувається зараз, скільки це коштує, і яку систему продажу ми будуємо далі.</p></div>
-<div class="ph-slot"><b>В</b><img src="../img/vlad.jpg" alt="" onerror="this.remove()"><span>Продюсер-маркетолог · Владислав</span></div></section>
+<p>Покроковий розбір вашої ситуації: що відбувається зараз, скільки це коштує, і яку систему продажу ми будуємо далі.</p></div>
+<div class="hp">
+<figure class="ph"><b>В</b><img src="../img/vlad.jpg" alt="" onerror="this.remove()"><figcaption>Продюсер-маркетолог Владислав</figcaption></figure>
+<figure class="ph fn" aria-label="Воронка від охоплення до оплати"><div class="t">ВОРОНКА</div>
+<div class="fr"><span>ОХОПЛЕННЯ</span><i style="width:100%"></i></div><div class="fr"><span>ЗАЯВКИ</span><i style="width:62%"></i></div><div class="fr"><span>РОЗМОВИ</span><i style="width:38%"></i></div><div class="fr g"><span>ОПЛАТИ</span><i style="width:22%"></i></div>
+<figcaption>Система «Оплачено»</figcaption></figure>
+</div></section>
+<nav class="tabs" aria-label="Розділи"><a href="../keysy/">Кейси</a><a href="#" aria-current="page" onclick="return false">Персональна консультація</a></nav>
 
-
-<div class="pf"><div class="card blk" id="b1" data-st="1 / 4 · Профіль і точка А/Б"><div class="n">Профіль і точка А/Б</div>
-<div class="grid1">
-<div><label class="f" for="nm">Ім’я клієнта</label><input type="text" id="nm" data-k="nm" autocomplete="off"></div>
-<div><label class="f" for="ni">Ніша / напрямок</label><input type="text" id="ni" data-k="ni" placeholder="Оберіть нішу…"></div>
-<div><label class="f" for="ex">Досвід у ніші</label><select id="ex" data-k="ex"><option value="">Оберіть</option><option>0-1 рік</option><option>1-3 роки</option><option>3+ років</option></select></div>
-<div><label class="f" for="ia">Поточний дохід (точка А)</label><div class="inc"><span class="cur ca">€</span><input type="number" min="0" id="ia" data-k="ia" value="1200"></div><input type="range" class="rg ra" id="ra" min="0" max="15000" step="100" value="1200"><div class="mm"><span>0 €</span><span>15 000 €</span></div></div>
-<div><label class="f" for="ib">Бажаний дохід (точка Б)</label><div class="inc"><span class="cur cb">€</span><input type="number" min="0" id="ib" data-k="ib" value="4000"></div><input type="range" class="rg rb" id="rb" min="0" max="50000" step="100" value="4000"><div class="mm"><span>0 €</span><span>50 000 €</span></div></div>
-<div><label class="f">Необхідний приріст</label><div class="gwrap"><div class="big gn" id="gr">+0 € /міс</div><span class="mx" id="mx">x—</span></div></div>
-<div><label class="f" for="tr">Бажаний термін росту</label><select id="tr" data-k="tr"><option value="">Оберіть</option><option>1 місяць</option><option>3 місяці</option><option>6 місяців</option></select></div>
-<div><label class="f" for="em">Поточна зайнятість</label><select id="em" data-k="em"><option value="">Оберіть</option><option>Працюю сам(а) 24/7</option><option>Є помічник, але зайнятий 110%</option><option>Маю команду, але все на мені</option></select></div>
-</div></div>
-<div class="card blk" id="b2" data-st="2 / 4 · Виявлення потреб"><div class="n">Живий аналіз та показники</div>
-<div class="grid1"><div><label class="f" for="p2">Досвід та навчання</label><textarea id="p2" data-k="p2" placeholder="У кого навчався / Які курси купував? Що впровадив?"></textarea></div>
-<div><label class="f" for="p1">Головний біль &amp; вузьке місце</label><textarea id="p1" data-k="p1" placeholder="Головна проблема зараз та чому її важливо вирішити негайно?"></textarea></div>
-<div><label class="f" for="p3">Що продаємо / Ідея продукту</label><textarea id="p3" data-k="p3" placeholder="Який продукт продає клієнт, у чому його ідея та який середній чек?"></textarea></div>
-<div><label class="f" for="p4">Бажаний стан &amp; ідеальний результат</label><textarea id="p4" data-k="p4" placeholder="Яким має бути ідеальний результат нашої співпраці/розбору?"></textarea></div></div>
+<div class="pf">
+<section class="card" id="b1" data-n="1" data-t="Блок 1: Профіль та Точка А/Б">
+<div class="fld"><label class="lbl" for="nm">Ім’я клієнта</label><input type="text" id="nm" data-k="nm" placeholder="Введіть ім’я…" autocomplete="off"></div>
+<div class="fld"><label class="lbl" for="ni">Ніша / напрямок</label><select id="ni" data-k="ni"><option value="">Оберіть нішу…</option><option>Експерт-консультант</option><option>Психолог / коуч</option><option>Освіта / курси</option><option>Здоров’я / фітнес</option><option>Б’юті / естетика</option><option>Бізнес-наставник</option><option>Інше</option></select></div>
+<div class="fld"><span class="lbl">Досвід у ніші</span><div class="seg" role="radiogroup"><label><input type="radio" name="ex" data-g="ex" value="0-1 рік"><span>0-1 рік</span></label><label><input type="radio" name="ex" data-g="ex" value="1-3 роки"><span>1-3 роки</span></label><label><input type="radio" name="ex" data-g="ex" value="3+ років"><span>3+ років</span></label></div></div>
+<hr>
+<div class="fld"><div class="row2"><label class="lbl" for="ia">Поточний дохід (точка А)</label><div class="mi a"><b class="cs1">$</b><input type="number" min="0" step="any" id="ia" data-k="ia" value="0" inputmode="decimal"></div></div><input type="range" class="ra" id="ra" min="0" max="15000" step="100" value="0" aria-label="Поточний дохід"><div class="mm"><span id="a0"></span><span id="a1"></span></div></div>
+<div class="fld"><div class="row2"><label class="lbl" for="ib">Бажаний дохід (точка Б)</label><div class="mi b"><b class="cs1">$</b><input type="number" min="0" step="any" id="ib" data-k="ib" value="0" inputmode="decimal"></div></div><input type="range" class="rb" id="rb" min="0" max="50000" step="100" value="0" aria-label="Бажаний дохід"><div class="mm"><span id="b0"></span><span id="b1x"></span></div></div>
+<div class="gain"><div><span class="lbl">Необхідний приріст</span><div class="v" id="gr">+$0 <small>/міс</small></div></div><span class="mx" id="mx">x—</span></div>
+<div class="fld"><span class="lbl">Бажаний термін росту</span><div class="seg" role="radiogroup"><label><input type="radio" name="tr" data-g="tr" value="1 місяць"><span>1 місяць</span></label><label><input type="radio" name="tr" data-g="tr" value="3 місяці"><span>3 місяці</span></label><label><input type="radio" name="tr" data-g="tr" value="6 місяців"><span>6 місяців</span></label></div></div>
+<hr>
+<div class="fld"><span class="lbl">Поточна зайнятість</span><div class="rows" role="radiogroup"><label><input type="radio" name="em" data-g="em" value="Працюю сам(а) 24/7"><span>Працюю сам(а) 24/7</span></label><label><input type="radio" name="em" data-g="em" value="Є помічник, але зайнятий 110%"><span>Є помічник, але зайнятий 110%</span></label><label><input type="radio" name="em" data-g="em" value="Маю команду, але все на мені"><span>Маю команду, але все на мені</span></label></div></div>
+</section>
+<section class="card" id="b2" data-n="2" data-t="Блок 2: Живий аналіз та показники">
+<div class="ttl">Живий аналіз та показники</div>
+<div class="an">
+<div class="ac n"><h3>Досвід та навчання</h3><p>У кого навчався / Які курси купував? Що впровадив?</p><textarea id="p2" data-k="p2" placeholder="Занотовуйте тут відповіді клієнта про попередній досвід…"></textarea></div>
+<div class="ac r"><h3>Головний біль &amp; вузьке місце</h3><p>Головна проблема зараз та чому її важливо вирішити негайно?</p><textarea id="p1" data-k="p1" placeholder="Фіксуйте пряму мову клієнта про його проблеми та блокери…"></textarea></div>
+<div class="ac"><h3>Що продаємо / Ідея продукту</h3><p>Який продукт продає клієнт, у чому його ідея та який середній чек?</p><textarea id="p3" data-k="p3" placeholder="Запишіть опис продукту, його формат (наставництво, курс, послуга) та поточний або запланований середній чек…"></textarea></div>
+<div class="ac g"><h3>Бажаний стан &amp; ідеальний результат</h3><p>Яким має бути ідеальний результат нашої співпраці/розбору?</p><textarea id="p4" data-k="p4" placeholder="Записуйте очікування клієнта та його бачення ідеального майбутнього…"></textarea></div>
+</div></section>
 </div>
-<div class="nxt"><div><small>Наступний крок</small><h3>Карта плану роботи</h3><p class="mut" style="margin:4px 0 0">Покажіть клієнту, як піде робота крок за кроком.</p></div><a class="btn" href="../plan/">Побудувати карту плану →</a></div>
+
+<div class="sh" id="b3" data-n="3" data-t="Блок 3: Емоційний стан та час"><div><small>Емоційний стан</small><h2>Емоційний стан &amp; Якість життя</h2><p>Фіксуємо, що зараз не так, скільки сил і часу забирає ручна робота з лідами.</p></div><span class="rk">РИЗИК <b id="rkv">Втрати продажів 0%</b></span></div>
+<div class="g2">
+<section class="card"><div class="ttl">Що зараз не так</div><p style="color:var(--mut);margin-top:6px">Позначайте те, що клієнт озвучує вголос під час розбору</p>
+<div class="chips" id="sy">
+<label><input type="checkbox" data-s="0"><span>Охоплення є, а оплат мало</span></label>
+<label><input type="checkbox" data-s="1"><span>Ліди зникають після першого повідомлення</span></label>
+<label><input type="checkbox" data-s="2"><span>Відповідаю в DM вручну 24/7</span></label>
+<label><input type="checkbox" data-s="3"><span>Не знаю, на якому кроці втрачаю гроші</span></label>
+<label><input type="checkbox" data-s="4"><span>Соромно називати свою ціну</span></label>
+<label><input type="checkbox" data-s="5"><span>Даю знижки замість аргументів</span></label>
+<label><input type="checkbox" data-s="6"><span>Дохід залежить від мого настрою й сил</span></label></div>
+<div class="idx"><div class="gg"><svg viewBox="0 0 160 92" aria-hidden="true"><path d="M12 84 A68 68 0 0 1 148 84" fill="none" stroke="#C9D0E0" stroke-width="16" stroke-linecap="round"/><path id="gp" d="M12 84 A68 68 0 0 1 148 84" fill="none" stroke="#D91A47" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 214"/></svg><b id="gv">0%</b></div>
+<div><span class="lbl">Індекс втрат у продажах</span><strong id="gt">Спокійно — фіксуємо як точку опори</strong><small id="gs">Обрано 0 із 7 симптомів</small></div></div></section>
+<section class="card"><div class="ttl">Калькулятор втраченого часу</div>
+<div style="margin-top:18px"><div class="rg"><span class="lbl" style="margin:0">Лідів на місяць</span><span class="pillv n" id="lmv">0</span></div><input type="range" class="rn" id="lm" min="0" max="500" step="5" value="0" data-k="lm" aria-label="Лідів на місяць"><div class="mm"><span>0</span><span>500</span></div></div>
+<div style="margin-top:18px"><div class="rg"><span class="lbl" style="margin:0">Хвилин на одного ліда (переписка, нагадування, дзвінки)</span><span class="pillv" id="mnv">0 хв</span></div><input type="range" class="ra" id="mn" min="0" max="90" step="1" value="0" data-k="mn" aria-label="Хвилин на ліда"><div class="mm"><span>0 хв</span><span>90 хв</span></div></div>
+<div style="margin-top:18px"><div class="row2"><label class="lbl" for="hp">Скільки коштує ваша година (оцінка)</label><div class="mi"><b class="cs1">$</b><input type="number" min="0" step="any" id="hp" data-k="hp" value="0" inputmode="decimal"></div></div></div>
+<div class="mc"><div class="m"><span class="lbl">Марно витрачено на місяць</span><div class="v" id="hm">0 год</div><small id="hmm">≈ $0 на місяць</small></div><div class="m"><span class="lbl">Робочих місяців на рік</span><div class="v" id="ml">0.0 міс</div><small>віддано рутині замість стратегії та відпочинку</small></div></div>
+<div style="margin-top:22px"><div class="rg"><span class="lbl" style="margin:0">Яку частину закриє ШІ-чат-бот</span><span class="pillv g" id="bsv">70%</span></div><input type="range" class="rb" id="bs" min="0" max="90" step="5" value="70" data-k="bs" aria-label="Частка автоматизації"><div class="mm"><span>0%</span><span>90%</span></div></div>
+<div class="bot"><div class="v" id="bsh">0 год</div><p>звільнить чат-бот щомісяця: перша відповідь, кваліфікація заявки і нагадування без вашої участі. Частка орієнтовна, уточнюємо на розборі.</p></div></section>
+</div>
+<div class="re"><div class="bad"><h3>Якщо залишити все як є</h3><p id="rb1">— 0 год за рік у ручних переписках</p><p>— Дохід залежить від вашої особистої присутності</p><p id="rb3">— Ризик втрат у продажах 0%, теплі ліди «холонуть»</p><p>— Реклама дорожчає, а оплат не додається</p></div>
+<div class="good"><h3>Після впровадження системи</h3><p id="rg1">— До 0 год на рік звільнено</p><p>— Перша відповідь і нагадування йдуть автоматично (ШІ-чат-бот)</p><p>— Видно, на якому кроці відпадають люди</p><p>— Продаж іде за скриптом у вашому голосі, а не з настрою</p></div></div>
+
+<section class="nx"><small>Наступний крок</small><h2>Методологія «Оплачено»</h2><p>Починайте заробляти з охоплення завдяки системі продажу та ШІ</p><a class="cta" href="../plan/">Побудувати план роботи в MindMap →</a></section>
+
+<div class="sh" id="b5" data-n="4" data-t="Блок 4: Калькулятор системи"><div><small>Калькулятор</small><h2>Скільки можна отримати з системою «Оплачено»</h2><p>Вводьте цифри клієнта: ми бачимо, що відбувається зараз і що змінить система.</p></div></div>
+<div class="cg">
+<section class="card"><div class="fg">
+<div><label class="lbl" for="ck">Середній чек осн. продукту</label><div class="nb"><input type="number" min="0" step="any" id="ck" data-k="ck" value="0" inputmode="decimal"><b class="cs1">$</b></div></div>
+<div><label class="lbl" for="bd">Рекламний бюджет на місяць</label><div class="nb"><input type="number" min="0" step="any" id="bd" data-k="bd" value="0" inputmode="decimal"><b class="cs1">$</b></div></div>
+<div><label class="lbl" for="lp">Реальна ціна ліда</label><div class="nb"><input type="number" min="0" step="any" id="lp" data-k="lp" value="0" inputmode="decimal"><b class="cs1">$</b></div></div>
+<div class="ro"><span class="lbl">Всього лідів з реклами</span><div class="v" id="ld">0</div></div>
+<div class="full"><div class="rg"><span class="lbl" style="margin:0">Дійшли до розмови / діагностики</span><span class="pillv" id="rpv">0%</span></div><input type="range" class="ra" id="rp" min="0" max="100" step="1" value="0" data-k="rp" aria-label="Дійшли до розмови"><div class="mm"><span>0%</span><span>100%</span></div></div>
+<div class="full"><div class="rg"><span class="lbl" style="margin:0">Конверсія розмови в оплату</span><span class="pillv" id="cpv">0%</span></div><input type="range" class="ra" id="cp" min="0" max="100" step="1" value="0" data-k="cp" aria-label="Конверсія в оплату"><div class="mm"><span>0%</span><span>100%</span></div></div>
+<div class="ro"><span class="lbl">Продажів осн. продукту</span><div class="v" id="sl">0</div></div>
+<div class="ro"><span class="lbl">Оборот осн. продукту</span><div class="v g" id="to">$0</div></div>
+</div>
+<div class="sy"><h3>З системою «Оплачено» (припущення)</h3><p>Це модель, а не обіцянка. Реальні цифри беремо з ваших діалогів на розборі.</p>
+<div class="fg" style="margin-top:12px"><div><div class="rg"><span class="lbl" style="margin:0">Більше розмов (бот, нагадування)</span><span class="pillv g" id="u1v">+20%</span></div><input type="range" class="rb" id="u1" min="0" max="100" step="5" value="20" data-k="u1" aria-label="Приріст розмов"></div>
+<div><div class="rg"><span class="lbl" style="margin:0">Краща конверсія (скрипт)</span><span class="pillv g" id="u2v">+15%</span></div><input type="range" class="rb" id="u2" min="0" max="100" step="5" value="15" data-k="u2" aria-label="Приріст конверсії"></div></div>
+<p class="note">Без урахування вартості впровадження системи: її ми рахуємо окремо після розбору.</p></div></section>
+<aside class="rs">
+<div class="m g"><span class="lbl">Чистий заробіток зараз</span><div class="v" id="nt">$0</div><small id="nts">Оборот $0 − бюджет $0</small></div>
+<div class="m" id="roc"><span class="lbl">Окупність вкладень</span><div class="v" id="ro2">×0.0</div><small id="ros">Кожен вкладений $1 приносить $0.0</small></div>
+<div class="m d"><span class="lbl">З системою · чистий заробіток</span><div class="v" id="n2">$0</div><small id="n2s">Оборот $0 − бюджет $0</small></div>
+<div class="m g"><span class="lbl">Додатково на місяць / за рік</span><div class="v" id="ex2">+$0</div><small id="ex3">+$0 за 12 місяців</small></div>
+</aside></div>
 <button class="clr" id="clr" type="button">Очистити карту</button>
 </main>
-<div class="sticky"><div class="wrap"><div><small>Зараз → бажано, на місяць</small><b id="ab2">0 € → 0 €</b></div><div style="text-align:right"><small>Необхідний приріст</small><b id="lost3" style="color:var(--loss)">0 €</b></div></div></div>
+<div class="sticky" id="sk" aria-live="off"><div><small>Поточний дохід (А)</small><b id="sa">$0</b></div><span class="ar">→</span><div><small>Бажаний дохід (Б)</small><b class="b2" id="sb">$0</b></div><span class="sep"></span><div class="x"><small>Недоотримано за рік</small><b id="sl2" style="color:#ff8aa3">$0</b></div></div>
 <script>
 (function(){
-var K="opl_karta_v3",D={};try{D=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+var K="opl_karta_v4",D={};try{D=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 function sv(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
-var E=function(i){return document.getElementById(i)},fmt=function(n){return Math.round(n).toLocaleString("uk-UA")+" €"};
-function calc(){var A=+E("ia").value||0,B=+E("ib").value||0,G=Math.max(B-A,0);
-E("ab2").textContent=fmt(A)+" → "+fmt(B);E("gr").textContent="+"+fmt(G)+" /міс";E("lost3").textContent="+"+fmt(G);E("mx").textContent=A>0?"x"+(B/A).toFixed(1):"x—";E("ra").value=A;E("rb").value=B}
-[["ra","ia"],["rb","ib"]].forEach(function(p){E(p[0]).addEventListener("input",function(){E(p[1]).value=this.value;E(p[1]).dispatchEvent(new Event("input"))})})
-document.querySelectorAll("[data-k]").forEach(function(e){if(D[e.dataset.k]!=null&&D[e.dataset.k]!=="")e.value=D[e.dataset.k];var f=function(){D[e.dataset.k]=e.value;sv();calc()};e.addEventListener("input",f);e.addEventListener("change",f)});calc();
+var E=function(i){return document.getElementById(i)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var R={USD:1,UAH:41.5,EUR:.92},SY={USD:"$",UAH:"₴",EUR:"€"},cur=R[D.cur]?D.cur:"USD";
+var MF=["ia","ib","ck","bd","lp","hp"];
+function M(n){return SY[cur]+Math.round(n||0).toLocaleString("en-US")}
+function N(i){return +E(i).value||0}
+function nice(x){return x>=5000?Math.max(5000,Math.round(x/5000)*5000):Math.round(x)}
+function setCur(c,conv){
+ if(conv&&c!==cur){MF.forEach(function(id){var v=N(id)*R[c]/R[cur];v=v<20?Math.round(v*10)/10:Math.round(v);E(id).value=v;D[id]=String(v)})}
+ cur=c;D.cur=c;sv();
+ $$(".cs1").forEach(function(e){e.textContent=SY[c]});
+ $$("#cs button").forEach(function(b){b.classList.toggle("on",b.dataset.c===c)});
+ var ma=nice(15000*R[c]),mb=nice(50000*R[c]);
+ E("ra").max=ma;E("ra").step=ma/150;E("rb").max=mb;E("rb").step=mb/500;
+ E("a0").textContent=M(0);E("a1").textContent=M(ma);E("b0").textContent=M(0);E("b1x").textContent=M(mb);
+ calc()}
+var SN=["Спокійно — фіксуємо як точку опори","Є вузькі місця — починаємо з них","Продажі тримаються на ваших силах","Гроші витікають щодня — потрібна система"];
+function calc(){
+ var A=N("ia"),B=N("ib"),G=Math.max(B-A,0);
+ E("ra").value=A;E("rb").value=B;
+ E("gr").innerHTML="+"+M(G)+" <small>/міс</small>";E("mx").textContent=A>0?"x"+(B/A).toFixed(1):"x—";
+ E("sa").textContent=M(A);E("sb").textContent=M(B);E("sl2").textContent=M(G*12);
+ var n=$$("#sy input:checked").length,ix=Math.round(n/7*100);
+ E("gv").textContent=ix+"%";E("gp").setAttribute("stroke-dasharray",(ix/100*214)+" 214");E("rkv").textContent="Втрати продажів "+ix+"%";
+ E("gt").textContent=SN[n===0?0:ix<40?1:ix<70?2:3];E("gs").textContent="Обрано "+n+" із 7 симптомів";
+ var L=N("lm"),mn=N("mn"),H=L*mn/60,bs=N("bs"),sv2=H*bs/100;
+ E("lmv").textContent=L;E("mnv").textContent=mn+" хв";E("bsv").textContent=bs+"%";
+ E("hm").textContent=Math.round(H)+" год";E("hmm").textContent="≈ "+M(H*N("hp"))+" на місяць";E("ml").textContent=(H*12/160).toFixed(1)+" міс";
+ E("bsh").textContent=Math.round(sv2)+" год";
+ E("rb1").textContent="— "+Math.round(H*12)+" год за рік у ручних переписках";E("rb3").textContent="— Ризик втрат у продажах "+ix+"%, теплі ліди «холонуть»";E("rg1").textContent="— До "+Math.round(sv2*12)+" год на рік звільнено";
+ var bd=N("bd"),lp=N("lp"),ck=N("ck"),rp=N("rp"),cp=N("cp"),u1=N("u1"),u2=N("u2");
+ var ld=lp>0?bd/lp:0,tk=ld*rp/100,sl=tk*cp/100,to=sl*ck,nt=to-bd;
+ E("rpv").textContent=rp+"%";E("cpv").textContent=cp+"%";E("u1v").textContent="+"+u1+"%";E("u2v").textContent="+"+u2+"%";
+ E("ld").textContent=Math.round(ld);E("sl").textContent=(Math.round(sl*10)/10);E("to").textContent=M(to);
+ E("nt").textContent=M(nt);E("nts").textContent="Оборот "+M(to)+" − бюджет "+M(bd);
+ var roi=bd>0?to/bd:0;E("ro2").textContent="×"+roi.toFixed(1);E("ros").textContent="Кожен вкладений "+SY[cur]+"1 приносить "+SY[cur]+roi.toFixed(1);
+ E("roc").className="m"+(roi>=1?" g":"");
+ var tk2=tk*(1+u1/100),cp2=Math.min(cp*(1+u2/100),100),sl2=tk2*cp2/100,to2=sl2*ck,n2=to2-bd,ex=n2-nt;
+ E("n2").textContent=M(n2);E("n2s").textContent="Оборот "+M(to2)+" − бюджет "+M(bd);E("ex2").textContent=(ex<0?"−":"+")+M(Math.abs(ex));E("ex3").textContent=(ex<0?"−":"+")+M(Math.abs(ex*12))+" за 12 місяців";
+}
+[["ra","ia"],["rb","ib"]].forEach(function(p){E(p[0]).addEventListener("input",function(){E(p[1]).value=this.value;E(p[1]).dispatchEvent(new Event("input"))})});
+$$("[data-k]").forEach(function(e){if(D[e.dataset.k]!=null&&D[e.dataset.k]!=="")e.value=D[e.dataset.k];var f=function(){D[e.dataset.k]=e.value;sv();calc()};e.addEventListener("input",f);e.addEventListener("change",f)});
+$$("[data-g]").forEach(function(e){if(D["g_"+e.dataset.g]===e.value)e.checked=true;e.addEventListener("change",function(){D["g_"+e.dataset.g]=e.value;sv()})});
+var sy=D.sy||[];$$("#sy input").forEach(function(e){var i=+e.dataset.s;e.checked=sy.indexOf(i)>-1;e.addEventListener("change",function(){var a=$$("#sy input").filter(function(x){return x.checked}).map(function(x){return +x.dataset.s});D.sy=a;sv();calc()})});
+$$("#cs button").forEach(function(b){b.addEventListener("click",function(){setCur(b.dataset.c,true)})});
+setCur(cur,false);
 var t0=+D.t0||Date.now();if(!D.t0){D.t0=t0;sv()}
-setInterval(function(){var s=Math.floor((Date.now()-t0)/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);E("tm").textContent="Сесія активна "+("0"+h).slice(-2)+":"+("0"+m).slice(-2)+":"+("0"+s%60).slice(-2)},1000);
-addEventListener("scroll",function(){document.querySelector(".sticky").classList.toggle("on",scrollY>380)},{passive:true});
+function tick(){var s=Math.floor((Date.now()-t0)/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);E("tm").lastChild.nodeValue="Сесія активна "+("0"+h).slice(-2)+":"+("0"+m).slice(-2)+":"+("0"+s%60).slice(-2)}tick();setInterval(tick,1000);
+var cs=1;function step(n,t){E("st").firstChild.textContent="STEP "+n+" / 4";E("stn").textContent=t}
+$$("#b1,#b2").forEach(function(s){s.addEventListener("focusin",function(){cs=+s.dataset.n;if(scrollY<500)step(cs,s.dataset.t)})});
+function onS(){E("sk").classList.toggle("on",scrollY>380);var c=null,y=innerHeight*.55;[E("b3"),E("b5")].forEach(function(s){if(s.getBoundingClientRect().top<y)c=s});
+ if(c)step(+c.dataset.n,c.dataset.t);else{var s=E("b"+cs);step(cs,s.dataset.t)}}
+addEventListener("scroll",onS,{passive:true});onS();
 E("clr").onclick=function(){if(confirm("Очистити карту? Усі введені дані зникнуть.")){try{localStorage.removeItem(K)}catch(e){}location.reload()}};
 })();
 </script></body></html>
