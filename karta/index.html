@@ -103,6 +103,37 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .wrap{padding:0 14px}.card{padding:20px;border-radius:22px}.hero{padding:20px}.hp{grid-template-columns:1fr 1fr;gap:12px}.ph{height:196px;border-radius:20px}.ph.fn{padding:12px 12px 46px}.ph.fn .t{margin-bottom:8px}.fr{margin-bottom:6px}.fr span{font-size:10px}.ph>b{font-size:54px}.tabs{font-size:16px}.tabs a{padding:14px 12px}
 .fg{grid-template-columns:1fr}.mc{grid-template-columns:1fr}.idx{flex-direction:column;align-items:flex-start}.m .v{font-size:28px}.rs .m .v{font-size:32px}.gain .v{font-size:26px}.sticky{left:8px;right:8px;gap:10px;padding:10px 14px;border-radius:20px;min-height:0}.sticky b{font-size:15px}.sticky small{font-size:9.5px;letter-spacing:.06em}.sticky .sep,.sticky .ar{display:none}.sticky .x{margin-left:auto;text-align:right}.cta{padding:16px 22px;font-size:16px}.row2{flex-wrap:wrap}.mi{width:100%;max-width:none}.bot{flex-direction:column;align-items:flex-start}.nx{padding:32px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* v2 compact */
+body{font-size:15px}
+.tb{padding:10px 28px;min-height:60px}.av{width:40px;height:40px;font-size:16px}.tb .nm{font-size:15px}.tm{font-size:12.5px;padding:6px 14px}.stp{font-size:13.5px;padding:9px 20px}.stp em{font-size:12px}.cs button{font-size:13px;padding:6px 12px}.wm b{font-size:13px}.wm small{font-size:10px}
+.card{padding:24px;border-radius:24px}.lbl{font-size:11.5px;margin-bottom:6px}.ttl{font-size:15px}
+.hero{grid-template-columns:1fr auto;gap:36px;padding:22px 32px;margin-top:18px;border-radius:26px}
+.tag{font-size:11px;padding:6px 16px;margin-bottom:12px}.hero h1{font-size:clamp(24px,2.5vw,36px);max-width:760px}.qt{font-size:clamp(14px,1.1vw,16px);padding:11px 18px;margin:12px 0 10px}.hero p{font-size:14px}
+.ph1{margin:0;width:260px;border-radius:24px;border:1.5px solid var(--line);background:#fff;overflow:hidden;box-shadow:0 14px 30px -22px rgba(15,23,48,.45)}
+.ph1 .pi{position:relative;height:280px;background:linear-gradient(170deg,#3a456e,#0F1730);display:grid;place-items:center;color:#fff}.ph1 .pi b{font:800 72px Inter;opacity:.9}.ph1 .pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ph1 figcaption{padding:8px 16px 11px;line-height:1.25}.ph1 strong{display:block;font-size:14px}.ph1 span{font-size:11.5px;color:var(--mut)}
+.pf{margin-top:18px}
+input[type=text],input[type=number],select,textarea{font-size:15px;padding:10px 14px;min-height:44px;border-radius:14px}textarea{min-height:84px}
+.seg span{font-size:14.5px;padding:10px 6px}.rows span{font-size:14.5px;padding:11px 16px}hr{margin:18px 0}.fld{margin-bottom:16px}
+.mi input{font-size:16px}.mi b{font-size:15px}.mm{font-size:11.5px}
+.gain{padding:14px 20px;margin:18px 0}.gain .v{font-size:28px}.gain .v small{font-size:14px}.mx{font-size:16px;padding:8px 16px}
+.ac{padding:16px 20px;border-radius:20px}.ac h3{font-size:17px}.ac p{font-size:14px;margin-bottom:10px}.an{gap:16px;margin-top:16px}
+.sh{margin:44px 0 14px}.sh small{font-size:11px}.sh h2{font-size:clamp(22px,2.1vw,30px)}.sh p{font-size:14px}.rk{font-size:12px;padding:8px 18px}.rk b{font-size:15px}
+.chips span{font-size:14px;padding:9px 15px}.idx{padding:18px 22px}.gg b{font-size:26px}.idx strong{font-size:16.5px}.idx small{font-size:13px}
+.pillv{font-size:14px;padding:5px 14px}.m .v{font-size:28px}.m{padding:15px 18px}.m small{font-size:13px}.rs .m .v{font-size:32px}.bot .v{font-size:24px}.bot p{font-size:13.5px}
+.re h3{font-size:17px}.re p{font-size:14.5px}.re>div{padding:18px 22px}
+.nx{margin-top:44px;padding:36px 20px}.nx h2{font-size:clamp(24px,2.4vw,34px)}.nx p{font-size:16px;margin-bottom:18px}.nx small{font-size:11.5px}.cta{font-size:16px;padding:16px 32px;min-height:52px}
+.ro .v{font-size:20px}.sy h3{font-size:16px}.nb input{font-size:16px;min-height:48px}
+.sticky{padding:9px 26px;min-height:58px}.sticky b{font-size:20px}.sticky small{font-size:10.5px}
+input[type=range]{--p:0%;--tr:#E1E5EF;--halo:rgba(15,23,48,.12);height:8px;border-radius:6px;margin:14px 0 6px;background:linear-gradient(to right,var(--ct,var(--red)) var(--p),var(--tr) var(--p))}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:transparent}
+input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-6px;border:0;background:var(--ct,var(--red));box-shadow:0 0 0 6px var(--halo)}
+input[type=range]::-moz-range-track{height:8px;background:transparent}input[type=range]::-moz-range-progress{background:transparent}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;background:var(--ct,var(--red));box-shadow:0 0 0 6px var(--halo)}
+.ra{--tr:#F6D3DB;--halo:rgba(217,26,71,.18)}.rb{--tr:#D4EADF;--halo:rgba(46,158,107,.2)}.rn{--ct:var(--ink)}
+@media(max-width:1100px){.hero{grid-template-columns:1fr}.ph1{width:240px}}
+@media(max-width:700px){.hero{padding:18px}.ph1{width:100%;max-width:300px}.ph1 .pi{height:240px}.tb{padding:8px 12px}}
 </style></head><body>
 <header class="tb">
 <div class="l"><span class="av">В<img src="../img/vlad.jpg" alt="" onerror="this.remove()"></span><span class="nm">ВЛАДИСЛАВ</span><span class="tm" id="tm"><i></i>Сесія активна 00:00:00</span></div>
@@ -115,13 +146,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <h1>Персональна консультація: як перетворити заявки на оплати</h1>
 <div class="qt">«Я не вчу більше писати. Я допомагаю робити так, щоб люди платили.»</div>
 <p>Покроковий розбір вашої ситуації: що відбувається зараз, скільки це коштує, і яку систему продажу ми будуємо далі.</p></div>
-<div class="hp">
-<figure class="ph"><b>В</b><img src="../img/vlad.jpg" alt="" onerror="this.remove()"><figcaption>Продюсер-маркетолог Владислав</figcaption></figure>
-<figure class="ph fn" aria-label="Воронка від охоплення до оплати"><div class="t">ВОРОНКА</div>
-<div class="fr"><span>ОХОПЛЕННЯ</span><i style="width:100%"></i></div><div class="fr"><span>ЗАЯВКИ</span><i style="width:62%"></i></div><div class="fr"><span>РОЗМОВИ</span><i style="width:38%"></i></div><div class="fr g"><span>ОПЛАТИ</span><i style="width:22%"></i></div>
-<figcaption>Система «Оплачено»</figcaption></figure>
-</div></section>
-<nav class="tabs" aria-label="Розділи"><a href="../keysy/">Кейси</a><a href="#" aria-current="page" onclick="return false">Персональна консультація</a></nav>
+<figure class="ph1"><div class="pi"><b>В</b><img src="../img/vlad.jpg" alt="" onerror="this.remove()"></div><figcaption><strong>Владислав</strong><span>Продюсер-маркетолог</span></figcaption></figure>
+</section>
 
 <div class="pf">
 <section class="card" id="b1" data-n="1" data-t="Блок 1: Профіль та Точка А/Б">
@@ -134,15 +160,15 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <div class="gain"><div><span class="lbl">Необхідний приріст</span><div class="v" id="gr">+$0 <small>/міс</small></div></div><span class="mx" id="mx">x—</span></div>
 <div class="fld"><span class="lbl">Бажаний термін росту</span><div class="seg" role="radiogroup"><label><input type="radio" name="tr" data-g="tr" value="1 місяць"><span>1 місяць</span></label><label><input type="radio" name="tr" data-g="tr" value="3 місяці"><span>3 місяці</span></label><label><input type="radio" name="tr" data-g="tr" value="6 місяців"><span>6 місяців</span></label></div></div>
 <hr>
-<div class="fld"><span class="lbl">Поточна зайнятість</span><div class="rows" role="radiogroup"><label><input type="radio" name="em" data-g="em" value="Працюю сам(а) 24/7"><span>Працюю сам(а) 24/7</span></label><label><input type="radio" name="em" data-g="em" value="Є помічник, але зайнятий 110%"><span>Є помічник, але зайнятий 110%</span></label><label><input type="radio" name="em" data-g="em" value="Маю команду, але все на мені"><span>Маю команду, але все на мені</span></label></div></div>
+<div class="fld"><span class="lbl">Хто відповідає на заявки</span><div class="rows" role="radiogroup"><label><input type="radio" name="em" data-g="em" value="Відповідаю на заявки сам(а) 24/7"><span>Відповідаю на заявки сам(а) 24/7</span></label><label><input type="radio" name="em" data-g="em" value="Є помічник, але не встигає"><span>Є помічник, але не встигає</span></label><label><input type="radio" name="em" data-g="em" value="Є менеджер, але немає скриптів і обліку"><span>Є менеджер, але немає скриптів і обліку</span></label></div></div>
 </section>
 <section class="card" id="b2" data-n="2" data-t="Блок 2: Живий аналіз та показники">
 <div class="ttl">Живий аналіз та показники</div>
 <div class="an">
-<div class="ac n"><h3>Досвід та навчання</h3><p>У кого навчався / Які курси купував? Що впровадив?</p><textarea id="p2" data-k="p2" placeholder="Занотовуйте тут відповіді клієнта про попередній досвід…"></textarea></div>
-<div class="ac r"><h3>Головний біль &amp; вузьке місце</h3><p>Головна проблема зараз та чому її важливо вирішити негайно?</p><textarea id="p1" data-k="p1" placeholder="Фіксуйте пряму мову клієнта про його проблеми та блокери…"></textarea></div>
-<div class="ac"><h3>Що продаємо / Ідея продукту</h3><p>Який продукт продає клієнт, у чому його ідея та який середній чек?</p><textarea id="p3" data-k="p3" placeholder="Запишіть опис продукту, його формат (наставництво, курс, послуга) та поточний або запланований середній чек…"></textarea></div>
-<div class="ac g"><h3>Бажаний стан &amp; ідеальний результат</h3><p>Яким має бути ідеальний результат нашої співпраці/розбору?</p><textarea id="p4" data-k="p4" placeholder="Записуйте очікування клієнта та його бачення ідеального майбутнього…"></textarea></div>
+<div class="ac n"><h3>Як зараз продаєте</h3><p>Звідки приходять заявки (Direct, Telegram, реклама) і хто на них відповідає?</p><textarea id="p2" data-k="p2" placeholder="Канали, обсяг заявок на місяць, хто веде переписку, чи є скрипти…"></textarea></div>
+<div class="ac r"><h3>Головний біль &amp; вузьке місце</h3><p>На якому кроці губляться гроші: заявка, розмова чи оплата?</p><textarea id="p1" data-k="p1" placeholder="Пряма мова клієнта: де люди зникають, що не вдається закрити в оплату…"></textarea></div>
+<div class="ac"><h3>Що продаємо / Ідея продукту</h3><p>Який продукт, формат і середній чек? Скільки оплат на місяць зараз?</p><textarea id="p3" data-k="p3" placeholder="Продукт (консультація, наставництво, курс), чек, кількість оплат…"></textarea></div>
+<div class="ac g"><h3>Бажаний стан &amp; ідеальний результат</h3><p>Скільки оплат і який дохід потрібні та за який термін?</p><textarea id="p4" data-k="p4" placeholder="Бажана кількість оплат, дохід, скільки часу готовий вкладати…"></textarea></div>
 </div></section>
 </div>
 
@@ -218,6 +244,7 @@ function setCur(c,conv){
  calc()}
 var SN=["Спокійно — фіксуємо як точку опори","Є вузькі місця — починаємо з них","Продажі тримаються на ваших силах","Гроші витікають щодня — потрібна система"];
 function calc(){
+ $$("input[type=range]").forEach(function(r){r.style.setProperty("--p",((r.value-r.min)/(r.max-r.min||1)*100)+"%")});
  var A=N("ia"),B=N("ib"),G=Math.max(B-A,0);
  E("ra").value=A;E("rb").value=B;
  E("gr").innerHTML="+"+M(G)+" <small>/міс</small>";E("mx").textContent=A>0?"x"+(B/A).toFixed(1):"x—";
