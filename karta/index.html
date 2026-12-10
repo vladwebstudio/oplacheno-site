@@ -21,7 +21,7 @@ textarea{min-height:84px;resize:vertical}input[type=range]{width:100%;accent-col
 .big{font-family:var(--serif);font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.02em}.big.loss{color:var(--loss)}.big.ok{color:var(--em2)}
 .say{background:var(--sand);border-left:4px solid var(--em2);border-radius:0 14px 14px 0;padding:14px 18px;font-size:15px;margin:14px 0}.say b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--em);margin-bottom:4px}
 .q{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px;cursor:pointer}.q:last-child{border:0}.q input{margin-top:4px;accent-color:var(--em2);width:18px;height:18px;flex:none}
-.sticky{position:sticky;bottom:0;z-index:20;background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;transform:translateY(110%);transition:transform .3s;background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
 .sticky .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between;min-height:68px;flex-wrap:wrap;padding-block:8px}
 .sticky small{display:block;color:var(--mut);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}.sticky b{font-family:var(--serif);font-size:21px}
 .prod{background:linear-gradient(160deg,#00B07A,#005C41);color:#fff;border-radius:28px;padding:32px;margin-top:22px}.prod h2{color:#fff}.prod .n{color:var(--lime)}.prod p{color:#e2f7ec}
@@ -31,6 +31,8 @@ textarea{min-height:84px;resize:vertical}input[type=range]{width:100%;accent-col
 .nxt small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);font-weight:800}.nxt h3{margin:4px 0 0}
 .clr{display:block;margin:40px auto 10px;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:600 14px Inter}
 @media(max-width:860px){.nxt .btn{width:100%;padding:0 14px}.hd{flex-wrap:nowrap}.pill.dk{display:none}.top{grid-template-columns:1fr;padding:24px}.top .ph-slot{max-width:260px}.grid2,.grid3,.sys{grid-template-columns:1fr}.hd .pill:nth-child(3){display:none}}
+#b1 .grid2,#b1 .grid3{grid-template-columns:1fr}.pf .blk{margin-top:22px}.sticky.on{transform:none}body{padding-bottom:84px}
+@media(max-width:860px){.pf{display:block}}@media(min-width:861px){.pf{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}}
 </style></head><body>
 <div class="topbar"><div class="wrap"><div class="me"><i>В<img src="../img/vlad.jpg" alt="" onerror="this.remove()"></i><span>ВЛАДИСЛАВ</span></div>
 <div class="hd"><span class="pill timer" id="tm">Сесія активна 00:00:00</span><span class="pill dk" id="st">STEP 1 / 4 · Профіль і точка А/Б</span></div></div></div>
@@ -40,9 +42,9 @@ textarea{min-height:84px;resize:vertical}input[type=range]{width:100%;accent-col
 <div class="qt">«Я не вчу більше писати. Я допомагаю робити так, щоб люди платили.»</div>
 <p class="mut" style="font-size:16px">Покроковий розбір вашої ситуації: що відбувається зараз, скільки це коштує, і яку систему продажу ми будуємо далі.</p></div>
 <div class="ph-slot"><b>В</b><img src="../img/vlad.jpg" alt="" onerror="this.remove()"><span>Продюсер-маркетолог · Владислав</span></div></section>
-<nav class="tabs2" aria-label="Розділи"><a class="on" href="#b1">Клієнт</a><a href="#b2">Виявлення потреб</a><a href="#b3">Мій продукт</a><a href="#b4">Рішення</a></nav>
 
-<div class="card blk" id="b1" data-st="1 / 4 · Профіль і точка А/Б"><div class="n">Блок 1 · Профіль і точка А/Б</div><h2>Хто клієнт і де він зараз</h2>
+
+<div class="pf"><div class="card blk" id="b1" data-st="1 / 4 · Профіль і точка А/Б"><div class="n">Профіль і точка А/Б</div><h2>Хто клієнт і де він зараз</h2>
 <div class="grid3" style="margin-top:14px"><div><label class="f" for="nm">Ім’я клієнта</label><input type="text" id="nm" data-k="nm" autocomplete="off"></div>
 <div><label class="f" for="ni">Ніша / експертність</label><input type="text" id="ni" data-k="ni" placeholder="психолог, нутриціолог…"></div>
 <div><label class="f" for="ex">Скільки працює</label><select id="ex" data-k="ex"><option value="">Оберіть</option><option>До 1 року</option><option>1–3 роки</option><option>3+ років</option></select></div></div>
@@ -54,7 +56,7 @@ textarea{min-height:84px;resize:vertical}input[type=range]{width:100%;accent-col
 <div class="grid2" style="margin-top:16px"><div><label class="f" for="tg">Бажано оплат на місяць</label><input type="number" min="0" id="tg" data-k="tg" value="5"></div>
 <div><div class="mut" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px">Точка А → точка Б</div><div class="big" id="ab">0 € → 0 €</div></div></div></div>
 
-<div class="card blk" id="b2" data-st="2 / 4 · Виявлення потреб"><div class="n">Блок 2 · Виявлення потреб</div><h2>Що відбувається і чому це болить</h2>
+<div class="card blk" id="b2" data-st="2 / 4 · Виявлення потреб"><div class="n">Виявлення потреб</div><h2>Живий аналіз та показники</h2>
 <div class="say"><b>Як вести</b>Не пояснюю і не продаю. Ставлю питання й записую слова клієнта. Чим точніше його формулювання, тим сильніша потім презентація.</div>
 <label class="f">Що заважає отримувати більше оплат</label><div class="chips" id="pains"></div>
 <div class="grid2" style="margin-top:16px"><div><label class="f" for="p1">Головна проблема своїми словами</label><textarea id="p1" data-k="p1" placeholder="Дослівна цитата клієнта"></textarea></div>
@@ -66,14 +68,15 @@ textarea{min-height:84px;resize:vertical}input[type=range]{width:100%;accent-col
 <div class="grid2" style="margin-top:18px"><div class="card" style="background:var(--sand);border:0"><label class="f" for="hr">Годин на тиждень на ручне листування</label><input type="range" id="hr" data-k="hr" min="0" max="40" value="6"><div class="big" id="hrv" style="font-size:24px"></div></div>
 <div class="card" style="background:#FFF5F5;border-color:#f6d3d5"><div class="mut" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px">Недоотримано за місяць</div><div class="big loss" id="lost">0 €</div><div class="mut" id="lost2"></div></div></div></div>
 
-<div class="prod" id="b3" data-st="3 / 4 · Мій продукт"><div class="n" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin-bottom:6px">Блок 3 · Мій продукт</div><h2>Що я збудую для цього клієнта</h2>
+</div>
+<div class="prod" id="b3" data-st="3 / 4 · Мій продукт"><div class="n" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin-bottom:6px">Мій продукт</div><h2>Що я збудую для цього клієнта</h2>
 <p>Презентую тільки те, що закриває сказане у блоці 2. Спершу їхні слова, потім моє рішення.</p>
 <div class="sys"><div><b>Структура розмови</b>ВП, презентація, закриття</div><div><b>Скрипти й шаблони</b>у вашому голосі, дожими, заперечення</div><div><b>Облік</b>трекер розмов зі статусами</div><div><b>ШІ-асистент</b>перша відповідь на заявку, чат-бот</div><div><b>ШІ-аналіз дзвінків</b>оцінка розмов і щотижневий звіт</div><div><b>Контроль</b>живий розбір, щотижневий зріз</div></div>
 <div class="grid2" style="margin-top:18px"><div><label class="f" for="s1" style="color:#d4f5e6">Що міняємо першим</label><textarea id="s1" data-k="s1"></textarea></div><div><label class="f" for="s2" style="color:#d4f5e6">Наступні кроки</label><textarea id="s2" data-k="s2"></textarea></div></div>
 <div class="grid2" style="margin-top:16px;align-items:end"><div><label class="f" for="cv2" style="color:#d4f5e6">Бажана конверсія в оплату, %</label><input type="number" min="0" max="100" id="cv2" data-k="cv2" value="8"></div>
 <div><div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#d4f5e6">При тому самому потоці заявок</div><div class="big" style="color:var(--lime)" id="gain">0 €</div><div style="font-size:13px;color:#d4f5e6">Розрахунок за вашими цифрами, не гарантія.</div></div></div></div>
 
-<div class="card blk" id="b4" data-st="4 / 4 · Рішення"><div class="n">Блок 4 · Рішення</div><h2>Закриття</h2>
+<div class="card blk" id="b4" data-st="4 / 4 · Рішення"><div class="n">Рішення</div><h2>Закриття</h2>
 <ol style="padding-left:20px;margin:12px 0 0"><li style="margin-bottom:6px">Підсумок: «Ви сказали, що … Це коштує вам … на місяць.»</li><li style="margin-bottom:6px">Пропозиція: «Для вас підходить … Ось як це виглядає.»</li><li style="margin-bottom:6px">Питання: «Що з цього вам підходить, а що ні?» Тоді пауза.</li><li>Заперечення: з’ясувати справжню причину, не знижувати ціну одразу.</li></ol></div>
 
 <div class="nxt"><div><small>Наступний крок</small><h3>Карта плану роботи</h3><p class="mut" style="margin:4px 0 0">Покажіть клієнту, як піде робота крок за кроком.</p></div><a class="btn" href="../plan/">Побудувати карту плану →</a></div>
@@ -103,7 +106,7 @@ var t0=+D.t0||Date.now();if(!D.t0){D.t0=t0;sv()}
 setInterval(function(){var s=Math.floor((Date.now()-t0)/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);E("tm").textContent="Сесія активна "+("0"+h).slice(-2)+":"+("0"+m).slice(-2)+":"+("0"+s%60).slice(-2)},1000);
 var secs=["b1","b2","b3","b4"].map(E),links=document.querySelectorAll(".tabs2 a");
 function spy(){var y=innerHeight*.4,cur=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<y)cur=i});E("st").textContent="STEP "+secs[cur].dataset.st;links.forEach(function(a,i){a.classList.toggle("on",i===cur)})}
-addEventListener("scroll",spy,{passive:true});spy();
+addEventListener("scroll",function(){spy();document.querySelector(".sticky").classList.toggle("on",scrollY>380)},{passive:true});spy();
 E("clr").onclick=function(){if(confirm("Очистити карту? Усі введені дані зникнуть.")){try{localStorage.removeItem(K)}catch(e){}location.reload()}};
 })();
 </script></body></html>
