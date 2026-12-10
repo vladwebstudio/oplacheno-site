@@ -1,97 +1,109 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Карта консультації · Оплачено</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFFFFF">
+<title>Діагностична карта · Оплачено</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/base.css">
 <style>
-.hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pill{font-size:13px;font-weight:700;padding:6px 12px;border-radius:20px;background:var(--sand);color:var(--em)}
-.timer{font-variant-numeric:tabular-nums}.stepbar{display:flex;gap:6px;margin:0}.stepbar i{height:6px;flex:1;border-radius:4px;background:var(--line)}.stepbar i.on{background:var(--em2)}
-.blk{margin-top:22px}.blk h2{font-size:clamp(22px,2.6vw,30px)}.blk .n{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--gold-d);margin-bottom:6px}
+.hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pill{font-size:13px;font-weight:700;padding:7px 13px;border-radius:20px;background:var(--sand);color:var(--em);white-space:nowrap}.pill.dk{background:var(--ink);color:#fff}
+.me{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;font-size:14px}.me i{width:40px;height:40px;border-radius:50%;background:linear-gradient(160deg,#00B07A,#005C41);color:#fff;display:grid;place-items:center;font:700 18px var(--serif);font-style:normal;overflow:hidden;position:relative}.me i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.timer{font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:8px}.timer:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--em2)}
+.top{background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px;display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center;box-shadow:0 30px 60px -44px rgba(20,38,30,.4);margin-top:22px}
+.top .pl{display:inline-block;border:1.5px solid var(--ink);border-radius:30px;padding:6px 16px;font-size:12px;letter-spacing:.14em;font-weight:800;text-transform:uppercase;margin-bottom:18px}
+.top h1{font-size:clamp(30px,4.2vw,50px)}.qt{margin:20px 0;padding:14px 18px;border-left:4px solid var(--ink);background:var(--sand);border-radius:0 14px 14px 0;font-weight:600;font-style:italic}
+.tabs2{display:flex;overflow-x:auto;white-space:nowrap;gap:6px;margin:26px 0 0;border-bottom:1px solid var(--line)}.tabs2 a{padding:12px 16px;font-weight:700;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}.tabs2 a.on{color:var(--ink);border-color:var(--ink)}
+.blk{margin-top:22px;padding:26px 28px}.blk .n{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--gold-d);margin-bottom:6px}.blk h2{font-size:clamp(22px,2.6vw,30px)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-label.f{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:0 0 6px;letter-spacing:.02em}
+label.f{display:block;font-size:12px;font-weight:800;color:var(--mut);margin:0 0 6px;letter-spacing:.1em;text-transform:uppercase}
 input[type=text],input[type=number],select,textarea{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 textarea{min-height:84px;resize:vertical}input[type=range]{width:100%;accent-color:var(--em2)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{cursor:pointer}.chips input{position:absolute;opacity:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{cursor:pointer;position:relative}.chips input{position:absolute;opacity:0;pointer-events:none}
 .chips span{display:inline-block;padding:9px 14px;border:1.5px solid var(--line);border-radius:30px;font-size:14px;font-weight:600;background:#fff;transition:.15s}
-.chips input:checked+span{background:var(--tint);border-color:var(--em2);color:var(--em)}.chips input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.chips input:checked+span{background:var(--tint);border-color:var(--em2);color:var(--em)}.chips input:focus-visible+span{box-shadow:0 0 0 3px rgba(0,160,107,.25)}
 .big{font-family:var(--serif);font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.02em}.big.loss{color:var(--loss)}.big.ok{color:var(--em2)}
-.say{background:var(--ink);color:#fff;border-radius:var(--r);padding:20px 22px;font-size:15.5px}.say b{color:var(--lime);display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}.say p{margin:0 0 8px;color:#d9ebe2}
-.q{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}.q:last-child{border:0}.q input{margin-top:5px;accent-color:var(--em2);width:18px;height:18px;flex:none}
+.say{background:var(--sand);border-left:4px solid var(--em2);border-radius:0 14px 14px 0;padding:14px 18px;font-size:15px;margin:14px 0}.say b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--em);margin-bottom:4px}
+.q{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px;cursor:pointer}.q:last-child{border:0}.q input{margin-top:4px;accent-color:var(--em2);width:18px;height:18px;flex:none}
 .sticky{position:sticky;bottom:0;z-index:20;background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
 .sticky .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between;min-height:68px;flex-wrap:wrap;padding-block:8px}
-.sticky small{display:block;color:var(--mut);font-size:12px}.sticky b{font-family:var(--serif);font-size:20px}
-.me{display:flex;gap:18px;align-items:center}.av{width:84px;height:84px;border-radius:50%;background:linear-gradient(160deg,#00B07A,#005C41);color:#fff;display:grid;place-items:center;font:700 32px var(--serif);flex:none}
-.close{background:linear-gradient(160deg,#00B07A,#005C41);color:#fff;border-radius:24px;padding:30px}.close h2{color:#fff}.close p,.close li{color:#e2f7ec}
-.nxt{margin-top:26px;border:2px solid var(--em);border-radius:24px;padding:26px;display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:#fff}
+.sticky small{display:block;color:var(--mut);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}.sticky b{font-family:var(--serif);font-size:21px}
+.prod{background:linear-gradient(160deg,#00B07A,#005C41);color:#fff;border-radius:28px;padding:32px;margin-top:22px}.prod h2{color:#fff}.prod .n{color:var(--lime)}.prod p{color:#e2f7ec}
+.sys{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.sys div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px 16px;font-size:14.5px}.sys b{display:block;margin-bottom:2px}
+.prod textarea,.prod input{color:var(--ink)}
+.nxt{margin-top:22px;border:2px solid var(--ink);border-radius:24px;padding:26px;display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:#fff}
 .nxt small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);font-weight:800}.nxt h3{margin:4px 0 0}
-@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.clr{display:block;margin:40px auto 10px;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:600 14px Inter}
+@media(max-width:860px){.nxt .btn{width:100%;padding:0 14px}.hd{flex-wrap:nowrap}.pill.dk{display:none}.top{grid-template-columns:1fr;padding:24px}.top .ph-slot{max-width:260px}.grid2,.grid3,.sys{grid-template-columns:1fr}.hd .pill:nth-child(3){display:none}}
 </style></head><body>
-<div class="topbar"><div class="wrap"><a class="stamp" href="../">Оплачено</a>
-<div class="hd"><span class="pill timer" id="tm">Сесія 00:00</span><span class="pill">Діагностична карта</span><button class="btn sm line" id="clr" type="button">Очистити</button></div></div></div>
-<main class="wrap" style="padding-bottom:40px">
-<section style="padding-bottom:0"><div class="eyebrow">Робочий екран консультації</div><h1>Карта клієнта</h1>
-<p class="lead">Заповнюється разом із клієнтом по ходу розмови. Порядок: виявлення потреб, потім презентація, потім рішення.</p>
-<div class="stepbar" style="margin-top:22px" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div></section>
+<div class="topbar"><div class="wrap"><div class="me"><i>В<img src="../img/vlad.jpg" alt="" onerror="this.remove()"></i><span>ВЛАДИСЛАВ</span></div>
+<div class="hd"><span class="pill timer" id="tm">Сесія активна 00:00:00</span><span class="pill dk" id="st">STEP 1 / 4 · Профіль і точка А/Б</span></div></div></div>
+<main class="wrap">
+<section class="top"><div><span class="pl">Діагностика та стратегія</span>
+<h1>Персональна консультація: як перетворити заявки на оплати</h1>
+<div class="qt">«Я не вчу більше писати. Я допомагаю робити так, щоб люди платили.»</div>
+<p class="mut" style="font-size:16px">Покроковий розбір вашої ситуації: що відбувається зараз, скільки це коштує, і яку систему продажу ми будуємо далі.</p></div>
+<div class="ph-slot"><b>В</b><img src="../img/vlad.jpg" alt="" onerror="this.remove()"><span>Продюсер-маркетолог · Владислав</span></div></section>
+<nav class="tabs2" aria-label="Розділи"><a class="on" href="#b1">Клієнт</a><a href="#b2">Виявлення потреб</a><a href="#b3">Мій продукт</a><a href="#b4">Рішення</a></nav>
 
-<div class="blk card" id="b1"><div class="n">Блок 1 · Профіль і точка А/Б</div><h2>Хто клієнт і де він зараз</h2>
-<div class="grid3" style="margin-top:14px"><div><label class="f" for="nm">Ім’я</label><input type="text" id="nm" data-k="nm" autocomplete="off"></div>
+<div class="card blk" id="b1" data-st="1 / 4 · Профіль і точка А/Б"><div class="n">Блок 1 · Профіль і точка А/Б</div><h2>Хто клієнт і де він зараз</h2>
+<div class="grid3" style="margin-top:14px"><div><label class="f" for="nm">Ім’я клієнта</label><input type="text" id="nm" data-k="nm" autocomplete="off"></div>
 <div><label class="f" for="ni">Ніша / експертність</label><input type="text" id="ni" data-k="ni" placeholder="психолог, нутриціолог…"></div>
 <div><label class="f" for="ex">Скільки працює</label><select id="ex" data-k="ex"><option value="">Оберіть</option><option>До 1 року</option><option>1–3 роки</option><option>3+ років</option></select></div></div>
-<div class="grid2" style="margin-top:16px"><div><label class="f" for="pr">Продукт і середній чек, €</label><input type="text" id="pr" data-k="pr" placeholder="наставництво, 1200 €"></div>
+<div class="grid2" style="margin-top:16px"><div><label class="f" for="pr">Продукт і що в ньому</label><input type="text" id="pr" data-k="pr" placeholder="наставництво, курс, консультації…"></div>
 <div><label class="f" for="ch">Звідки заявки</label><input type="text" id="ch" data-k="ch" placeholder="Instagram, реклама, Telegram…"></div></div>
 <div class="grid3" style="margin-top:16px"><div><label class="f" for="ld">Заявок на місяць</label><input type="number" min="0" id="ld" data-k="ld" value="30"></div>
 <div><label class="f" for="ck">Середній чек, €</label><input type="number" min="0" id="ck" data-k="ck" value="800"></div>
 <div><label class="f" for="cv">Скільки з них платять, %</label><input type="number" min="0" max="100" id="cv" data-k="cv" value="5"></div></div>
-<div class="grid2" style="margin-top:16px"><div><label class="f" for="tg">Бажано платежів на місяць</label><input type="number" min="0" id="tg" data-k="tg" value="5"></div>
-<div style="display:flex;flex-direction:column;justify-content:flex-end"><div class="mut">Зараз → бажано</div><div class="big" id="ab">0 € → 0 €</div></div></div></div>
+<div class="grid2" style="margin-top:16px"><div><label class="f" for="tg">Бажано оплат на місяць</label><input type="number" min="0" id="tg" data-k="tg" value="5"></div>
+<div><div class="mut" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px">Точка А → точка Б</div><div class="big" id="ab">0 € → 0 €</div></div></div></div>
 
-<div class="blk card" id="b2"><div class="n">Блок 2 · Виявлення потреб (ВП)</div><h2>Що відбувається, і чому це болить</h2>
-<div class="say" style="margin:14px 0"><b>Як вести</b><p>Не пояснюю і не продаю. Ставлю питання й записую слова клієнта. Чим точніше його формулювання, тим сильніша потім презентація.</p></div>
-<div><label class="f">Що заважає отримувати більше оплат</label><div class="chips" id="pains"></div></div>
+<div class="card blk" id="b2" data-st="2 / 4 · Виявлення потреб"><div class="n">Блок 2 · Виявлення потреб</div><h2>Що відбувається і чому це болить</h2>
+<div class="say"><b>Як вести</b>Не пояснюю і не продаю. Ставлю питання й записую слова клієнта. Чим точніше його формулювання, тим сильніша потім презентація.</div>
+<label class="f">Що заважає отримувати більше оплат</label><div class="chips" id="pains"></div>
 <div class="grid2" style="margin-top:16px"><div><label class="f" for="p1">Головна проблема своїми словами</label><textarea id="p1" data-k="p1" placeholder="Дослівна цитата клієнта"></textarea></div>
 <div><label class="f" for="p2">Що вже пробував(ла) і чому не спрацювало</label><textarea id="p2" data-k="p2"></textarea></div></div>
-<div class="grid2" style="margin-top:16px"><div><label class="f" for="p3">Як це впливає на життя і спокій</label><textarea id="p3" data-k="p3"></textarea></div>
+<div class="grid2" style="margin-top:16px"><div><label class="f" for="p3">Як це впливає на життя й спокій</label><textarea id="p3" data-k="p3"></textarea></div>
 <div><label class="f" for="p4">Яким має бути результат через 2–3 місяці</label><textarea id="p4" data-k="p4"></textarea></div></div>
-<div style="margin-top:18px"><label class="f">Питання, які варто поставити</label><div id="qs"></div></div>
-<div class="grid2" style="margin-top:18px"><div class="card" style="background:var(--sand)"><label class="f" for="hr">Годин на тиждень на ручне листування</label><input type="range" id="hr" data-k="hr" min="0" max="40" value="6"><div class="big" id="hrv" style="font-size:26px"></div></div>
-<div class="card" style="background:#FFF5F5;border-color:#f6d3d5"><div class="mut">Скільки залишається на столі за місяць</div><div class="big loss" id="lost">0 €</div><div class="mut" id="lost2"></div></div></div></div>
+<label class="f" style="margin-top:18px">Емоційний зріз</label><div class="chips" id="emo"></div>
+<label class="f" style="margin-top:18px">Питання, які варто поставити</label><div id="qs"></div>
+<div class="grid2" style="margin-top:18px"><div class="card" style="background:var(--sand);border:0"><label class="f" for="hr">Годин на тиждень на ручне листування</label><input type="range" id="hr" data-k="hr" min="0" max="40" value="6"><div class="big" id="hrv" style="font-size:24px"></div></div>
+<div class="card" style="background:#FFF5F5;border-color:#f6d3d5"><div class="mut" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px">Недоотримано за місяць</div><div class="big loss" id="lost">0 €</div><div class="mut" id="lost2"></div></div></div></div>
 
-<div class="blk card" id="b3"><div class="n">Блок 3 · Мій план для цього клієнта</div><h2>Що саме міняємо і в якому порядку</h2>
-<div class="grid2" style="margin-top:14px"><div><label class="f" for="s1">Що міняємо першим</label><textarea id="s1" data-k="s1"></textarea></div><div><label class="f" for="s2">Наступні кроки</label><textarea id="s2" data-k="s2"></textarea></div></div>
-<div class="grid3" style="margin-top:16px"><div><label class="f" for="cv2">Бажана конверсія, %</label><input type="number" min="0" max="100" id="cv2" data-k="cv2" value="8"></div>
-<div style="grid-column:span 2"><div class="mut">Що це дає при тому самому потоці заявок</div><div class="big ok" id="gain">0 €</div><div class="mut">Це розрахунок за вашими цифрами, а не гарантія результату.</div></div></div></div>
+<div class="prod" id="b3" data-st="3 / 4 · Мій продукт"><div class="n" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin-bottom:6px">Блок 3 · Мій продукт</div><h2>Що я збудую для цього клієнта</h2>
+<p>Презентую тільки те, що закриває сказане у блоці 2. Спершу їхні слова, потім моє рішення.</p>
+<div class="sys"><div><b>Структура розмови</b>ВП, презентація, закриття</div><div><b>Скрипти й шаблони</b>у вашому голосі, дожими, заперечення</div><div><b>Облік</b>трекер розмов зі статусами</div><div><b>ШІ-асистент</b>перша відповідь на заявку, чат-бот</div><div><b>ШІ-аналіз дзвінків</b>оцінка розмов і щотижневий звіт</div><div><b>Контроль</b>живий розбір, щотижневий зріз</div></div>
+<div class="grid2" style="margin-top:18px"><div><label class="f" for="s1" style="color:#d4f5e6">Що міняємо першим</label><textarea id="s1" data-k="s1"></textarea></div><div><label class="f" for="s2" style="color:#d4f5e6">Наступні кроки</label><textarea id="s2" data-k="s2"></textarea></div></div>
+<div class="grid2" style="margin-top:16px;align-items:end"><div><label class="f" for="cv2" style="color:#d4f5e6">Бажана конверсія в оплату, %</label><input type="number" min="0" max="100" id="cv2" data-k="cv2" value="8"></div>
+<div><div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#d4f5e6">При тому самому потоці заявок</div><div class="big" style="color:var(--lime)" id="gain">0 €</div><div style="font-size:13px;color:#d4f5e6">Розрахунок за вашими цифрами, не гарантія.</div></div></div></div>
 
-<div class="blk card" id="b4"><div class="n">Блок 4 · Презентація себе</div><h2>Чому саме я</h2>
-<div class="me" style="margin-top:12px"><div class="av" aria-hidden="true">В</div><div><p style="margin:0"><b>Владислав</b>. Продаж і маркетинг, понад 5 років. Провів 500+ діагностик, розбирав діалоги експертів і будував процес від заявки до оплати.</p><p class="mut" style="margin:6px 0 0">Місце під фото й реальні цифри. Заповніть перед запуском.</p></div></div>
-<div class="grid3" style="margin-top:16px"><div class="card" style="background:var(--sand)"><b>Бачу діалог зсередини</b><p class="mut" style="margin:6px 0 0">Читаю реальні розмови, а не вгадую по анкеті.</p></div><div class="card" style="background:var(--sand)"><b>Працюю один на один</b><p class="mut" style="margin:6px 0 0">Без менеджерів. Вся робота й зв’язок зі мною.</p></div><div class="card" style="background:var(--sand)"><b>Без обіцянок «х10»</b><p class="mut" style="margin:6px 0 0">Кажу прямо, що реально, а що ні.</p></div></div></div>
+<div class="card blk" id="b4" data-st="4 / 4 · Рішення"><div class="n">Блок 4 · Рішення</div><h2>Закриття</h2>
+<ol style="padding-left:20px;margin:12px 0 0"><li style="margin-bottom:6px">Підсумок: «Ви сказали, що … Це коштує вам … на місяць.»</li><li style="margin-bottom:6px">Пропозиція: «Для вас підходить … Ось як це виглядає.»</li><li style="margin-bottom:6px">Питання: «Що з цього вам підходить, а що ні?» Тоді пауза.</li><li>Заперечення: з’ясувати справжню причину, не знижувати ціну одразу.</li></ol></div>
 
-<div class="blk close" id="b5"><div class="n" style="color:var(--lime)">Блок 5 · Закриття</div><h2>Рішення</h2>
-<ol style="padding-left:20px;margin:12px 0 18px"><li>Підсумок: «Ви сказали, що … Це коштує вам … на місяць.»</li><li>Пропозиція: «Для вас підходить … Ось як це виглядає.»</li><li>Питання: «Що з цього вам підходить, а що ні?» Тоді тиша.</li><li>Заперечення: з’ясувати справжню причину, не знижувати ціну одразу.</li></ol>
-<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="../tarify/">Формати для старту →</a><a class="btn" style="background:var(--ink);box-shadow:none" href="../premium/">Розширені формати →</a></div></div>
-
-<div class="nxt"><div><small>Наступний крок</small><h3>Карта плану роботи</h3><p class="mut" style="margin:4px 0 0">Покажіть клієнту, як піде робота, крок за кроком.</p></div><a class="btn" href="../plan/">Відкрити карту плану →</a></div>
+<div class="nxt"><div><small>Наступний крок</small><h3>Карта плану роботи</h3><p class="mut" style="margin:4px 0 0">Покажіть клієнту, як піде робота крок за кроком.</p></div><a class="btn" href="../plan/">Побудувати карту плану →</a></div>
+<button class="clr" id="clr" type="button">Очистити карту</button>
 </main>
-<div class="sticky"><div class="wrap"><div><small>Зараз → бажано, на місяць</small><b id="ab2">0 € → 0 €</b></div><div><small>Втрачається на місяць</small><b id="lost3" style="color:var(--loss)">0 €</b></div></div></div>
+<div class="sticky"><div class="wrap"><div><small>Зараз → бажано, на місяць</small><b id="ab2">0 € → 0 €</b></div><div style="text-align:right"><small>Недоотримано на місяць</small><b id="lost3" style="color:var(--loss)">0 €</b></div></div></div>
 <script>
 (function(){
-var K="opl_karta_v1",D={};try{D=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+var K="opl_karta_v2",D={};try{D=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 function sv(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
 var E=function(i){return document.getElementById(i)},fmt=function(n){return Math.round(n).toLocaleString("uk-UA").replace(/ /g," ")+" €"};
-var P=["Довго відповідаю на заявки","Людина зникає після ціни","«Я подумаю» без дати","Немає скрипта розмови","Дожимів немає","Ніколи не знаю, чому відмовили","Не вистачає часу","Соромно називати ціну"];
-var Q=["Що зараз відбувається з заявками від першого повідомлення до оплати?","На якому місці людей найчастіше втрачаєте?","Скільки таких людей було за останній місяць?","Що ви вже пробували змінити?","Скільки це коштує вам щомісяця?","Якби це було вирішено, що б змінилось для вас?"];
-if(!D.p)D.p=[];if(!D.q)D.q=[];
-var pe=E("pains");P.forEach(function(t,i){var l=document.createElement("label");l.innerHTML='<input type="checkbox"><span></span>';l.querySelector("span").textContent=t;var c=l.querySelector("input");c.checked=D.p.indexOf(i)>-1;c.onchange=function(){var a=D.p.indexOf(i);if(c.checked&&a<0)D.p.push(i);if(!c.checked&&a>-1)D.p.splice(a,1);sv()};pe.appendChild(l)});
+var P=["Довго відповідаю на заявки","Людина зникає після ціни","«Я подумаю» без дати","Немає скрипта розмови","Немає дожимів","Не знаю, чому відмовляють","Не вистачає часу","Соромно називати ціну"];
+var M=["Тривога","Провина перед клієнтами","Страх назвати ціну","Втома від листування","Сумнів у своєму продукті","Вигорання"];
+var Q=["Що зараз відбувається із заявками від першого повідомлення до оплати?","На якому місці людей найчастіше втрачаєте?","Скільки таких людей було за останній місяць?","Що вже пробували змінити?","Скільки це коштує вам щомісяця?","Якби це було вирішено, що б змінилось для вас?"];
+["p","e","q"].forEach(function(k){if(!D[k])D[k]=[]});
+function chips(id,arr,key){var pe=E(id);arr.forEach(function(t,i){var l=document.createElement("label");l.innerHTML='<input type="checkbox"><span></span>';l.querySelector("span").textContent=t;var c=l.querySelector("input");c.checked=D[key].indexOf(i)>-1;c.onchange=function(){var a=D[key].indexOf(i);if(c.checked&&a<0)D[key].push(i);if(!c.checked&&a>-1)D[key].splice(a,1);sv()};pe.appendChild(l)})}
+chips("pains",P,"p");chips("emo",M,"e");
 var qe=E("qs");Q.forEach(function(t,i){var d=document.createElement("label");d.className="q";d.innerHTML='<input type="checkbox"><span></span>';d.querySelector("span").textContent=t;var c=d.querySelector("input");c.checked=D.q.indexOf(i)>-1;c.onchange=function(){var a=D.q.indexOf(i);if(c.checked&&a<0)D.q.push(i);if(!c.checked&&a>-1)D.q.splice(a,1);sv()};qe.appendChild(d)});
 var els=document.querySelectorAll("[data-k]");
 function calc(){var ld=+E("ld").value||0,ck=+E("ck").value||0,cv=(+E("cv").value||0)/100,cv2=(+E("cv2").value||0)/100,tg=+E("tg").value||0,hr=+E("hr").value||0;
 var A=ld*cv*ck,B=tg*ck,L=Math.max(B-A,0),G=Math.max(ld*(cv2-cv)*ck,0);
 E("ab").textContent=fmt(A)+" → "+fmt(B);E("ab2").textContent=fmt(A)+" → "+fmt(B);
 E("lost").textContent=fmt(L);E("lost3").textContent=fmt(L);E("lost2").textContent="Це "+fmt(L*12)+" за рік до бажаного рівня";
-E("hrv").textContent=hr+" год/тиждень ≈ "+Math.round(hr*4.3)+" год/міс";
-E("gain").textContent="+"+fmt(G)+" на місяць"}
-els.forEach(function(e){if(D[e.dataset.k]!=null&&D[e.dataset.k]!=="")e.value=D[e.dataset.k];e.addEventListener("input",function(){D[e.dataset.k]=e.value;sv();calc()});e.addEventListener("change",function(){D[e.dataset.k]=e.value;sv();calc()})});
-calc();
+E("hrv").textContent=hr+" год/тиждень ≈ "+Math.round(hr*4.3)+" год/міс";E("gain").textContent="+"+fmt(G)+" на місяць"}
+els.forEach(function(e){if(D[e.dataset.k]!=null&&D[e.dataset.k]!=="")e.value=D[e.dataset.k];var f=function(){D[e.dataset.k]=e.value;sv();calc()};e.addEventListener("input",f);e.addEventListener("change",f)});calc();
 var t0=+D.t0||Date.now();if(!D.t0){D.t0=t0;sv()}
-setInterval(function(){var s=Math.floor((Date.now()-t0)/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);E("tm").textContent="Сесія "+("0"+h).slice(-2)+":"+("0"+m).slice(-2)+":"+("0"+s%60).slice(-2)},1000);
+setInterval(function(){var s=Math.floor((Date.now()-t0)/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);E("tm").textContent="Сесія активна "+("0"+h).slice(-2)+":"+("0"+m).slice(-2)+":"+("0"+s%60).slice(-2)},1000);
+var secs=["b1","b2","b3","b4"].map(E),links=document.querySelectorAll(".tabs2 a");
+function spy(){var y=innerHeight*.4,cur=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<y)cur=i});E("st").textContent="STEP "+secs[cur].dataset.st;links.forEach(function(a,i){a.classList.toggle("on",i===cur)})}
+addEventListener("scroll",spy,{passive:true});spy();
 E("clr").onclick=function(){if(confirm("Очистити карту? Усі введені дані зникнуть.")){try{localStorage.removeItem(K)}catch(e){}location.reload()}};
 })();
 </script></body></html>
