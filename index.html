@@ -266,7 +266,7 @@ function submit(e){e.preventDefault();var f=e.target,m=document.getElementById("
  if(!CONFIG.endpoint){say("err","Форму тимчасово вимкнено. Спробуйте пізніше.");btn.disabled=false;btn.textContent="Надіслати заявку";return}
  fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).then(function(x){return x.json()}).then(function(j){if(j&&j.ok){sent=true;i=S.length+2;render()}else throw 0}).catch(function(){say("err","Не вдалося надіслати. Спробуйте ще раз трохи пізніше.");btn.disabled=false;btn.textContent="Надіслати заявку"});
 }
-back.onclick=function(){if(i>0){i--;render()}};document.getElementById("qx").onclick=close;
+back.onclick=function(){if(i>0){i=(i===S.length+1)?S.length-1:i-1;render()}};document.getElementById("qx").onclick=close;
 qz.addEventListener("click",function(e){if(e.target===qz)close()});
 document.addEventListener("keydown",function(e){if(qz.hidden)return;if(e.key==="Escape")close();if(e.key==="Tab"){var f=qz.querySelectorAll("button:not([hidden]),input:not(.hp),a[href]");if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 document.querySelectorAll("[data-quiz]").forEach(function(a){a.addEventListener("click",openQuiz)});
