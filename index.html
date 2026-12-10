@@ -197,7 +197,7 @@ html.js .ph .m,html.js .ph .gap{opacity:0}html.js .ph.run .m,html.js .ph.run .ga
 
 <section class="alt"><div class="wrap"><div class="two">
 <div class="box"><h2 style="font-size:30px">Хто за цим</h2><p>Владислав, продюсер-маркетолог. Понад 5 років у продажах, понад 500 проведених діагностик. Скрипти, CRM-таблиці, ШІ-розбір розмов. Беру 2–3 приватні проєкти на місяць, бо кожен веду особисто.</p></div>
-<div class="box"><h2 style="font-size:30px">Кейси</h2><p>Як виглядає робота з діалогами «до і після» на прикладах. Це демонстраційні приклади, реальні кейси з’являться тут, коли клієнти дозволять показати результати.</p><p style="margin:12px 0 0"><a class="btn line" href="keysy/">Дивитись приклади</a></p></div></div></div></section>
+</div></div></section>
 
 <section><div class="wrap"><h2>Питання</h2>
 <details><summary>Ви гарантуєте зростання продажів?</summary><p>Ні, і це чесно. Результат залежить від продукту, трафіку й ваших дій. Я гарантую роботу над процесом: аналіз діалогів, конкретні скрипти, сесії й контроль.</p></details>
@@ -250,7 +250,7 @@ function render(){
   '<form class="qf" id="qf" novalidate><label>Ім\'я<input type="text" name="name" autocomplete="given-name" required></label><label>Telegram або Instagram<input type="text" name="contact" placeholder="@нік" autocapitalize="off" required></label><label>Посилання на профіль чи програму (за бажанням)<input type="text" name="link" inputmode="url" placeholder="https://..." autocapitalize="off"></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="chk"><input type="checkbox" name="consent"><span>Погоджуюсь, що Владислав зв\'яжеться зі мною щодо консультації й обробить дані для цієї мети згідно з <a href="privacy.html">Політикою конфіденційності</a>.</span></label><button class="btn" type="submit" id="qsend">Надіслати заявку</button><div class="msg" id="qm" role="status"></div></form>';
   document.getElementById("qf").onsubmit=submit;
  }else{
-  body.innerHTML='<div class="done"><span class="stamp">Прийнято</span><h3>Дякую!</h3><p>'+(A.viaTg?'Я відкрив Telegram із готовим повідомленням. Натисніть там «Надіслати», і ми домовимося про зручний час консультації.':'Заявку отримано. Я напишу вам, і ми домовимось про зручний час консультації.')+'</p>'+'<button class="btn line" type="button" id="qclose">Закрити</button></div>';
+  body.innerHTML='<div class="done"><span class="stamp">Прийнято</span><h3>Заявку отримано</h3><p>Щоб одразу обрати зручний час консультації, напишіть мені в Telegram.</p><a class="btn" style="margin-bottom:10px" target="_blank" rel="noopener" href="'+tgUrl()+'">Обрати час у Telegram</a><button class="btn line" type="button" id="qclose">Закрити</button></div>';
   document.getElementById("qclose").onclick=close;bar.style.width="100%";back.hidden=true}
  var h=document.getElementById("qq");if(h)h.focus({preventScroll:true});
 }
