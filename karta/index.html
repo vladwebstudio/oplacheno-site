@@ -180,6 +180,16 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
 .pf{margin-top:28px}
 @media(max-width:1100px){.hero{grid-template-columns:1fr;min-height:0;padding:30px 28px;gap:28px}.ph1{width:100%;max-width:340px;height:400px}}
 @media(max-width:700px){.hero{padding:22px 18px}.ph1{height:340px;max-width:none}}
+
+/* custom select */
+.cs2{position:relative}.cs2>select{position:absolute;opacity:0;pointer-events:none;height:1px;width:1px;left:0;bottom:0}
+.cs2 .xb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font:14px Inter,system-ui,sans-serif;padding:8px 12px;min-height:38px;border:1px solid var(--line);border-radius:12px;background:#F6F8FC;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.cs2 .xb.em{color:#8b94a8}.cs2 .xb:hover{border-color:#c9d0e0}.cs2.open .xb{border-color:var(--red);background:#fff;box-shadow:0 0 0 3px rgba(217,26,71,.1)}
+.cs2 .xb svg{flex:none;transition:transform .25s ease;color:#5B6478}.cs2.open .xb svg{transform:rotate(180deg)}
+.cs2 .xl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px -18px rgba(15,23,48,.35);opacity:0;transform:translateY(-4px) scale(.985);transform-origin:top;pointer-events:none;visibility:hidden;transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.cs2.open .xl{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.cs2 .xo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:9px;font-size:14px;cursor:pointer;color:var(--ink);transition:background .15s,color .15s}
+.cs2 .xo:hover,.cs2 .xo.hl{background:var(--redbg);color:#8f1230}.cs2 .xo.on{font-weight:700}.cs2 .xo.on:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
 </style></head><body>
 <header class="tb">
 <div class="l"><span class="av">В<img src="../img/vlad.jpg" alt="" onerror="this.remove()"></span><span class="nm">ВЛАДИСЛАВ</span><span class="tm" id="tm"><i></i>Сесія активна 00:00:00</span></div>
@@ -329,6 +339,16 @@ addEventListener("scroll",onS,{passive:true});onS();
 
 function gr(t){t.style.height="auto";t.style.height=Math.max(92,t.scrollHeight+2)+"px"}
 $$("textarea").forEach(function(t){t.rows=3;t.addEventListener("input",function(){gr(t)});gr(t)});addEventListener("load",function(){$$("textarea").forEach(gr)});addEventListener("resize",function(){$$("textarea").forEach(gr)});
+
+(function(){var sel=E("ni"),w=document.createElement("div");w.className="cs2";sel.parentNode.insertBefore(w,sel);w.appendChild(sel);sel.tabIndex=-1;
+var b=document.createElement("button");b.type="button";b.className="xb";b.setAttribute("aria-haspopup","listbox");b.innerHTML='<span></span><svg width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6 6-6"/></svg>';
+var l=document.createElement("div");l.className="xl";l.setAttribute("role","listbox");w.appendChild(b);w.appendChild(l);
+[].forEach.call(sel.options,function(o,i){if(!o.value&&i===0)return;var d=document.createElement("div");d.className="xo";d.setAttribute("role","option");d.textContent=o.text;d.onclick=function(){sel.value=o.value||o.text;sel.dispatchEvent(new Event("input",{bubbles:true}));sel.dispatchEvent(new Event("change",{bubbles:true}));sync();cl()};l.appendChild(d)});
+function sync(){var t=sel.selectedIndex>0?sel.options[sel.selectedIndex].text:sel.options[0].text;b.firstChild.textContent=t;b.classList.toggle("em",sel.selectedIndex<=0);[].forEach.call(l.children,function(d){d.classList.toggle("on",d.textContent===t&&sel.selectedIndex>0)})}
+function cl(){w.classList.remove("open");b.setAttribute("aria-expanded","false")}
+b.onclick=function(e){e.stopPropagation();var o=w.classList.toggle("open");b.setAttribute("aria-expanded",o)};
+document.addEventListener("click",function(e){if(!w.contains(e.target))cl()});document.addEventListener("keydown",function(e){if(e.key==="Escape")cl()});
+sel.addEventListener("input",sync);sync()})();
 E("clr").onclick=function(){try{Object.keys(localStorage).filter(function(k){return k.indexOf("opl_")===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}try{history.scrollRestoration="manual"}catch(e){}scrollTo({top:0,behavior:"smooth"});setTimeout(function(){location.reload()},420)};
 ["ia","ib"].forEach(function(i){E(i).addEventListener("change",function(){this.value=Math.max(0,Math.round(N(i)/100)*100);this.dispatchEvent(new Event("input"))})});
 })();
