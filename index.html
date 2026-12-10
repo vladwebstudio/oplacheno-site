@@ -182,7 +182,7 @@ html.js .ph .m,html.js .ph .gap{opacity:0}html.js .ph.run .m,html.js .ph.run .ga
 <li><b>Ваш план</b><span>Розповідаю, як би я вибудував процес саме у вашому випадку. Показую по кроках, що змінюємо першим.</span></li>
 <li><b>Рішення без тиску</b><span>Якщо мій формат вам підходить, домовляємось про співпрацю. Якщо ні, ви все одно йдете з планом.</span></li>
 </ol>
-<p class="mut" style="margin-top:14px">Безкоштовно · близько 40 хвилин · Zoom або Telegram</p>
+<p class="mut" style="margin-top:14px">Безкоштовно · близько 60 хв · Zoom або Telegram</p>
 <div class="cta" style="margin-top:18px"><button type="button" class="btn" data-quiz>Записатися на консультацію <span aria-hidden="true">→</span></button></div>
 </div></section>
 
@@ -204,7 +204,7 @@ html.js .ph .m,html.js .ph .gap{opacity:0}html.js .ph.run .m,html.js .ph.run .ga
 <details><summary>Чим це відрізняється від курсу?</summary><p>Курс дає загальні знання. Я працюю з вашими діалогами, програмою й голосом, налаштовую процес і контролюю його.</p></details>
 <details><summary>Що з конфіденційністю розмов клієнтів?</summary><p>Імена й контакти прибираю до аналізу. Є договір з NDA й угода про обробку даних. Записи видаляю через 30 днів після завершення й приймаю лише там, де учасників попередили.</p></details>
 <details><summary>Я працюю зі здоров'ям. Це можливо?</summary><p>Так, без медичних обіцянок у скриптах. Ми працюємо над процесом спілкування, не над діагнозами.</p></details>
-<details><summary>Скільки часу це забере?</summary><p>Заявка 1 хвилина, консультація близько 40 хвилин. Далі залежить від формату, який оберемо разом.</p></details>
+<details><summary>Скільки часу це забере?</summary><p>Заявка 1 хвилина, консультація близько 60 хв. Далі залежить від формату, який оберемо разом.</p></details>
 <details><summary>Скільки це коштує?</summary><p>Консультація безкоштовна. Формати й вартість розповім після неї, коли буде зрозуміло, що вам справді потрібно. Якщо мій формат не підійде, я так і скажу.</p></details>
 <details><summary>Чому консультація безкоштовна?</summary><p>Щоб ви побачили на своїх даних, що можна поліпшити в системі продажу. Якщо нічого цінного не знайду, скажу це прямо.</p></details>
 </div></section>
@@ -244,15 +244,13 @@ function render(){
  if(i<S.length){var s=S[i];
   body.innerHTML='<div class="qn">Крок '+(i+1)+'/'+(S.length+1)+'</div><h2 class="qq" id="qq" tabindex="-1">'+s.n+'</h2><p class="qs">'+s.s+'</p><div class="opts">'+s.o.map(function(o){return'<button type="button" class="opt" aria-pressed="'+(A[s.k]===o)+'" data-v="'+esc(o)+'">'+esc(o)+'</button>'}).join("")+'</div>';
   body.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){A[s.k]=b.dataset.v;body.querySelectorAll(".opt").forEach(function(x){x.setAttribute("aria-pressed",x===b)});setTimeout(function(){i++;render()},230)}});
- }else if(i===S.length){var p=S[3].o.indexOf(A.pain);
-  body.innerHTML='<div class="qn">Готово</div><h2 class="qq" id="qq" tabindex="-1">Ваш профіль готовий</h2><div class="rec"><small>Почнемо з цього</small><b>'+esc(A.pain)+'</b><p>'+INS[Math.max(p,0)]+'</p></div><p class="qs" style="margin-bottom:16px">На консультації порахуємо, скільки це коштує вам щомісяця, і складемо план.</p><div class="opts"><button type="button" class="btn" id="qgo">Залишити заявку на консультацію</button><a class="btn line" id="qtg" target="_blank" rel="noopener" href="'+tgUrl()+'">Написати мені в Telegram</a></div><p class="mut" style="margin:12px 0 0;text-align:center">Заявка: я отримаю ваші відповіді й напишу сам. Telegram: відкриється чат із готовим повідомленням.</p>';
-  document.getElementById("qgo").onclick=function(){i=S.length+1;render()};
+ }else if(i===S.length){i=S.length+1;render();return
  }else if(i===S.length+1){
-  body.innerHTML='<div class="qn">Контакти</div><h2 class="qq" id="qq" tabindex="-1">Куди вам написати?</h2><p class="qs">Відповім протягом 2 робочих днів.</p>'+
+  body.innerHTML='<div class="qn">Контакти</div><h2 class="qq" id="qq" tabindex="-1">Куди вам написати?</h2><p class="qs">На консультації розберемо вашу ситуацію й що можна зробити.</p>'+
   '<form class="qf" id="qf" novalidate><label>Ім\'я<input type="text" name="name" autocomplete="given-name" required></label><label>Telegram або Instagram<input type="text" name="contact" placeholder="@нік" autocapitalize="off" required></label><label>Посилання на профіль чи програму (за бажанням)<input type="text" name="link" inputmode="url" placeholder="https://..." autocapitalize="off"></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="chk"><input type="checkbox" name="consent"><span>Погоджуюсь, що Владислав зв\'яжеться зі мною щодо консультації й обробить дані для цієї мети згідно з <a href="privacy.html">Політикою конфіденційності</a>.</span></label><button class="btn" type="submit" id="qsend">Надіслати заявку</button><div class="msg" id="qm" role="status"></div></form>';
   document.getElementById("qf").onsubmit=submit;
  }else{
-  body.innerHTML='<div class="done"><span class="stamp">Прийнято</span><h3>Дякую!</h3><p>'+(A.viaTg?'Я відкрив Telegram із готовим повідомленням. Натисніть там «Надіслати», і ми домовимося про зручний час консультації.':'Заявку отримано. Щоб одразу обрати зручний час консультації, напишіть мені в Telegram. Або я напишу сам протягом 2 робочих днів.')+'</p>'+(A.viaTg?'':'<a class="btn" style="margin-bottom:10px" target="_blank" rel="noopener" href="'+tgUrl()+'">Обрати час у Telegram</a>')+'<button class="btn line" type="button" id="qclose">Закрити</button></div>';
+  body.innerHTML='<div class="done"><span class="stamp">Прийнято</span><h3>Дякую!</h3><p>'+(A.viaTg?'Я відкрив Telegram із готовим повідомленням. Натисніть там «Надіслати», і ми домовимося про зручний час консультації.':'Заявку отримано. Я напишу вам, і ми домовимось про зручний час консультації.')+'</p>'+'<button class="btn line" type="button" id="qclose">Закрити</button></div>';
   document.getElementById("qclose").onclick=close;bar.style.width="100%";back.hidden=true}
  var h=document.getElementById("qq");if(h)h.focus({preventScroll:true});
 }
@@ -265,8 +263,8 @@ function submit(e){e.preventDefault();var f=e.target,m=document.getElementById("
  var payload={name:A.name,contact:d.contact.trim(),link:d.link||"",leads:A.leads,check:A.check,note:note,page:location.href,ts:new Date().toISOString()};
  function fallback(){var t="Добрий день! Хочу безкоштовну консультацію. Ім'я: "+A.name+". Контакт: "+d.contact+". Ніша: "+A.niche+". Заявок: "+A.leads+". Ціна: "+A.check+". Біль: "+A.pain+".";
   window.open("https://t.me/"+CONFIG.telegram+"?text="+encodeURIComponent(t),"_blank");sent=true;A.viaTg=1;i=S.length+2;render()}
- if(!CONFIG.endpoint){fallback();return}
- fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).then(function(x){return x.json()}).then(function(j){if(j&&j.ok){sent=true;i=S.length+2;render()}else throw 0}).catch(function(){say("err","Не вдалося надіслати. Спробуйте ще раз або напишіть мені в Telegram.");btn.disabled=false;btn.textContent="Надіслати заявку"});
+ if(!CONFIG.endpoint){say("err","Форму тимчасово вимкнено. Спробуйте пізніше.");btn.disabled=false;btn.textContent="Надіслати заявку";return}
+ fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).then(function(x){return x.json()}).then(function(j){if(j&&j.ok){sent=true;i=S.length+2;render()}else throw 0}).catch(function(){say("err","Не вдалося надіслати. Спробуйте ще раз трохи пізніше.");btn.disabled=false;btn.textContent="Надіслати заявку"});
 }
 back.onclick=function(){if(i>0){i--;render()}};document.getElementById("qx").onclick=close;
 qz.addEventListener("click",function(e){if(e.target===qz)close()});
